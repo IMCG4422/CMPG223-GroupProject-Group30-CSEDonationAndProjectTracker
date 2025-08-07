@@ -1,0 +1,75 @@
+CREATE TABLE VOLUNTEER(
+Volunteer_ID	int IDENTITY(1, 1) PRIMARY KEY,
+Volunteer_FirstName		varchar(30),
+Volunteer_LastName		varchar(30),
+Volunteer_Email		varchar(40)
+
+);
+
+
+CREATE TABLE EVENT(
+Event_ID		int IDENTITY(1, 1) PRIMARY KEY,
+Event_Name		varchar(40),
+Event_Date		date,
+Event_Attendance	int,
+Event_Description	varchar(100)
+
+);
+
+
+CREATE TABLE SPONSOR(
+Sponsor_ID		int IDENTITY(1, 1) PRIMARY KEY,
+Sponsor_FirstName		varchar(30),
+Sponsor_LastName		varchar(30),
+Sponsor_Email		varchar(40)
+
+);
+
+
+CREATE TABLE DONATION_TYPE(
+Type_ID		int IDENTITY(1, 1) PRIMARY KEY,
+Type_Name	varchar(20),
+Qty_Stored		float(2),
+Type_Description	varchar(55)
+
+);
+
+
+CREATE TABLE EVENT_VOLUNTEER(
+Event_ID	int,
+Volunteer_ID	int,
+Hrs_Volunteered		float(2),
+
+CONSTRAINT PK_EVENT_VOLUNTEER PRIMARY KEY(Event_ID, Volunteer_ID),
+
+CONSTRAINT FK_EVENT_VOLUNTEER_EVENT_ID FOREIGN KEY(Event_ID) REFERENCES EVENT(Event_ID),
+CONSTRAINT FK_EVENT_VOLUNTEER_VOLUNTEER_ID FOREIGN KEY(Volunteer_ID) REFERENCES VOLUNTEER(Volunteer_ID)
+
+);
+
+
+CREATE TABLE EVENT_DONATION(
+Event_ID	int,
+Type_ID		int,
+Qty_Allocated	float(2),
+
+CONSTRAINT PK_EVENT_DONATION PRIMARY KEY(Event_ID, Type_ID),
+
+CONSTRAINT FK_EVENT_DONATION_EVENT_ID FOREIGN KEY(Event_ID) REFERENCES EVENT(Event_ID),
+CONSTRAINT FK_EVENT_DONATION_TYPE_ID FOREIGN KEY(Type_ID) REFERENCES DONATION_TYPE(Type_ID)
+
+);
+
+
+CREATE TABLE SPONSOR_DONATION(
+Sponsor_ID	int,
+Type_ID		int,
+Qty_Received	float(2),
+Date_Received date,
+
+CONSTRAINT PK_SPONSOR_DONATION PRIMARY KEY(Sponsor_ID, Type_ID),
+
+CONSTRAINT FK_SPONSOR_DONATION_SPONSOR_ID FOREIGN KEY(Sponsor_ID) REFERENCES SPONSOR(Sponsor_ID),
+CONSTRAINT FK_SPONSOR_DONATION_TYPE_ID FOREIGN KEY(Type_ID) REFERENCES DONATION_TYPE(Type_ID)
+
+);
