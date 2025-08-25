@@ -63,9 +63,29 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ChatGPT_Image_Aug_25__2025__11_57_30_AM {
+        internal static System.Drawing.Bitmap CMPG223_Close {
             get {
-                object obj = ResourceManager.GetObject("ChatGPT Image Aug 25, 2025, 11_57_30 AM", resourceCulture);
+                object obj = ResourceManager.GetObject("CMPG223_Close", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_DonationTypes {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_DonationTypes", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_Events {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_Events", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -83,9 +103,49 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap CMPG223_Logo1 {
+        internal static System.Drawing.Bitmap CMPG223_Maximise {
             get {
-                object obj = ResourceManager.GetObject("CMPG223_Logo1", resourceCulture);
+                object obj = ResourceManager.GetObject("CMPG223_Maximise", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_Minimise {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_Minimise", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_RequestReports {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_RequestReports", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_Sponsors {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_Sponsors", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_Volunteers {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_Volunteers", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
