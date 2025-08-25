@@ -1,4 +1,7 @@
-﻿namespace CSEDonationAndProjectTracker
+﻿using System;
+using System.Windows.Forms;
+
+namespace CSEDonationAndProjectTracker
 {
     partial class Donation_type
     {
@@ -134,7 +137,7 @@
             this.dgvView.RowTemplate.Height = 24;
             this.dgvView.Size = new System.Drawing.Size(500, 164);
             this.dgvView.TabIndex = 1;
-            this.dgvView.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            this.dgvView.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvView_CellContentClick);
             // 
             // tbpUpdate
             // 
@@ -512,6 +515,31 @@
             this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
 
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void tbpUpdate_Click(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
+        }
+
+        private void dgvView_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            throw new NotImplementedException();
         }
 
         #endregion
