@@ -25,7 +25,24 @@ namespace CSEDonationAndProjectTracker
 
         }
 
+        private void btnCloseTop_Click(object sender, EventArgs e)
+        {
 
+        }
 
+        private void btnMaximizeTop_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnMinimizeTop_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picLogoMenu_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
