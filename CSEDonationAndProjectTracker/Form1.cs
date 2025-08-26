@@ -22,6 +22,7 @@ namespace CSEDonationAndProjectTracker
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            panelSideBar.Visible = false;
 
         }
 
@@ -49,7 +50,7 @@ namespace CSEDonationAndProjectTracker
 
         private void picLogoMenu_Click(object sender, EventArgs e)
         {
-
+            panelSideBar.Visible = true;
         }
 
         private void panelSideBar_Paint(object sender, PaintEventArgs e)
@@ -60,6 +61,16 @@ namespace CSEDonationAndProjectTracker
         private void label3_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void pictureBox5_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Clicked");
+        }
+
+        private void panel4_Paint(object sender, PaintEventArgs e)
+        {
+            
         }
     }
 }
