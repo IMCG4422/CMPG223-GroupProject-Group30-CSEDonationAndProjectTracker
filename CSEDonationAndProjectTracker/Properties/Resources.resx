@@ -124,8 +124,11 @@
   <data name="CMPG223_Maximise" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CMPG223_Maximise.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="CMPG223_Events" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\CMPG223_Events.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="CMPG223_RequestReports" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CMPG223_RequestReports.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CMPG223_OpenSidePanel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CMPG223_OpenSidePanel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="CMPG223_Volunteers" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CMPG223_Volunteers.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -133,16 +136,22 @@
   <data name="CMPG223_DonationTypes" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CMPG223_DonationTypes.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="CMPG223_Events" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CMPG223_Events.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="CMPG223_Minimise" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CMPG223_Minimise.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="CMPG223_Logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CMPG223_Logo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="CMPG223_CloseSidePanel" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CMPG223_CloseSidePanel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="CMPG223_Close" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\CMPG223_Close.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="CMPG223_RequestReports" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\CMPG223_RequestReports.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="CMPG223_CloseSidePanel1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\CMPG223_CloseSidePanel.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

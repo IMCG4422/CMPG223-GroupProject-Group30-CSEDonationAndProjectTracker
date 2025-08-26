@@ -53,6 +53,7 @@
     </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Windows.Forms.DataVisualization.Design" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -106,6 +107,8 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\CMPG223_CloseSidePanel.png" />
+    <None Include="Resources\CMPG223_OpenSidePanel.png" />
     <None Include="Resources\CMPG223_RequestReports.png" />
     <None Include="Resources\CMPG223_DonationTypes.png" />
     <None Include="Resources\CMPG223_Volunteers.png" />

@@ -73,6 +73,26 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_CloseSidePanel {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_CloseSidePanel", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_CloseSidePanel1 {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_CloseSidePanel1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CMPG223_DonationTypes {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_DonationTypes", resourceCulture);
@@ -116,6 +136,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap CMPG223_Minimise {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_Minimise", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_OpenSidePanel {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_OpenSidePanel", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
