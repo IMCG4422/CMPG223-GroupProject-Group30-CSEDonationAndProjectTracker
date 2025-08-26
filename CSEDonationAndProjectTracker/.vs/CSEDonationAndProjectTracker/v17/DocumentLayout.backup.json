@@ -3,11 +3,11 @@
   "WorkspaceRootPath": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\donation_type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\cmpg223_project\\csedonationandprojecttracker\\csedonationandprojecttracker\\donation_type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:donation_type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\cmpg223_project\\csedonationandprojecttracker\\csedonationandprojecttracker\\donation_type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\donation_type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:donation_type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -38,12 +38,11 @@
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "dbo.SPONSOR [Data]",
+              "Title": "dbo.SPONSOR.sql",
               "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/CSEDatabase1/True/SqlTable/dbo.SPONSOR.sql",
-              "ToolTip": "dbo.SPONSOR [Data]",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/CSEDatabase1/True/SqlTable/dbo.SPONSOR.sql",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-08-25T23:16:39.056Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-25T23:16:39.056Z"
             },
             {
               "$type": "Document",
