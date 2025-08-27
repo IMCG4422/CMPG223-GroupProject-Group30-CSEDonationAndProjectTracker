@@ -63,6 +63,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap CloseSidePanel_TransParrent {
+            get {
+                object obj = ResourceManager.GetObject("CloseSidePanel_TransParrent", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CMPG223_Close {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_Close", resourceCulture);
@@ -86,6 +96,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap CMPG223_CloseSidePanel1 {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_CloseSidePanel1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_CroppedLogoTransparrent {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_CroppedLogoTransparrent", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -123,6 +143,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_Logo1 {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_Logo1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CMPG223_Maximise {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_Maximise", resourceCulture);
@@ -136,6 +166,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap CMPG223_Minimise {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_Minimise", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_OpenSideBar_Transparrent {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_OpenSideBar_Transparrent", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -176,6 +216,46 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap CMPG223_Volunteers {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_Volunteers", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap LogoGreen {
+            get {
+                object obj = ResourceManager.GetObject("LogoGreen", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap OpenSidePanelTransparrent {
+            get {
+                object obj = ResourceManager.GetObject("OpenSidePanelTransparrent", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Untitled_design {
+            get {
+                object obj = ResourceManager.GetObject("Untitled design", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Untitled_design1 {
+            get {
+                object obj = ResourceManager.GetObject("Untitled design1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

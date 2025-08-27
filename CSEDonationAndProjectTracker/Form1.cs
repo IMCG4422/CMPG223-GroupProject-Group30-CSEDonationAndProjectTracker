@@ -11,13 +11,15 @@ using System.Drawing.Drawing2D;
 
 namespace CSEDonationAndProjectTracker
 {
-    public partial class Form1 : Form
+    public partial class frmDefault : Form
     {
-        public Form1()
+        public frmDefault()
         {
             InitializeComponent();
             this.AutoScaleMode = AutoScaleMode.Font;
             this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
 
         }
 
@@ -77,21 +79,6 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        private void panel2_Paint(object sender, PaintEventArgs e)
-        {
-            base.OnPaint(e);
-
-            Rectangle rect = this.ClientRectangle;
-
-            using (LinearGradientBrush brush = new LinearGradientBrush(
-                rect,
-                ColorTranslator.FromHtml("#234648"),  // Lighter color
-                ColorTranslator.FromHtml("#A5D7D8"),  // Darker color
-                LinearGradientMode.ForwardDiagonal))  // Bottom-left to Top-right
-            {
-                e.Graphics.FillRectangle(brush, rect);
-            }
-        }
 
         private void panelTop_Paint(object sender, PaintEventArgs e)
         {
@@ -100,26 +87,111 @@ namespace CSEDonationAndProjectTracker
 
         private void pictureOpenSidePanel_Click(object sender, EventArgs e)
         {
+            
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void btnOpenSideBar_Click(object sender, EventArgs e)
+        {
             panelSideBar.Visible = true;
 
             if (panelSideBar.Visible == true)
             {
-                pictureOpenSidePanel.Visible = false;
+                btnOpenSideBar.Visible = false;
             }
 
-            pictureCloseSideBar.Visible = true;
+            btnCloseSideBar.Visible = true;
         }
 
-        private void pictureBox1_Click(object sender, EventArgs e)
+        private void lblDonationTypes_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnCloseSideBar_Click(object sender, EventArgs e)
         {
             panelSideBar.Visible = false;
 
             if (panelSideBar.Visible == false)
             {
-                pictureCloseSideBar.Visible = false;
+                btnCloseSideBar.Visible = false;
             }
 
-            pictureOpenSidePanel.Visible = true;
+            btnOpenSideBar.Visible = true;
+        }
+
+        private void panelTop_Paint_1(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        //Load event for the form
+        private void frmDefault_Load(object sender, EventArgs e)
+        {
+            panelSideBar.Visible = false;
+        }
+
+        //Event for the minimise button
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void panelForm_Paint(object sender, PaintEventArgs e)
+        {
+            // No base call → we fully paint the background ourselves
+            Rectangle rect = this.ClientRectangle;
+            if (rect.Width <= 0 || rect.Height <= 0) return;
+
+            // Start (top-left): blue-grey; End (bottom-right): lighter green
+            Color start = ColorTranslator.FromHtml("#1E252E"); // sidebar/top tone
+            Color end = ColorTranslator.FromHtml("#8BC5C7"); // lighter green/teal
+
+            using (var brush = new LinearGradientBrush(
+                       rect, start, end, LinearGradientMode.ForwardDiagonal)) // TL -> BR
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void lblVolunteers_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelSideBar_Paint_1(object sender, PaintEventArgs e)
+        {
+            Panel panel = sender as Panel;
+            Rectangle rect = panel.ClientRectangle;
+
+            if (rect.Width <= 0 || rect.Height <= 0) return;
+
+            // Define colors
+            Color colorLeft = Color.FromArgb(68, 68, 68);       // Left side dark gray
+            Color colorRight = ColorTranslator.FromHtml("#173037"); // Greenish tone you used for main form
+            Color colorTop = Color.FromArgb(9, 21, 38);         // Top bar dark tone
+
+            // Create a PathGradientBrush for a smooth multi-direction gradient
+            using (LinearGradientBrush brush = new LinearGradientBrush(rect, colorLeft, colorRight, LinearGradientMode.Horizontal))
+            {
+                // Create a ColorBlend for a more complex gradient including top bar color
+                ColorBlend blend = new ColorBlend();
+                blend.Colors = new Color[] { colorTop, colorLeft, colorRight };
+                blend.Positions = new float[] { 0.0f, 0.4f, 1.0f };
+
+                brush.InterpolationColors = blend;
+
+                e.Graphics.FillRectangle(brush, rect);
+            }
         }
     }
 }
