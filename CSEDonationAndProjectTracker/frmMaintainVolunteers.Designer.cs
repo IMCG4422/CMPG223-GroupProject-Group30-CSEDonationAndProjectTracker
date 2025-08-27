@@ -47,10 +47,8 @@
             this.cbxVEmail = new System.Windows.Forms.ComboBox();
             this.cbxVSurname = new System.Windows.Forms.ComboBox();
             this.cbxVName = new System.Windows.Forms.ComboBox();
-            this.cbxID = new System.Windows.Forms.ComboBox();
             this.dgvUpdateV = new System.Windows.Forms.DataGridView();
             this.lblEmailS = new System.Windows.Forms.Label();
-            this.lblID = new System.Windows.Forms.Label();
             this.lblSurnameS = new System.Windows.Forms.Label();
             this.lblNameSearch = new System.Windows.Forms.Label();
             this.tpgDeleteVol = new System.Windows.Forms.TabPage();
@@ -58,6 +56,9 @@
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.lblNameD = new System.Windows.Forms.Label();
             this.dgvDeleteV = new System.Windows.Forms.DataGridView();
+            this.button5 = new System.Windows.Forms.Button();
+            this.button1 = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tpgCurrentVol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvShowCurrentV)).BeginInit();
@@ -127,6 +128,7 @@
             // 
             // tpgAddVol
             // 
+            this.tpgAddVol.Controls.Add(this.button5);
             this.tpgAddVol.Controls.Add(this.label2);
             this.tpgAddVol.Controls.Add(this.textBox4);
             this.tpgAddVol.Controls.Add(this.textBox3);
@@ -220,14 +222,13 @@
             // 
             // tpgUpdateVol
             // 
+            this.tpgUpdateVol.Controls.Add(this.button1);
             this.tpgUpdateVol.Controls.Add(this.label1);
             this.tpgUpdateVol.Controls.Add(this.cbxVEmail);
             this.tpgUpdateVol.Controls.Add(this.cbxVSurname);
             this.tpgUpdateVol.Controls.Add(this.cbxVName);
-            this.tpgUpdateVol.Controls.Add(this.cbxID);
             this.tpgUpdateVol.Controls.Add(this.dgvUpdateV);
             this.tpgUpdateVol.Controls.Add(this.lblEmailS);
-            this.tpgUpdateVol.Controls.Add(this.lblID);
             this.tpgUpdateVol.Controls.Add(this.lblSurnameS);
             this.tpgUpdateVol.Controls.Add(this.lblNameSearch);
             this.tpgUpdateVol.Location = new System.Drawing.Point(4, 22);
@@ -271,15 +272,6 @@
             this.cbxVName.Size = new System.Drawing.Size(171, 21);
             this.cbxVName.TabIndex = 10;
             // 
-            // cbxID
-            // 
-            this.cbxID.FormattingEnabled = true;
-            this.cbxID.Location = new System.Drawing.Point(550, 22);
-            this.cbxID.Margin = new System.Windows.Forms.Padding(2);
-            this.cbxID.Name = "cbxID";
-            this.cbxID.Size = new System.Drawing.Size(92, 21);
-            this.cbxID.TabIndex = 9;
-            // 
             // dgvUpdateV
             // 
             this.dgvUpdateV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -300,16 +292,6 @@
             this.lblEmailS.Size = new System.Drawing.Size(35, 13);
             this.lblEmailS.TabIndex = 7;
             this.lblEmailS.Text = "Email:";
-            // 
-            // lblID
-            // 
-            this.lblID.AutoSize = true;
-            this.lblID.Location = new System.Drawing.Point(525, 25);
-            this.lblID.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblID.Name = "lblID";
-            this.lblID.Size = new System.Drawing.Size(21, 13);
-            this.lblID.TabIndex = 6;
-            this.lblID.Text = "ID:";
             // 
             // lblSurnameS
             // 
@@ -333,6 +315,7 @@
             // 
             // tpgDeleteVol
             // 
+            this.tpgDeleteVol.Controls.Add(this.button2);
             this.tpgDeleteVol.Controls.Add(this.lblOutputD);
             this.tpgDeleteVol.Controls.Add(this.comboBox1);
             this.tpgDeleteVol.Controls.Add(this.lblNameD);
@@ -383,6 +366,33 @@
             this.dgvDeleteV.Size = new System.Drawing.Size(607, 184);
             this.dgvDeleteV.TabIndex = 0;
             // 
+            // button5
+            // 
+            this.button5.Location = new System.Drawing.Point(509, 65);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(75, 23);
+            this.button5.TabIndex = 8;
+            this.button5.Text = "Add";
+            this.button5.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(554, 57);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 14;
+            this.button1.Text = "Update";
+            this.button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            this.button2.Location = new System.Drawing.Point(547, 74);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(75, 23);
+            this.button2.TabIndex = 5;
+            this.button2.Text = "Delete";
+            this.button2.UseVisualStyleBackColor = true;
+            // 
             // frmMaintainVolunteers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -426,11 +436,9 @@
         private System.Windows.Forms.TextBox textBox2;
         private System.Windows.Forms.DataGridView dgvAddV;
         private System.Windows.Forms.Label lblEmailS;
-        private System.Windows.Forms.Label lblID;
         private System.Windows.Forms.Label lblSurnameS;
         private System.Windows.Forms.Label lblNameSearch;
         private System.Windows.Forms.DataGridView dgvUpdateV;
-        private System.Windows.Forms.ComboBox cbxID;
         private System.Windows.Forms.Label lblNameD;
         private System.Windows.Forms.DataGridView dgvDeleteV;
         private System.Windows.Forms.ComboBox cbxSearchVolunteers;
@@ -441,5 +449,8 @@
         private System.Windows.Forms.ComboBox cbxVEmail;
         private System.Windows.Forms.Label lblOutputD;
         private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button button2;
     }
 }
