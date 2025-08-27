@@ -10,13 +10,11 @@ using System.Windows.Forms;
 
 namespace CSEDonationAndProjectTracker
 {
-    public partial class Volunteers : Form
+    public partial class frmMaintainSponsors : Form
     {
-        public Volunteers()
+        public frmMaintainSponsors()
         {
             InitializeComponent();
         }
-
-
     }
 }
