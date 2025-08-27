@@ -70,19 +70,58 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmMaintainDonationTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainDonationTypes.Designer.cs">
+      <DependentUpon>frmMaintainDonationTypes.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmMaintainEvents.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmMaintainEvents.Designer.cs">
       <DependentUpon>frmMaintainEvents.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmMaintainSponsors.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainSponsors.Designer.cs">
+      <DependentUpon>frmMaintainSponsors.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRecordAttendees.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRecordAttendees.Designer.cs">
+      <DependentUpon>frmRecordAttendees.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="frmReceiveDonations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReceiveDonations.Designer.cs">
+      <DependentUpon>frmReceiveDonations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMaintainVolunteers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainVolunteers.Designer.cs">
+      <DependentUpon>frmMaintainVolunteers.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainDonationTypes.resx">
+      <DependentUpon>frmMaintainDonationTypes.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmMaintainEvents.resx">
       <DependentUpon>frmMaintainEvents.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainSponsors.resx">
+      <DependentUpon>frmMaintainSponsors.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRecordAttendees.resx">
+      <DependentUpon>frmRecordAttendees.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -93,6 +132,12 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="frmReceiveDonations.resx">
+      <DependentUpon>frmReceiveDonations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainVolunteers.resx">
+      <DependentUpon>frmMaintainVolunteers.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
