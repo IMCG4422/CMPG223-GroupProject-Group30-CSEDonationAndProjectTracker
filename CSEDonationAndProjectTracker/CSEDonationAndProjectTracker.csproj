@@ -76,7 +76,6 @@
     <Compile Include="frmMaintainEvents.Designer.cs">
       <DependentUpon>frmMaintainEvents.cs</DependentUpon>
     </Compile>
-    <Compile Include="MaintainEvents.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Form1.resx">
