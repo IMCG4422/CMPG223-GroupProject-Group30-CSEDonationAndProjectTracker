@@ -10,13 +10,16 @@ using System.Windows.Forms;
 
 namespace CSEDonationAndProjectTracker
 {
-    public partial class Volunteers : Form
+    public partial class frmMaintainDonationTypes : Form
     {
-        public Volunteers()
+        public frmMaintainDonationTypes()
         {
             InitializeComponent();
         }
 
+        private void groupBox2_Enter(object sender, EventArgs e)
+        {
 
+        }
     }
 }

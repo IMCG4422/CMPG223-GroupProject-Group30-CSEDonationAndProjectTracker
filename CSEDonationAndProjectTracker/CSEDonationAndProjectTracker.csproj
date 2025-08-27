@@ -52,8 +52,7 @@
       <HintPath>..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
-    <Reference Include="System.Windows.Forms.DataVisualization" />
-    <Reference Include="System.Windows.Forms.DataVisualization.Design" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -71,25 +70,69 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmMaintainDonationTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainDonationTypes.Designer.cs">
+      <DependentUpon>frmMaintainDonationTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMaintainEvents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainEvents.Designer.cs">
+      <DependentUpon>frmMaintainEvents.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMaintainSponsors.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainSponsors.Designer.cs">
+      <DependentUpon>frmMaintainSponsors.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="frmReceiveDonations.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReceiveDonations.Designer.cs">
+      <DependentUpon>frmReceiveDonations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMaintainVolunteers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMaintainVolunteers.Designer.cs">
+      <DependentUpon>frmMaintainVolunteers.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainDonationTypes.resx">
+      <DependentUpon>frmMaintainDonationTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainEvents.resx">
+      <DependentUpon>frmMaintainEvents.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainSponsors.resx">
+      <DependentUpon>frmMaintainSponsors.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="frmReceiveDonations.resx">
+      <DependentUpon>frmReceiveDonations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMaintainVolunteers.resx">
+      <DependentUpon>frmMaintainVolunteers.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
@@ -107,17 +150,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
-    <None Include="Resources\CMPG223_CloseSidePanel.png" />
-    <None Include="Resources\CMPG223_OpenSidePanel.png" />
-    <None Include="Resources\CMPG223_RequestReports.png" />
-    <None Include="Resources\CMPG223_DonationTypes.png" />
-    <None Include="Resources\CMPG223_Volunteers.png" />
-    <None Include="Resources\CMPG223_Events.png" />
-    <None Include="Resources\CMPG223_Sponsors.png" />
-    <None Include="Resources\CMPG223_Logo.png" />
-    <None Include="Resources\CMPG223_Close.png" />
-    <None Include="Resources\CMPG223_Maximise.png" />
-    <None Include="Resources\CMPG223_Minimise.png" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
