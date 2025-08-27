@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace CSEDonationAndProjectTracker
 {
-    public partial class MaintainSponsors : Form
+    public partial class frmMaintainSponsors : Form
     {
-        public MaintainSponsors()
+        public frmMaintainSponsors()
         {
             InitializeComponent();
         }

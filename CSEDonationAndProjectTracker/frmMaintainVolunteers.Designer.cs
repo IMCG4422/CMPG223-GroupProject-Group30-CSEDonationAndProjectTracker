@@ -1,6 +1,6 @@
 ﻿namespace CSEDonationAndProjectTracker
 {
-    partial class Volunteers
+    partial class frmMaintainVolunteers
     {
         /// <summary>
         /// Required designer variable.
