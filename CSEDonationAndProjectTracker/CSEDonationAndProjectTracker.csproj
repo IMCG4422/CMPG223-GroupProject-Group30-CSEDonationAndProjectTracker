@@ -76,6 +76,12 @@
     <Compile Include="frmMaintainEvents.Designer.cs">
       <DependentUpon>frmMaintainEvents.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmRecordAttendees.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRecordAttendees.Designer.cs">
+      <DependentUpon>frmRecordAttendees.cs</DependentUpon>
+    </Compile>
     <Compile Include="MaintainEvents.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -84,6 +90,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmMaintainEvents.resx">
       <DependentUpon>frmMaintainEvents.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRecordAttendees.resx">
+      <DependentUpon>frmRecordAttendees.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
