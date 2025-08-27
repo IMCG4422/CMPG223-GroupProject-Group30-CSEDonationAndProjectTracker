@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace CSEDonationAndProjectTracker
 {
-    public partial class ReceiveDonations : Form
+    public partial class frmReceiveDonations : Form
     {
-        public ReceiveDonations()
+        public frmReceiveDonations()
         {
             InitializeComponent();
         }

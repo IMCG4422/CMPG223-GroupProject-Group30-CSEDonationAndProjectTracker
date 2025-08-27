@@ -76,14 +76,13 @@
     <Compile Include="frmMaintainEvents.Designer.cs">
       <DependentUpon>frmMaintainEvents.cs</DependentUpon>
     </Compile>
-    <Compile Include="MaintainEvents.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ReceiveDonations.cs">
+    <Compile Include="frmReceiveDonations.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ReceiveDonations.Designer.cs">
-      <DependentUpon>ReceiveDonations.cs</DependentUpon>
+    <Compile Include="frmReceiveDonations.Designer.cs">
+      <DependentUpon>frmReceiveDonations.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
@@ -100,8 +99,8 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="ReceiveDonations.resx">
-      <DependentUpon>ReceiveDonations.cs</DependentUpon>
+    <EmbeddedResource Include="frmReceiveDonations.resx">
+      <DependentUpon>frmReceiveDonations.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
