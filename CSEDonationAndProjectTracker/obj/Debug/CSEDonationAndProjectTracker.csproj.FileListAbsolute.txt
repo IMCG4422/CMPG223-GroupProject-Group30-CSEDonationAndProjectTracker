@@ -1,0 +1,16 @@
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDatabase.mdf
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDatabase_log.ldf
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDonationAndProjectTracker.exe.config
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDonationAndProjectTracker.exe
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDonationAndProjectTracker.pdb
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.csproj.AssemblyReference.cache
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.Form1.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmMaintainEvents.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.Properties.Resources.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.csproj.GenerateResource.cache
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.csproj.CoreCompileInputs.cache
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.exe
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.pdb
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmMaintainSponsors.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmReceiveDonations.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmMaintainVolunteers.resources
