@@ -125,13 +125,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
     <EmbeddedResource Include="frmReceiveDonations.resx">
       <DependentUpon>frmReceiveDonations.cs</DependentUpon>
     </EmbeddedResource>
@@ -142,6 +138,11 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
@@ -159,6 +160,14 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\OpenSidePanelTransparrent.png" />
+    <None Include="Resources\CloseSidePanel_TransParrent.png" />
+    <None Include="Resources\CMPG223_OpenSidePanel_Transparrent.png" />
+    <None Include="Resources\CMPG223_CroppedLogoTransparrent.png" />
+    <None Include="Resources\Untitled design1.png" />
+    <None Include="Resources\Untitled design.png" />
+    <None Include="Resources\LogoGreen.png" />
+    <None Include="Resources\CMPG223_Logo1.png" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8">
