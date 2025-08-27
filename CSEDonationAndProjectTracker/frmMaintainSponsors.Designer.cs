@@ -30,22 +30,21 @@
         {
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.button4 = new System.Windows.Forms.Button();
+            this.lblSearchS = new System.Windows.Forms.Label();
             this.cbxSearchS = new System.Windows.Forms.ComboBox();
+            this.button4 = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
             this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.lblOutputAS = new System.Windows.Forms.Label();
+            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.lblEmailS = new System.Windows.Forms.Label();
             this.button5 = new System.Windows.Forms.Button();
             this.textBox10 = new System.Windows.Forms.TextBox();
             this.textBox9 = new System.Windows.Forms.TextBox();
+            this.dataGridView3 = new System.Windows.Forms.DataGridView();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
-            this.dataGridView3 = new System.Windows.Forms.DataGridView();
-            this.tabPage4 = new System.Windows.Forms.TabPage();
-            this.lblSearchS = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.lblEmailS = new System.Windows.Forms.Label();
-            this.lblOutputAS = new System.Windows.Forms.Label();
+            this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label1 = new System.Windows.Forms.Label();
             this.cbxVEmail = new System.Windows.Forms.ComboBox();
             this.cbxVSurname = new System.Windows.Forms.ComboBox();
@@ -56,6 +55,7 @@
             this.lblID = new System.Windows.Forms.Label();
             this.lblSurnameS = new System.Windows.Forms.Label();
             this.lblNameSearchS = new System.Windows.Forms.Label();
+            this.tabPage4 = new System.Windows.Forms.TabPage();
             this.lblOutputD = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.lblNameD = new System.Windows.Forms.Label();
@@ -63,11 +63,11 @@
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.tabPage2.SuspendLayout();
             this.tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).BeginInit();
-            this.tabPage4.SuspendLayout();
+            this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).BeginInit();
+            this.tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeleteV)).BeginInit();
             this.SuspendLayout();
             // 
@@ -97,14 +97,14 @@
             this.tabPage1.Text = "Current Sponsors";
             this.tabPage1.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // lblSearchS
             // 
-            this.button4.Location = new System.Drawing.Point(588, 383);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(75, 23);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "Clear";
-            this.button4.UseVisualStyleBackColor = true;
+            this.lblSearchS.AutoSize = true;
+            this.lblSearchS.Location = new System.Drawing.Point(254, 76);
+            this.lblSearchS.Name = "lblSearchS";
+            this.lblSearchS.Size = new System.Drawing.Size(91, 13);
+            this.lblSearchS.TabIndex = 6;
+            this.lblSearchS.Text = "Search Sponsors:";
             // 
             // cbxSearchS
             // 
@@ -114,6 +114,15 @@
             this.cbxSearchS.Size = new System.Drawing.Size(121, 21);
             this.cbxSearchS.TabIndex = 5;
             // 
+            // button4
+            // 
+            this.button4.Location = new System.Drawing.Point(588, 383);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(75, 23);
+            this.button4.TabIndex = 4;
+            this.button4.Text = "Clear";
+            this.button4.UseVisualStyleBackColor = true;
+            // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -121,26 +130,6 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(698, 170);
             this.dataGridView1.TabIndex = 0;
-            // 
-            // tabPage2
-            // 
-            this.tabPage2.Controls.Add(this.label1);
-            this.tabPage2.Controls.Add(this.cbxVEmail);
-            this.tabPage2.Controls.Add(this.cbxVSurname);
-            this.tabPage2.Controls.Add(this.cbxVName);
-            this.tabPage2.Controls.Add(this.cbxID);
-            this.tabPage2.Controls.Add(this.dgvUpdateV);
-            this.tabPage2.Controls.Add(this.label2);
-            this.tabPage2.Controls.Add(this.lblID);
-            this.tabPage2.Controls.Add(this.lblSurnameS);
-            this.tabPage2.Controls.Add(this.lblNameSearchS);
-            this.tabPage2.Location = new System.Drawing.Point(4, 22);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(792, 425);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Update Sponsors";
-            this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // tabPage3
             // 
@@ -157,8 +146,33 @@
             this.tabPage3.Name = "tabPage3";
             this.tabPage3.Size = new System.Drawing.Size(792, 425);
             this.tabPage3.TabIndex = 2;
-            this.tabPage3.Text = "Add Sponsors";
+            this.tabPage3.Text = "Add New Sponsor";
             this.tabPage3.UseVisualStyleBackColor = true;
+            // 
+            // lblOutputAS
+            // 
+            this.lblOutputAS.AutoSize = true;
+            this.lblOutputAS.Location = new System.Drawing.Point(379, 206);
+            this.lblOutputAS.Name = "lblOutputAS";
+            this.lblOutputAS.Size = new System.Drawing.Size(152, 13);
+            this.lblOutputAS.TabIndex = 8;
+            this.lblOutputAS.Text = "[Confirm that sponsor is added]";
+            // 
+            // textBox3
+            // 
+            this.textBox3.Location = new System.Drawing.Point(240, 132);
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(100, 20);
+            this.textBox3.TabIndex = 7;
+            // 
+            // lblEmailS
+            // 
+            this.lblEmailS.AutoSize = true;
+            this.lblEmailS.Location = new System.Drawing.Point(130, 139);
+            this.lblEmailS.Name = "lblEmailS";
+            this.lblEmailS.Size = new System.Drawing.Size(35, 13);
+            this.lblEmailS.TabIndex = 6;
+            this.lblEmailS.Text = "Email:";
             // 
             // button5
             // 
@@ -183,6 +197,14 @@
             this.textBox9.Size = new System.Drawing.Size(100, 20);
             this.textBox9.TabIndex = 4;
             // 
+            // dataGridView3
+            // 
+            this.dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView3.Location = new System.Drawing.Point(27, 236);
+            this.dataGridView3.Name = "dataGridView3";
+            this.dataGridView3.Size = new System.Drawing.Size(743, 166);
+            this.dataGridView3.TabIndex = 0;
+            // 
             // label11
             // 
             this.label11.AutoSize = true;
@@ -201,60 +223,25 @@
             this.label10.TabIndex = 0;
             this.label10.Text = "Name:";
             // 
-            // dataGridView3
+            // tabPage2
             // 
-            this.dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView3.Location = new System.Drawing.Point(27, 236);
-            this.dataGridView3.Name = "dataGridView3";
-            this.dataGridView3.Size = new System.Drawing.Size(743, 166);
-            this.dataGridView3.TabIndex = 0;
-            // 
-            // tabPage4
-            // 
-            this.tabPage4.Controls.Add(this.lblOutputD);
-            this.tabPage4.Controls.Add(this.comboBox1);
-            this.tabPage4.Controls.Add(this.lblNameD);
-            this.tabPage4.Controls.Add(this.dgvDeleteV);
-            this.tabPage4.Location = new System.Drawing.Point(4, 22);
-            this.tabPage4.Name = "tabPage4";
-            this.tabPage4.Size = new System.Drawing.Size(792, 425);
-            this.tabPage4.TabIndex = 3;
-            this.tabPage4.Text = "Delete Sponsors";
-            this.tabPage4.UseVisualStyleBackColor = true;
-            // 
-            // lblSearchS
-            // 
-            this.lblSearchS.AutoSize = true;
-            this.lblSearchS.Location = new System.Drawing.Point(254, 76);
-            this.lblSearchS.Name = "lblSearchS";
-            this.lblSearchS.Size = new System.Drawing.Size(91, 13);
-            this.lblSearchS.TabIndex = 6;
-            this.lblSearchS.Text = "Search Sponsors:";
-            // 
-            // textBox3
-            // 
-            this.textBox3.Location = new System.Drawing.Point(240, 132);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(100, 20);
-            this.textBox3.TabIndex = 7;
-            // 
-            // lblEmailS
-            // 
-            this.lblEmailS.AutoSize = true;
-            this.lblEmailS.Location = new System.Drawing.Point(130, 139);
-            this.lblEmailS.Name = "lblEmailS";
-            this.lblEmailS.Size = new System.Drawing.Size(35, 13);
-            this.lblEmailS.TabIndex = 6;
-            this.lblEmailS.Text = "Email:";
-            // 
-            // lblOutputAS
-            // 
-            this.lblOutputAS.AutoSize = true;
-            this.lblOutputAS.Location = new System.Drawing.Point(379, 206);
-            this.lblOutputAS.Name = "lblOutputAS";
-            this.lblOutputAS.Size = new System.Drawing.Size(152, 13);
-            this.lblOutputAS.TabIndex = 8;
-            this.lblOutputAS.Text = "[Confirm that sponsor is added]";
+            this.tabPage2.Controls.Add(this.label1);
+            this.tabPage2.Controls.Add(this.cbxVEmail);
+            this.tabPage2.Controls.Add(this.cbxVSurname);
+            this.tabPage2.Controls.Add(this.cbxVName);
+            this.tabPage2.Controls.Add(this.cbxID);
+            this.tabPage2.Controls.Add(this.dgvUpdateV);
+            this.tabPage2.Controls.Add(this.label2);
+            this.tabPage2.Controls.Add(this.lblID);
+            this.tabPage2.Controls.Add(this.lblSurnameS);
+            this.tabPage2.Controls.Add(this.lblNameSearchS);
+            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Name = "tabPage2";
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(792, 425);
+            this.tabPage2.TabIndex = 1;
+            this.tabPage2.Text = "Update Sponsors";
+            this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
@@ -349,6 +336,19 @@
             this.lblNameSearchS.TabIndex = 14;
             this.lblNameSearchS.Text = "Sponsor Name:";
             // 
+            // tabPage4
+            // 
+            this.tabPage4.Controls.Add(this.lblOutputD);
+            this.tabPage4.Controls.Add(this.comboBox1);
+            this.tabPage4.Controls.Add(this.lblNameD);
+            this.tabPage4.Controls.Add(this.dgvDeleteV);
+            this.tabPage4.Location = new System.Drawing.Point(4, 22);
+            this.tabPage4.Name = "tabPage4";
+            this.tabPage4.Size = new System.Drawing.Size(792, 425);
+            this.tabPage4.TabIndex = 3;
+            this.tabPage4.Text = "Delete Sponsors";
+            this.tabPage4.UseVisualStyleBackColor = true;
+            // 
             // lblOutputD
             // 
             this.lblOutputD.AutoSize = true;
@@ -394,19 +394,19 @@
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.tabControl1);
             this.Name = "frmMaintainSponsors";
-            this.Text = "MaintainSponsors";
+            this.Text = "Maintain Sponsors";
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).EndInit();
+            this.tabPage2.ResumeLayout(false);
+            this.tabPage2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).EndInit();
             this.tabPage4.ResumeLayout(false);
             this.tabPage4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeleteV)).EndInit();
             this.ResumeLayout(false);
 
