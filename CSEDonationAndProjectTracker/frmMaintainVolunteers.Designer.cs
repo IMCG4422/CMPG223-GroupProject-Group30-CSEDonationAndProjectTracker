@@ -34,6 +34,7 @@
             this.lblSearchVol = new System.Windows.Forms.Label();
             this.dgvShowCurrentV = new System.Windows.Forms.DataGridView();
             this.tpgAddVol = new System.Windows.Forms.TabPage();
+            this.button5 = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.textBox4 = new System.Windows.Forms.TextBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
@@ -43,6 +44,7 @@
             this.lblSurname = new System.Windows.Forms.Label();
             this.lblName = new System.Windows.Forms.Label();
             this.tpgUpdateVol = new System.Windows.Forms.TabPage();
+            this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.cbxVEmail = new System.Windows.Forms.ComboBox();
             this.cbxVSurname = new System.Windows.Forms.ComboBox();
@@ -52,13 +54,11 @@
             this.lblSurnameS = new System.Windows.Forms.Label();
             this.lblNameSearch = new System.Windows.Forms.Label();
             this.tpgDeleteVol = new System.Windows.Forms.TabPage();
+            this.button2 = new System.Windows.Forms.Button();
             this.lblOutputD = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.lblNameD = new System.Windows.Forms.Label();
             this.dgvDeleteV = new System.Windows.Forms.DataGridView();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tpgCurrentVol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvShowCurrentV)).BeginInit();
@@ -145,6 +145,15 @@
             this.tpgAddVol.TabIndex = 1;
             this.tpgAddVol.Text = "Add New Volunteer";
             this.tpgAddVol.UseVisualStyleBackColor = true;
+            // 
+            // button5
+            // 
+            this.button5.Location = new System.Drawing.Point(509, 65);
+            this.button5.Name = "button5";
+            this.button5.Size = new System.Drawing.Size(75, 23);
+            this.button5.TabIndex = 8;
+            this.button5.Text = "Add";
+            this.button5.UseVisualStyleBackColor = true;
             // 
             // label2
             // 
@@ -239,6 +248,15 @@
             this.tpgUpdateVol.Text = "Update Volunteers";
             this.tpgUpdateVol.UseVisualStyleBackColor = true;
             // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(554, 57);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(75, 23);
+            this.button1.TabIndex = 14;
+            this.button1.Text = "Update";
+            this.button1.UseVisualStyleBackColor = true;
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -328,6 +346,15 @@
             this.tpgDeleteVol.Text = "Delete Volunteers";
             this.tpgDeleteVol.UseVisualStyleBackColor = true;
             // 
+            // button2
+            // 
+            this.button2.Location = new System.Drawing.Point(547, 74);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(75, 23);
+            this.button2.TabIndex = 5;
+            this.button2.Text = "Delete";
+            this.button2.UseVisualStyleBackColor = true;
+            // 
             // lblOutputD
             // 
             this.lblOutputD.AutoSize = true;
@@ -366,38 +393,11 @@
             this.dgvDeleteV.Size = new System.Drawing.Size(607, 184);
             this.dgvDeleteV.TabIndex = 0;
             // 
-            // button5
-            // 
-            this.button5.Location = new System.Drawing.Point(509, 65);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(75, 23);
-            this.button5.TabIndex = 8;
-            this.button5.Text = "Add";
-            this.button5.UseVisualStyleBackColor = true;
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(554, 57);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 23);
-            this.button1.TabIndex = 14;
-            this.button1.Text = "Update";
-            this.button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            this.button2.Location = new System.Drawing.Point(547, 74);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(75, 23);
-            this.button2.TabIndex = 5;
-            this.button2.Text = "Delete";
-            this.button2.UseVisualStyleBackColor = true;
-            // 
             // frmMaintainVolunteers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(920, 418);
+            this.ClientSize = new System.Drawing.Size(920, 468);
             this.Controls.Add(this.tabControl1);
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmMaintainVolunteers";
