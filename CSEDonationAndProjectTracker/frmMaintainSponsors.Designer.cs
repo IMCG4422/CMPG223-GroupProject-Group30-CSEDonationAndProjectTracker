@@ -384,6 +384,7 @@
             this.Controls.Add(this.tabControl1);
             this.Name = "frmMaintainSponsors";
             this.Text = "Maintain Sponsors";
+            this.Load += new System.EventHandler(this.frmMaintainSponsors_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();

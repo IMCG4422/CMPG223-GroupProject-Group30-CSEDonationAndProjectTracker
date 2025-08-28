@@ -16,5 +16,10 @@ namespace CSEDonationAndProjectTracker
         {
             InitializeComponent();
         }
+
+        private void frmMaintainSponsors_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
