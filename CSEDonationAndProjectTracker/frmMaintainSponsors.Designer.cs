@@ -32,7 +32,7 @@
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.lblSearchS = new System.Windows.Forms.Label();
             this.cbxSearchS = new System.Windows.Forms.ComboBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvSponsors1 = new System.Windows.Forms.DataGridView();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.lblOutputAS = new System.Windows.Forms.Label();
             this.textBox3 = new System.Windows.Forms.TextBox();
@@ -61,7 +61,7 @@
             this.dgvDeleteV = new System.Windows.Forms.DataGridView();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSponsors1)).BeginInit();
             this.tabPage3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).BeginInit();
             this.tabPage2.SuspendLayout();
@@ -86,7 +86,7 @@
             // 
             this.tabPage1.Controls.Add(this.lblSearchS);
             this.tabPage1.Controls.Add(this.cbxSearchS);
-            this.tabPage1.Controls.Add(this.dataGridView1);
+            this.tabPage1.Controls.Add(this.dgvSponsors1);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
@@ -112,13 +112,13 @@
             this.cbxSearchS.Size = new System.Drawing.Size(121, 21);
             this.cbxSearchS.TabIndex = 5;
             // 
-            // dataGridView1
+            // dgvSponsors1
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(40, 206);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(698, 170);
-            this.dataGridView1.TabIndex = 0;
+            this.dgvSponsors1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSponsors1.Location = new System.Drawing.Point(40, 206);
+            this.dgvSponsors1.Name = "dgvSponsors1";
+            this.dgvSponsors1.Size = new System.Drawing.Size(698, 170);
+            this.dgvSponsors1.TabIndex = 0;
             // 
             // tabPage3
             // 
@@ -384,10 +384,11 @@
             this.Controls.Add(this.tabControl1);
             this.Name = "frmMaintainSponsors";
             this.Text = "Maintain Sponsors";
+            this.Load += new System.EventHandler(this.frmMaintainSponsors_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSponsors1)).EndInit();
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).EndInit();
@@ -408,7 +409,7 @@
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TabPage tabPage4;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvSponsors1;
         private System.Windows.Forms.DataGridView dataGridView3;
         private System.Windows.Forms.ComboBox cbxSearchS;
         private System.Windows.Forms.Button button5;
