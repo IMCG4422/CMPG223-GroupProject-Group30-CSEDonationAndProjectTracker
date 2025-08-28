@@ -23,18 +23,13 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        //Load event for the form
+        private void frmDefault_Load(object sender, EventArgs e)
         {
             panelSideBar.Visible = false;
-            btnMaximizeTop.Enabled = false;
-
         }
 
-        private void btnCloseTop_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
+        //Buttons that are on the top of form
         private void btnMaximizeTop_Click(object sender, EventArgs e)
         {
             if (this.WindowState == FormWindowState.Maximized)
@@ -47,54 +42,19 @@ namespace CSEDonationAndProjectTracker
                 this.WindowState = FormWindowState.Maximized;
             }
         }
-
-        private void btnMinimizeTop_Click(object sender, EventArgs e)
+        private void btnMinimise_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
         }
 
-        private void picLogoMenu_Click(object sender, EventArgs e)
+
+        private void btnClose_Click(object sender, EventArgs e)
         {
-
-        }
-
-        private void panelSideBar_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void pictureBox5_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Clicked");
-            this.WindowState = FormWindowState.Minimized;
-        }
-
-        private void panel4_Paint(object sender, PaintEventArgs e)
-        {
-
+            this.Close();
         }
 
 
-        private void panelTop_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void pictureOpenSidePanel_Click(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            
-        }
-
+        //SideBar buttons and paint events
         private void btnOpenSideBar_Click(object sender, EventArgs e)
         {
             panelSideBar.Visible = true;
@@ -107,15 +67,7 @@ namespace CSEDonationAndProjectTracker
             btnCloseSideBar.Visible = true;
         }
 
-        private void lblDonationTypes_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
+        
 
         private void btnCloseSideBar_Click(object sender, EventArgs e)
         {
@@ -129,23 +81,9 @@ namespace CSEDonationAndProjectTracker
             btnOpenSideBar.Visible = true;
         }
 
-        private void panelTop_Paint_1(object sender, PaintEventArgs e)
-        {
 
-        }
 
-        //Load event for the form
-        private void frmDefault_Load(object sender, EventArgs e)
-        {
-            panelSideBar.Visible = false;
-        }
-
-        //Event for the minimise button
-        private void btnMinimise_Click(object sender, EventArgs e)
-        {
-            this.WindowState = FormWindowState.Minimized;
-        }
-
+        //Code for the gradient of the panels
         private void panelForm_Paint(object sender, PaintEventArgs e)
         {
             // No base call → we fully paint the background ourselves
@@ -161,11 +99,6 @@ namespace CSEDonationAndProjectTracker
             {
                 e.Graphics.FillRectangle(brush, rect);
             }
-        }
-
-        private void lblVolunteers_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void panelSideBar_Paint_1(object sender, PaintEventArgs e)
@@ -192,6 +125,90 @@ namespace CSEDonationAndProjectTracker
 
                 e.Graphics.FillRectangle(brush, rect);
             }
+        }
+
+
+        //Code for the buttons that take us to new forms
+        private void btnSponsors_Click(object sender, EventArgs e)
+        {
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new frmMaintainSponsors()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+        }
+
+        private void btnEvents_Click(object sender, EventArgs e)
+        {
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new frmMaintainEvents()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+        }
+
+        private void btnVolunteers_Click(object sender, EventArgs e)
+        {
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new frmMaintainVolunteers()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+        }
+
+        private void btnDonationTypes_Click(object sender, EventArgs e)
+        {
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new frmMaintainDonationTypes()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+        }
+
+        private void btnRequestReports_Click(object sender, EventArgs e)
+        {
+            /*
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new ()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+            */
         }
     }
 }
