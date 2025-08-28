@@ -28,24 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+            this.dtpDate = new System.Windows.Forms.DateTimePicker();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.nudNumber = new System.Windows.Forms.NumericUpDown();
+            this.cbxName = new System.Windows.Forms.ComboBox();
             this.dgvOutput = new System.Windows.Forms.DataGridView();
             this.btnRecord = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudNumber)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOutput)).BeginInit();
             this.SuspendLayout();
             // 
-            // dateTimePicker1
+            // dtpDate
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(228, 84);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(200, 20);
-            this.dateTimePicker1.TabIndex = 0;
+            this.dtpDate.Location = new System.Drawing.Point(228, 84);
+            this.dtpDate.Name = "dtpDate";
+            this.dtpDate.Size = new System.Drawing.Size(200, 20);
+            this.dtpDate.TabIndex = 0;
             // 
             // label3
             // 
@@ -74,20 +74,20 @@
             this.label1.TabIndex = 3;
             this.label1.Text = "Event Name:";
             // 
-            // numericUpDown1
+            // nudNumber
             // 
-            this.numericUpDown1.Location = new System.Drawing.Point(228, 146);
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(60, 20);
-            this.numericUpDown1.TabIndex = 2;
+            this.nudNumber.Location = new System.Drawing.Point(228, 146);
+            this.nudNumber.Name = "nudNumber";
+            this.nudNumber.Size = new System.Drawing.Size(60, 20);
+            this.nudNumber.TabIndex = 2;
             // 
-            // comboBox1
+            // cbxName
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(228, 34);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(200, 21);
-            this.comboBox1.TabIndex = 1;
+            this.cbxName.FormattingEnabled = true;
+            this.cbxName.Location = new System.Drawing.Point(228, 34);
+            this.cbxName.Name = "cbxName";
+            this.cbxName.Size = new System.Drawing.Size(200, 21);
+            this.cbxName.TabIndex = 1;
             // 
             // dgvOutput
             // 
@@ -105,6 +105,7 @@
             this.btnRecord.TabIndex = 4;
             this.btnRecord.Text = "Record";
             this.btnRecord.UseVisualStyleBackColor = true;
+            this.btnRecord.Click += new System.EventHandler(this.btnRecord_Click);
             // 
             // frmRecordAttendees
             // 
@@ -116,12 +117,12 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.dgvOutput);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.numericUpDown1);
-            this.Controls.Add(this.comboBox1);
-            this.Controls.Add(this.dateTimePicker1);
+            this.Controls.Add(this.nudNumber);
+            this.Controls.Add(this.cbxName);
+            this.Controls.Add(this.dtpDate);
             this.Name = "frmRecordAttendees";
             this.Text = "Record Attendees at Events";
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudNumber)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOutput)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -130,12 +131,12 @@
 
         #endregion
 
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.DateTimePicker dtpDate;
+        private System.Windows.Forms.ComboBox cbxName;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.NumericUpDown nudNumber;
         private System.Windows.Forms.DataGridView dgvOutput;
         private System.Windows.Forms.Button btnRecord;
     }

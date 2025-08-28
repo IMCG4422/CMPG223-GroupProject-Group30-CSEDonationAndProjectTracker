@@ -55,7 +55,7 @@
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(161, 189);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
@@ -66,7 +66,7 @@
             // 
             this.cbxDonType.FormattingEnabled = true;
             this.cbxDonType.Location = new System.Drawing.Point(325, 47);
-            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2);
             this.cbxDonType.Name = "cbxDonType";
             this.cbxDonType.Size = new System.Drawing.Size(92, 21);
             this.cbxDonType.TabIndex = 2;
@@ -75,7 +75,7 @@
             // 
             this.cbxSpons.FormattingEnabled = true;
             this.cbxSpons.Location = new System.Drawing.Point(325, 112);
-            this.cbxSpons.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxSpons.Margin = new System.Windows.Forms.Padding(2);
             this.cbxSpons.Name = "cbxSpons";
             this.cbxSpons.Size = new System.Drawing.Size(92, 21);
             this.cbxSpons.TabIndex = 3;
@@ -103,7 +103,7 @@
             // nudQtyDon
             // 
             this.nudQtyDon.Location = new System.Drawing.Point(556, 49);
-            this.nudQtyDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudQtyDon.Margin = new System.Windows.Forms.Padding(2);
             this.nudQtyDon.Name = "nudQtyDon";
             this.nudQtyDon.Size = new System.Drawing.Size(90, 20);
             this.nudQtyDon.TabIndex = 7;
@@ -111,12 +111,13 @@
             // btnReceivedD
             // 
             this.btnReceivedD.Location = new System.Drawing.Point(543, 123);
-            this.btnReceivedD.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReceivedD.Margin = new System.Windows.Forms.Padding(2);
             this.btnReceivedD.Name = "btnReceivedD";
             this.btnReceivedD.Size = new System.Drawing.Size(103, 28);
             this.btnReceivedD.TabIndex = 8;
             this.btnReceivedD.Text = "Update Donations";
             this.btnReceivedD.UseVisualStyleBackColor = true;
+            this.btnReceivedD.Click += new System.EventHandler(this.btnReceivedD_Click);
             // 
             // label1
             // 
@@ -142,9 +143,10 @@
             this.Controls.Add(this.cbxDonType);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.lblDonationT);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmReceiveDonations";
             this.Text = "Receive Donations";
+            this.Load += new System.EventHandler(this.frmReceiveDonations_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudQtyDon)).EndInit();
             this.ResumeLayout(false);
