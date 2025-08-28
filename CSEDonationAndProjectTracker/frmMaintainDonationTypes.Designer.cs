@@ -1,4 +1,6 @@
-﻿namespace CSEDonationAndProjectTracker
+﻿using System.Windows.Forms;
+
+namespace CSEDonationAndProjectTracker
 {
     partial class frmMaintainDonationTypes
     {
@@ -34,7 +36,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.dgvView = new System.Windows.Forms.DataGridView();
             this.tpgAdd = new System.Windows.Forms.TabPage();
-            this.label13 = new System.Windows.Forms.Label();
+            this.lblConfirmation = new System.Windows.Forms.Label();
             this.txtAddDescription = new System.Windows.Forms.TextBox();
             this.btnAdd = new System.Windows.Forms.Button();
             this.cbxAddType = new System.Windows.Forms.ComboBox();
@@ -130,7 +132,7 @@
             // 
             // tpgAdd
             // 
-            this.tpgAdd.Controls.Add(this.label13);
+            this.tpgAdd.Controls.Add(this.lblConfirmation);
             this.tpgAdd.Controls.Add(this.txtAddDescription);
             this.tpgAdd.Controls.Add(this.btnAdd);
             this.tpgAdd.Controls.Add(this.cbxAddType);
@@ -146,15 +148,16 @@
             this.tpgAdd.Text = "Add New Donation Type";
             this.tpgAdd.UseVisualStyleBackColor = true;
             // 
-            // label13
+            // lblConfirmation
             // 
-            this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(376, 240);
-            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(270, 16);
-            this.label13.TabIndex = 11;
-            this.label13.Text = "[Confirm that donation type has been added]";
+            this.lblConfirmation.AutoSize = true;
+            this.lblConfirmation.Location = new System.Drawing.Point(376, 240);
+            this.lblConfirmation.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmation.Name = "lblConfirmation";
+            this.lblConfirmation.Size = new System.Drawing.Size(163, 16);
+            this.lblConfirmation.TabIndex = 11;
+            this.lblConfirmation.Text = "New Donation type added";
+            this.lblConfirmation.Visible = false;
             // 
             // txtAddDescription
             // 
@@ -233,7 +236,7 @@
             // 
             // nudUpQuantity
             // 
-            this.nudUpQuantity.Location = new System.Drawing.Point(204, 97);
+            this.nudUpQuantity.Location = new System.Drawing.Point(216, 139);
             this.nudUpQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudUpQuantity.Name = "nudUpQuantity";
             this.nudUpQuantity.Size = new System.Drawing.Size(120, 22);
@@ -242,7 +245,7 @@
             // cbxUpType
             // 
             this.cbxUpType.FormattingEnabled = true;
-            this.cbxUpType.Location = new System.Drawing.Point(187, 57);
+            this.cbxUpType.Location = new System.Drawing.Point(216, 97);
             this.cbxUpType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxUpType.Name = "cbxUpType";
             this.cbxUpType.Size = new System.Drawing.Size(121, 24);
@@ -250,7 +253,7 @@
             // 
             // btnUpdate
             // 
-            this.btnUpdate.Location = new System.Drawing.Point(729, 137);
+            this.btnUpdate.Location = new System.Drawing.Point(666, 137);
             this.btnUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(75, 23);
@@ -261,7 +264,7 @@
             // 
             // txtUpDescription
             // 
-            this.txtUpDescription.Location = new System.Drawing.Point(188, 137);
+            this.txtUpDescription.Location = new System.Drawing.Point(216, 182);
             this.txtUpDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtUpDescription.Name = "txtUpDescription";
             this.txtUpDescription.Size = new System.Drawing.Size(100, 22);
@@ -277,20 +280,22 @@
             this.dgvUpdate.RowTemplate.Height = 24;
             this.dgvUpdate.Size = new System.Drawing.Size(525, 150);
             this.dgvUpdate.TabIndex = 1;
+            this.dgvUpdate.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellContentClick);
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(65, 139);
+            this.label8.Location = new System.Drawing.Point(86, 188);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(75, 16);
             this.label8.TabIndex = 6;
             this.label8.Text = "Description";
+            this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(65, 57);
+            this.label6.Location = new System.Drawing.Point(86, 105);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(96, 16);
             this.label6.TabIndex = 5;
@@ -299,7 +304,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(65, 100);
+            this.label9.Location = new System.Drawing.Point(65, 145);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(105, 16);
             this.label9.TabIndex = 7;
@@ -459,6 +464,6 @@
         private System.Windows.Forms.ComboBox cbxUpType;
         private System.Windows.Forms.NumericUpDown nudDelQuantity;
         private System.Windows.Forms.ComboBox cbxDelType;
-        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label lblConfirmation;
     }
 }

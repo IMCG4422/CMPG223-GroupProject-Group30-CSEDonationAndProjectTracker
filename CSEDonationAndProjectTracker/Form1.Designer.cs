@@ -89,7 +89,7 @@
             this.lblHeading.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblHeading.Location = new System.Drawing.Point(60, 0);
             this.lblHeading.Name = "lblHeading";
-            this.lblHeading.Size = new System.Drawing.Size(382, 45);
+            this.lblHeading.Size = new System.Drawing.Size(475, 54);
             this.lblHeading.TabIndex = 1;
             this.lblHeading.Text = "NWU Donations Tracker";
             // 
@@ -179,7 +179,7 @@
             this.lblSponsors.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblSponsors.Location = new System.Drawing.Point(27, 98);
             this.lblSponsors.Name = "lblSponsors";
-            this.lblSponsors.Size = new System.Drawing.Size(79, 21);
+            this.lblSponsors.Size = new System.Drawing.Size(97, 28);
             this.lblSponsors.TabIndex = 2;
             this.lblSponsors.Text = "Sponsors";
             // 
@@ -202,7 +202,7 @@
             this.lblEvents.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblEvents.Location = new System.Drawing.Point(41, 245);
             this.lblEvents.Name = "lblEvents";
-            this.lblEvents.Size = new System.Drawing.Size(60, 21);
+            this.lblEvents.Size = new System.Drawing.Size(74, 28);
             this.lblEvents.TabIndex = 3;
             this.lblEvents.Text = "Events";
             // 
@@ -214,7 +214,7 @@
             this.lblVolunteers.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblVolunteers.Location = new System.Drawing.Point(27, 384);
             this.lblVolunteers.Name = "lblVolunteers";
-            this.lblVolunteers.Size = new System.Drawing.Size(92, 21);
+            this.lblVolunteers.Size = new System.Drawing.Size(113, 28);
             this.lblVolunteers.TabIndex = 4;
             this.lblVolunteers.Text = "Volunteers";
             // 
@@ -259,7 +259,7 @@
             this.lblDonationTypes.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblDonationTypes.Location = new System.Drawing.Point(2, 514);
             this.lblDonationTypes.Name = "lblDonationTypes";
-            this.lblDonationTypes.Size = new System.Drawing.Size(118, 20);
+            this.lblDonationTypes.Size = new System.Drawing.Size(151, 25);
             this.lblDonationTypes.TabIndex = 5;
             this.lblDonationTypes.Text = "Donation Types";
             // 
@@ -271,7 +271,7 @@
             this.label7.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label7.Location = new System.Drawing.Point(2, 644);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(125, 20);
+            this.label7.Size = new System.Drawing.Size(158, 25);
             this.label7.TabIndex = 6;
             this.label7.Text = "Request Reports";
             // 
@@ -310,7 +310,7 @@
             this.pictureBigLogo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBigLogo.Location = new System.Drawing.Point(35, 0);
             this.pictureBigLogo.Name = "pictureBigLogo";
-            this.pictureBigLogo.Size = new System.Drawing.Size(986, 689);
+            this.pictureBigLogo.Size = new System.Drawing.Size(986, 682);
             this.pictureBigLogo.TabIndex = 5;
             this.pictureBigLogo.TabStop = false;
             // 
@@ -321,9 +321,9 @@
             this.lblQuote.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lblQuote.Font = new System.Drawing.Font("Segoe UI", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblQuote.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblQuote.Location = new System.Drawing.Point(35, 689);
+            this.lblQuote.Location = new System.Drawing.Point(35, 682);
             this.lblQuote.Name = "lblQuote";
-            this.lblQuote.Size = new System.Drawing.Size(633, 21);
+            this.lblQuote.Size = new System.Drawing.Size(810, 28);
             this.lblQuote.TabIndex = 4;
             this.lblQuote.Text = "“It’s not how much we give, but how much love we put into giving.” – Mother Teres" +
     "a";
