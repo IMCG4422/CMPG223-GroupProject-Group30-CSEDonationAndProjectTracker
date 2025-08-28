@@ -5,6 +5,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,9 +17,9 @@ namespace CSEDonationAndProjectTracker
         private readonly string conStr =
     @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
 
-        
+
         // 2️  Reusable objects (declare once, use many)
-        
+
         private SqlConnection conn;
         private SqlCommand cmd;
         private SqlDataAdapter dataAdapter;
