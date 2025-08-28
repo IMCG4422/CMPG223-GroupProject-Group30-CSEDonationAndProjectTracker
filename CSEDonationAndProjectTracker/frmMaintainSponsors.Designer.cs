@@ -35,12 +35,12 @@
             this.dgvSponsors1 = new System.Windows.Forms.DataGridView();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.lblOutputAS = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.txtEmailAdd = new System.Windows.Forms.TextBox();
             this.lblEmailS = new System.Windows.Forms.Label();
-            this.button5 = new System.Windows.Forms.Button();
-            this.textBox10 = new System.Windows.Forms.TextBox();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.dataGridView3 = new System.Windows.Forms.DataGridView();
+            this.btnAddSponsor = new System.Windows.Forms.Button();
+            this.txtLastNameAdd = new System.Windows.Forms.TextBox();
+            this.txtNameAdd = new System.Windows.Forms.TextBox();
+            this.dgvAddSponsors = new System.Windows.Forms.DataGridView();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.tabPage2 = new System.Windows.Forms.TabPage();
@@ -63,7 +63,7 @@
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSponsors1)).BeginInit();
             this.tabPage3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAddSponsors)).BeginInit();
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).BeginInit();
             this.tabPage4.SuspendLayout();
@@ -111,6 +111,8 @@
             this.cbxSearchS.Name = "cbxSearchS";
             this.cbxSearchS.Size = new System.Drawing.Size(121, 21);
             this.cbxSearchS.TabIndex = 5;
+            this.cbxSearchS.SelectedIndexChanged += new System.EventHandler(this.cbxSearchS_SelectedIndexChanged);
+            this.cbxSearchS.TextChanged += new System.EventHandler(this.cbxSearchS_TextChanged);
             // 
             // dgvSponsors1
             // 
@@ -123,12 +125,12 @@
             // tabPage3
             // 
             this.tabPage3.Controls.Add(this.lblOutputAS);
-            this.tabPage3.Controls.Add(this.textBox3);
+            this.tabPage3.Controls.Add(this.txtEmailAdd);
             this.tabPage3.Controls.Add(this.lblEmailS);
-            this.tabPage3.Controls.Add(this.button5);
-            this.tabPage3.Controls.Add(this.textBox10);
-            this.tabPage3.Controls.Add(this.textBox9);
-            this.tabPage3.Controls.Add(this.dataGridView3);
+            this.tabPage3.Controls.Add(this.btnAddSponsor);
+            this.tabPage3.Controls.Add(this.txtLastNameAdd);
+            this.tabPage3.Controls.Add(this.txtNameAdd);
+            this.tabPage3.Controls.Add(this.dgvAddSponsors);
             this.tabPage3.Controls.Add(this.label11);
             this.tabPage3.Controls.Add(this.label10);
             this.tabPage3.Location = new System.Drawing.Point(4, 22);
@@ -147,12 +149,12 @@
             this.lblOutputAS.TabIndex = 8;
             this.lblOutputAS.Text = "[Confirm that sponsor is added]";
             // 
-            // textBox3
+            // txtEmailAdd
             // 
-            this.textBox3.Location = new System.Drawing.Point(240, 132);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(100, 20);
-            this.textBox3.TabIndex = 7;
+            this.txtEmailAdd.Location = new System.Drawing.Point(240, 132);
+            this.txtEmailAdd.Name = "txtEmailAdd";
+            this.txtEmailAdd.Size = new System.Drawing.Size(100, 20);
+            this.txtEmailAdd.TabIndex = 7;
             // 
             // lblEmailS
             // 
@@ -163,36 +165,37 @@
             this.lblEmailS.TabIndex = 6;
             this.lblEmailS.Text = "Email:";
             // 
-            // button5
+            // btnAddSponsor
             // 
-            this.button5.Location = new System.Drawing.Point(440, 81);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(75, 23);
-            this.button5.TabIndex = 2;
-            this.button5.Text = "Add";
-            this.button5.UseVisualStyleBackColor = true;
+            this.btnAddSponsor.Location = new System.Drawing.Point(440, 81);
+            this.btnAddSponsor.Name = "btnAddSponsor";
+            this.btnAddSponsor.Size = new System.Drawing.Size(75, 23);
+            this.btnAddSponsor.TabIndex = 2;
+            this.btnAddSponsor.Text = "Add";
+            this.btnAddSponsor.UseVisualStyleBackColor = true;
+            this.btnAddSponsor.Click += new System.EventHandler(this.btnAddSponsor_Click);
             // 
-            // textBox10
+            // txtLastNameAdd
             // 
-            this.textBox10.Location = new System.Drawing.Point(240, 79);
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new System.Drawing.Size(100, 20);
-            this.textBox10.TabIndex = 5;
+            this.txtLastNameAdd.Location = new System.Drawing.Point(240, 79);
+            this.txtLastNameAdd.Name = "txtLastNameAdd";
+            this.txtLastNameAdd.Size = new System.Drawing.Size(100, 20);
+            this.txtLastNameAdd.TabIndex = 5;
             // 
-            // textBox9
+            // txtNameAdd
             // 
-            this.textBox9.Location = new System.Drawing.Point(202, 42);
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(100, 20);
-            this.textBox9.TabIndex = 4;
+            this.txtNameAdd.Location = new System.Drawing.Point(202, 42);
+            this.txtNameAdd.Name = "txtNameAdd";
+            this.txtNameAdd.Size = new System.Drawing.Size(100, 20);
+            this.txtNameAdd.TabIndex = 4;
             // 
-            // dataGridView3
+            // dgvAddSponsors
             // 
-            this.dataGridView3.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView3.Location = new System.Drawing.Point(27, 236);
-            this.dataGridView3.Name = "dataGridView3";
-            this.dataGridView3.Size = new System.Drawing.Size(743, 166);
-            this.dataGridView3.TabIndex = 0;
+            this.dgvAddSponsors.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAddSponsors.Location = new System.Drawing.Point(27, 236);
+            this.dgvAddSponsors.Name = "dgvAddSponsors";
+            this.dgvAddSponsors.Size = new System.Drawing.Size(743, 166);
+            this.dgvAddSponsors.TabIndex = 0;
             // 
             // label11
             // 
@@ -391,7 +394,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvSponsors1)).EndInit();
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAddSponsors)).EndInit();
             this.tabPage2.ResumeLayout(false);
             this.tabPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).EndInit();
@@ -410,16 +413,16 @@
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TabPage tabPage4;
         private System.Windows.Forms.DataGridView dgvSponsors1;
-        private System.Windows.Forms.DataGridView dataGridView3;
+        private System.Windows.Forms.DataGridView dgvAddSponsors;
         private System.Windows.Forms.ComboBox cbxSearchS;
-        private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.TextBox textBox10;
-        private System.Windows.Forms.TextBox textBox9;
+        private System.Windows.Forms.Button btnAddSponsor;
+        private System.Windows.Forms.TextBox txtLastNameAdd;
+        private System.Windows.Forms.TextBox txtNameAdd;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label lblSearchS;
         private System.Windows.Forms.Label lblOutputAS;
-        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.TextBox txtEmailAdd;
         private System.Windows.Forms.Label lblEmailS;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbxVEmail;
