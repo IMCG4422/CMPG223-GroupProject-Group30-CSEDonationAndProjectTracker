@@ -4,7 +4,6 @@ C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\b
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDonationAndProjectTracker.exe
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\CSEDonationAndProjectTracker.pdb
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.csproj.AssemblyReference.cache
-C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.Form1.resources
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmMaintainEvents.resources
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.Properties.Resources.resources
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.csproj.GenerateResource.cache
@@ -33,3 +32,6 @@ C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProje
 C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.exe
 C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.pdb
 C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.exe.config
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmDefault.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmMaintainDonationTypes.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmRecordAttendees.resources
