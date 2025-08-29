@@ -40,8 +40,8 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dtpAddDate = new System.Windows.Forms.DateTimePicker();
-            this.tbxAddDesctription = new System.Windows.Forms.TextBox();
-            this.tbxAddName = new System.Windows.Forms.TextBox();
+            this.txtAddDesc = new System.Windows.Forms.TextBox();
+            this.txtAddName = new System.Windows.Forms.TextBox();
             this.dgvAdd = new System.Windows.Forms.DataGridView();
             this.tbcUpdate = new System.Windows.Forms.TabPage();
             this.label12 = new System.Windows.Forms.Label();
@@ -51,7 +51,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.dtpUpdateDate = new System.Windows.Forms.DateTimePicker();
-            this.tbxUpdateDesc = new System.Windows.Forms.TextBox();
+            this.txtUpdateDesc = new System.Windows.Forms.TextBox();
             this.dgvUpdate = new System.Windows.Forms.DataGridView();
             this.tbcDelete = new System.Windows.Forms.TabPage();
             this.label21 = new System.Windows.Forms.Label();
@@ -172,8 +172,8 @@
             this.tbcPage2.Controls.Add(this.label4);
             this.tbcPage2.Controls.Add(this.label3);
             this.tbcPage2.Controls.Add(this.dtpAddDate);
-            this.tbcPage2.Controls.Add(this.tbxAddDesctription);
-            this.tbcPage2.Controls.Add(this.tbxAddName);
+            this.tbcPage2.Controls.Add(this.txtAddDesc);
+            this.tbcPage2.Controls.Add(this.txtAddName);
             this.tbcPage2.Controls.Add(this.dgvAdd);
             this.tbcPage2.Location = new System.Drawing.Point(4, 25);
             this.tbcPage2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -203,6 +203,7 @@
             this.btnAdd.TabIndex = 8;
             this.btnAdd.Text = "Add";
             this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // label5
             // 
@@ -240,22 +241,22 @@
             this.dtpAddDate.Size = new System.Drawing.Size(200, 22);
             this.dtpAddDate.TabIndex = 0;
             // 
-            // tbxAddDesctription
+            // txtAddDesc
             // 
-            this.tbxAddDesctription.Location = new System.Drawing.Point(605, 72);
-            this.tbxAddDesctription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbxAddDesctription.Name = "tbxAddDesctription";
-            this.tbxAddDesctription.Size = new System.Drawing.Size(337, 22);
-            this.tbxAddDesctription.TabIndex = 2;
-            this.tbxAddDesctription.Text = "Please Enter a brief decsription4";
+            this.txtAddDesc.Location = new System.Drawing.Point(605, 72);
+            this.txtAddDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtAddDesc.Name = "txtAddDesc";
+            this.txtAddDesc.Size = new System.Drawing.Size(337, 22);
+            this.txtAddDesc.TabIndex = 2;
+            this.txtAddDesc.Text = "Please Enter a brief decsription4";
             // 
-            // tbxAddName
+            // txtAddName
             // 
-            this.tbxAddName.Location = new System.Drawing.Point(192, 78);
-            this.tbxAddName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbxAddName.Name = "tbxAddName";
-            this.tbxAddName.Size = new System.Drawing.Size(133, 22);
-            this.tbxAddName.TabIndex = 1;
+            this.txtAddName.Location = new System.Drawing.Point(192, 78);
+            this.txtAddName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtAddName.Name = "txtAddName";
+            this.txtAddName.Size = new System.Drawing.Size(133, 22);
+            this.txtAddName.TabIndex = 1;
             // 
             // dgvAdd
             // 
@@ -277,7 +278,7 @@
             this.tbcUpdate.Controls.Add(this.label8);
             this.tbcUpdate.Controls.Add(this.label7);
             this.tbcUpdate.Controls.Add(this.dtpUpdateDate);
-            this.tbcUpdate.Controls.Add(this.tbxUpdateDesc);
+            this.tbcUpdate.Controls.Add(this.txtUpdateDesc);
             this.tbcUpdate.Controls.Add(this.dgvUpdate);
             this.tbcUpdate.Location = new System.Drawing.Point(4, 25);
             this.tbcUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -304,6 +305,8 @@
             this.cbxUpdateSearch.Name = "cbxUpdateSearch";
             this.cbxUpdateSearch.Size = new System.Drawing.Size(121, 24);
             this.cbxUpdateSearch.TabIndex = 0;
+            this.cbxUpdateSearch.SelectedIndexChanged += new System.EventHandler(this.cbxUpdateSearch_SelectedIndexChanged);
+            this.cbxUpdateSearch.TextChanged += new System.EventHandler(this.cbxUpdateSearch_TextChanged);
             // 
             // label10
             // 
@@ -322,6 +325,7 @@
             this.btnUpdate.TabIndex = 10;
             this.btnUpdate.Text = "Update Event";
             this.btnUpdate.UseVisualStyleBackColor = true;
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // label8
             // 
@@ -349,13 +353,13 @@
             this.dtpUpdateDate.Size = new System.Drawing.Size(200, 22);
             this.dtpUpdateDate.TabIndex = 4;
             // 
-            // tbxUpdateDesc
+            // txtUpdateDesc
             // 
-            this.tbxUpdateDesc.Location = new System.Drawing.Point(664, 39);
-            this.tbxUpdateDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbxUpdateDesc.Name = "tbxUpdateDesc";
-            this.tbxUpdateDesc.Size = new System.Drawing.Size(333, 22);
-            this.tbxUpdateDesc.TabIndex = 2;
+            this.txtUpdateDesc.Location = new System.Drawing.Point(664, 39);
+            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtUpdateDesc.Name = "txtUpdateDesc";
+            this.txtUpdateDesc.Size = new System.Drawing.Size(333, 22);
+            this.txtUpdateDesc.TabIndex = 2;
             // 
             // dgvUpdate
             // 
@@ -751,8 +755,8 @@
         private System.Windows.Forms.TabPage tbcDelete;
         private System.Windows.Forms.DataGridView dgvShowCurrent;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox tbxAddDesctription;
-        private System.Windows.Forms.TextBox tbxAddName;
+        private System.Windows.Forms.TextBox txtAddDesc;
+        private System.Windows.Forms.TextBox txtAddName;
         private System.Windows.Forms.DataGridView dgvAdd;
         private System.DirectoryServices.DirectorySearcher directorySearcher1;
         private System.Windows.Forms.DateTimePicker dtpAddDate;
@@ -762,7 +766,7 @@
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.DataGridView dgvUpdate;
         private System.ComponentModel.BackgroundWorker backgroundWorker2;
-        private System.Windows.Forms.TextBox tbxUpdateDesc;
+        private System.Windows.Forms.TextBox txtUpdateDesc;
         private System.Windows.Forms.DateTimePicker dtpUpdateDate;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Button btnUpdate;
