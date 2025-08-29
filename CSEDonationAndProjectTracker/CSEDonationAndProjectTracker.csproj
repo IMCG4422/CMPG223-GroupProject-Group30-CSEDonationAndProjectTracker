@@ -160,6 +160,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\CMPG223_RecordDonations.png" />
     <None Include="Resources\OpenSidePanelTransparrent.png" />
     <None Include="Resources\CloseSidePanel_TransParrent.png" />
     <None Include="Resources\CMPG223_OpenSidePanel_Transparrent.png" />
