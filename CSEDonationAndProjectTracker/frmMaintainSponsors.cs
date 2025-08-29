@@ -14,8 +14,11 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainSponsors : Form
     {
+        
+
         //string connectionString = @"Data Source=DESKTOP-T6A3DV8\\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
         string connectionString = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
+
         DataTable allSponsors = new DataTable();
         public frmMaintainSponsors()
         {
@@ -24,10 +27,13 @@ namespace CSEDonationAndProjectTracker
 
         private void frmMaintainSponsors_Load(object sender, EventArgs e)
         {
+            
             LoadSponsors(); 
+            
         }
         private void LoadSponsors()
         {
+            
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
@@ -62,10 +68,12 @@ namespace CSEDonationAndProjectTracker
                     dgvSponsors1.DataSource = allSponsors;
                 }
             }
+            
         }
 
         private void cbxSearchS_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
             if (cbxSearchS.SelectedValue != null && int.TryParse(cbxSearchS.SelectedValue.ToString(), out int sponsorID))
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -83,10 +91,12 @@ namespace CSEDonationAndProjectTracker
                     }
                 }
             }
+            
         }
 
         private void cbxSearchS_TextChanged(object sender, EventArgs e)
         {
+            
             string filterText = cbxSearchS.Text.Trim();
 
             if (string.IsNullOrEmpty(filterText))
@@ -101,6 +111,7 @@ namespace CSEDonationAndProjectTracker
                 dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' OR FullName LIKE '%{filterText}%'";
                 dgvSponsors1.DataSource = dv;
             }
+            
 
         }
 
@@ -123,56 +134,47 @@ namespace CSEDonationAndProjectTracker
         {
 
         }
-
+        
         
         //Design Gradients
         private void panel3_Paint(object sender, PaintEventArgs e)
         {
-            /*
-            Rectangle rect = ((Panel)sender).ClientRectangle;
-            if (rect.Width == 0 || rect.Height == 0) return;
 
-            Color startColor = ColorTranslator.FromHtml("#2B1515"); // bottom-right (dark brown)
-            Color endColor = ColorTranslator.FromHtml("#F5F5F5");   // top-left (light gray)
+            Rectangle rect = new Rectangle(0, 0, 1154, 644);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");  // deep navy/blue
+
+            // Bottom: peach-pink (muted for dark mode)
+            Color bottomColor = ColorTranslator.FromHtml("#C97B6A");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
-                startColor,
-                endColor,
-                LinearGradientMode.BackwardDiagonal)) // BR -> TL
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
             {
                 e.Graphics.FillRectangle(brush, rect);
             }
-            */
-            // No base call → we fully paint the background ourselves
-            Rectangle rect = this.ClientRectangle;
-            if (rect.Width <= 0 || rect.Height <= 0) return;
 
-            // Start (top-left): blue-grey; End (bottom-right): lighter green
-            Color start = ColorTranslator.FromHtml("#1E252E"); // sidebar/top tone
-            Color end = ColorTranslator.FromHtml("#8BC5C7"); // lighter green/teal
-
-            using (var brush = new LinearGradientBrush(
-                       rect, start, end, LinearGradientMode.ForwardDiagonal)) // TL -> BR
-            {
-                e.Graphics.FillRectangle(brush, rect);
-            }
         }
 
         
         private void panelAddNewSponsors_Paint(object sender, PaintEventArgs e)
         {
-            Rectangle rect = ((Panel)sender).ClientRectangle;
-            if (rect.Width == 0 || rect.Height == 0) return;
+            Rectangle rect = new Rectangle(0, 0, 1154, 644);
 
-            Color startColor = ColorTranslator.FromHtml("#2B1515"); // bottom-left
-            Color endColor = ColorTranslator.FromHtml("#F5F5F5");   // top-right
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");  // deep navy/blue
+
+            // Bottom: peach-pink (muted for dark mode)
+            Color bottomColor = ColorTranslator.FromHtml("#C97B6A");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
-                startColor,
-                endColor,
-                LinearGradientMode.ForwardDiagonal)) // bottom-left to top-right
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
             {
                 e.Graphics.FillRectangle(brush, rect);
             }
@@ -180,17 +182,19 @@ namespace CSEDonationAndProjectTracker
 
         private void panelUpdateSponsors_Paint(object sender, PaintEventArgs e)
         {
-            Rectangle rect = ((Panel)sender).ClientRectangle;
-            if (rect.Width == 0 || rect.Height == 0) return;
+            Rectangle rect = new Rectangle(0, 0, 1154, 644);
 
-            Color topColor = ColorTranslator.FromHtml("#F5F5F5");   // top (light gray / whitish)
-            Color bottomColor = ColorTranslator.FromHtml("#2B1515"); // bottom (dark brown)
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");  // deep navy/blue
+
+            // Bottom: peach-pink (muted for dark mode)
+            Color bottomColor = ColorTranslator.FromHtml("#C97B6A");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
                 topColor,
                 bottomColor,
-                LinearGradientMode.Vertical)) // Top → Bottom
+                LinearGradientMode.Vertical)) // top → bottom
             {
                 e.Graphics.FillRectangle(brush, rect);
             }
@@ -198,22 +202,48 @@ namespace CSEDonationAndProjectTracker
 
         private void panelDeleteSponsors_Paint(object sender, PaintEventArgs e)
         {
-            Rectangle rect = ((Panel)sender).ClientRectangle;
-            if (rect.Width == 0 || rect.Height == 0) return;
+            Rectangle rect = new Rectangle(0, 0, 1154, 644);
 
-            Color startColor = ColorTranslator.FromHtml("#2B1515"); // bottom-left
-            Color endColor = ColorTranslator.FromHtml("#F5F5F5");   // top-right
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");  // deep navy/blue
+
+            // Bottom: peach-pink (muted for dark mode)
+            Color bottomColor = ColorTranslator.FromHtml("#C97B6A");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
-                startColor,
-                endColor,
-                LinearGradientMode.ForwardDiagonal)) // bottom-left to top-right
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
             {
                 e.Graphics.FillRectangle(brush, rect);
             }
         }
 
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void btnMaximise_Click(object sender, EventArgs e)
+        {
+            /*
+            if (this.WindowState == FormWindowState.Maximized)
+            {
+                this.WindowState = FormWindowState.Normal;
+                panelLineChart.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            }
+            else
+            {
+                this.WindowState = FormWindowState.Maximized;
+            }
+            */
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
     
 }
