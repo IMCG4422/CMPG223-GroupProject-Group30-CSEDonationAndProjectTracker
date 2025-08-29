@@ -210,5 +210,21 @@ namespace CSEDonationAndProjectTracker
             this.Activate();
             */
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new frmRecordAttendees()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+        }
     }
 }
