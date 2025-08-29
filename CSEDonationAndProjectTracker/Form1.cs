@@ -210,5 +210,21 @@ namespace CSEDonationAndProjectTracker
             this.Activate();
             */
         }
+
+        private void btnReceiveDonations_Click(object sender, EventArgs e)
+        {
+            this.Hide(); //Hide the the current form
+
+            using (var dlg = new frmReceiveDonations()
+            {
+                StartPosition = FormStartPosition.CenterScreen
+            })
+            {
+                dlg.ShowDialog();
+            }
+
+            this.Show();
+            this.Activate();
+        }
     }
 }
