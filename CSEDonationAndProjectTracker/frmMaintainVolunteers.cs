@@ -22,7 +22,7 @@ namespace CSEDonationAndProjectTracker
        SqlDataAdapter Adapter;
        DataSet ds;
        //DataTable dt;
-        SqlCommand cmd;
+        //SqlCommand cmd;
         public frmMaintainVolunteers()
         {
             InitializeComponent();
@@ -30,6 +30,10 @@ namespace CSEDonationAndProjectTracker
             PopulateComboBox("");
             cbxSearchVolunteers.SelectedIndexChanged += cbxSearchVolunteers_SelectedIndexChanged;
             cbxSearchVolunteers.TextChanged += cbxSearchVolunteers_TextChanged;
+            cbxVName.SelectedIndexChanged += cbxVName_SelectedIndexChanged;
+            cbxVName.TextChanged += cbxVName_TextChanged;
+            cbxVDelete.SelectedIndexChanged += cbxVName_SelectedIndexChanged;
+            cbxVDelete.TextChanged += cbxVName_TextChanged;
         }
         private void LoadTable()
         {
@@ -37,8 +41,8 @@ namespace CSEDonationAndProjectTracker
             {
                 conn.Open();
                 string query = @"SELECT * FROM dbo.VOLUNTEER";
-                 
-                 cmd = new SqlCommand(query, conn);
+
+                SqlCommand cmd = new SqlCommand(query, conn);
                 DataTable dt = new DataTable();
                 dt.Load(cmd.ExecuteReader());
                // Adapter = new SqlDataAdapter(cmd);
@@ -55,24 +59,30 @@ namespace CSEDonationAndProjectTracker
         }
         private void PopulateComboBox(string filterText)
         {
-           /* if (string.IsNullOrWhiteSpace(filterText) || filterText.Length < 2)
+           /*if (string.IsNullOrWhiteSpace(filterText) || filterText.Length < 2)
             {
                 cbxSearchVolunteers.Items.Clear();
                 return;
-            }
-           */
+            }*/
+           
             using (SqlConnection conn = new SqlConnection(constr))
             {
                 conn.Open();
                 string query = "SELECT Volunteer_FirstName FROM dbo.VOLUNTEER WHERE Volunteer_FirstName LIKE @Search";
-                cmd = new SqlCommand(query, conn);
+                SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@Search", "%" + filterText + "%");
 
                 SqlDataReader reader = cmd.ExecuteReader();
                 cbxSearchVolunteers.Items.Clear(); // Clear existing items
+                cbxVName.Items.Clear(); // Clear existing items
+                cbxVDelete.Items.Clear(); // Clear existing items
+
                 while (reader.Read())
                 {
                     cbxSearchVolunteers.Items.Add(reader["Volunteer_FirstName"].ToString()); // Add new item
+                    cbxVName.Items.Add(reader["Volunteer_FirstName"].ToString()); // Add new item
+                    cbxVDelete.Items.Add(reader["Volunteer_FirstName"].ToString()); // Add new item
+
                 }
                 reader.Close();
 
@@ -80,23 +90,109 @@ namespace CSEDonationAndProjectTracker
         }
         private void FilterGrid()
         {
+            
             using ( conn = new SqlConnection(constr))
             {
                 conn.Open();
-                string query =
+               string  query =
                     "SELECT Volunteer_ID, Volunteer_FirstName, Volunteer_LastName, Volunteer_Email " +
                     "FROM dbo.VOLUNTEER " +
                     "WHERE Volunteer_FirstName LIKE @Search";
 
-                cmd = new SqlCommand(query, conn);
+
+                SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@Search", "%" + cbxSearchVolunteers.Text.Trim() + "%");
 
-                 //Adapter = new SqlDataAdapter(cmd);
-                 DataTable dt = new DataTable();
+                //Adapter = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
                 //Adapter.Fill(dt);
                 dt.Load(cmd.ExecuteReader());
 
                 dgvShowCurrentV.DataSource = dt;
+                
+
+            }
+        }
+        private void FilterUpdate()
+        {
+
+            using (conn = new SqlConnection(constr))
+            {
+                conn.Open();
+                string query =
+                     "SELECT Volunteer_ID, Volunteer_FirstName, Volunteer_LastName, Volunteer_Email " +
+                     "FROM dbo.VOLUNTEER " +
+                     "WHERE Volunteer_FirstName LIKE @Search";
+
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                //cmd.Parameters.AddWithValue("@Search", "%" + cbxSearchVolunteers.Text.Trim() + "%");
+
+
+                cmd.Parameters.AddWithValue("@Search", "%" + cbxVName.Text.Trim() + "%");
+                // cmd.Parameters.AddWithValue("@Search", "%" + cbxVDelete.Text.Trim() + "%");
+
+
+                //Adapter = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                //Adapter.Fill(dt);
+                dt.Load(cmd.ExecuteReader());
+
+                dgvUpdateV.DataSource = dt;
+                if (cbxVName.SelectedItem != null)
+                {
+                  
+                   
+
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        string lastName = reader["Volunteer_LastName"].ToString();
+                        string email = reader["Volunteer_Email"].ToString();
+                        cbxVSurname.Text = lastName;
+                        cbxVEmail.Text = email;
+                    }
+                    reader.Close();
+                }
+
+            }
+        }
+        private void FilterDelete()
+        {
+
+            using (conn = new SqlConnection(constr))
+            {
+                conn.Open();
+                string query =
+                     "SELECT Volunteer_ID, Volunteer_FirstName, Volunteer_LastName, Volunteer_Email " +
+                     "FROM dbo.VOLUNTEER " +
+                     "WHERE Volunteer_FirstName LIKE @Search";
+
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+               
+                cmd.Parameters.AddWithValue("@Search", "%" + cbxVDelete.Text.Trim() + "%");
+
+
+                //Adapter = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                //Adapter.Fill(dt);
+                dt.Load(cmd.ExecuteReader());
+                dgvDeleteV.DataSource = dt;
+                if (cbxVDelete.SelectedItem != null)
+                {
+
+
+
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        string Name = reader["Volunteer_FirstName"].ToString();
+                        cbxVDelete.Text = Name;
+                        
+                    }
+                    reader.Close();
+                }
 
             }
         }
@@ -115,42 +211,91 @@ namespace CSEDonationAndProjectTracker
             FilterGrid();
         }
 
-        private void button5_Click(object sender, EventArgs e)
-        {
-            string firstName = txtNameAdd.Text.Trim();
-            string lastName = txtSurnameAdd.Text.Trim();
-            string email = txtEmailAdd.Text.Trim();
+       
 
-            // Error Handling
-            if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(email))
+        private void button5_Click_1(object sender, EventArgs e)
+        {
+            {
+                string firstName = txtNameAdd.Text.Trim();
+                string lastName = txtSurnameAdd.Text.Trim();
+                string email = txtEmailAdd.Text.Trim();
+
+                // Error Handling
+                if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(email))
+                {
+                    MessageBox.Show("Please fill in all fields.");
+                    return;
+                }
+
+                using (conn = new SqlConnection(constr))
+                {
+                    try
+                    {
+                        conn.Open();
+                        SqlCommand cmd = new SqlCommand("AddVolunteer", conn);
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@FirstName", firstName);
+                        cmd.Parameters.AddWithValue("@LastName", lastName);
+                        cmd.Parameters.AddWithValue("@Email", email);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        if (rowsAffected > 0)
+                        {
+                            label2.Text = "Volunteer added successfully.";
+                            // Optionally clear the text boxes OR YOU CAN SAY refreshes the form
+                            txtNameAdd.Clear();
+                            txtSurnameAdd.Clear();
+                            txtEmailAdd.Clear();
+                            LoadTable();
+                        }
+                        else
+                        {
+                            label2.Text = "Failed to add volunteer.";
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Error: " + ex.Message);
+                    }
+                }
+            }
+        }
+
+        private void btnUpdateV_Click(object sender, EventArgs e)
+        {
+            string firstName = cbxVName.Text.Trim();
+            string lastName = cbxVSurname.Text.Trim();
+            string email = cbxVEmail.Text.Trim();
+
+            if (firstName == "" || lastName =="" || email=="")
             {
                 MessageBox.Show("Please fill in all fields.");
                 return;
             }
 
-            using ( conn = new SqlConnection(constr))
+            using (SqlConnection conn = new SqlConnection(constr))
             {
                 try
                 {
                     conn.Open();
-                    cmd = new SqlCommand("AddVolunteer", conn);
+                    SqlCommand cmd = new SqlCommand("UpdateVolunteer", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@FirstName", firstName);
                     cmd.Parameters.AddWithValue("@LastName", lastName);
                     cmd.Parameters.AddWithValue("@Email", email);
-                    cmd.ExecuteNonQuery();
+
                     int rowsAffected = cmd.ExecuteNonQuery();
                     if (rowsAffected > 0)
                     {
-                        label2.Text = "Volunteer added successfully.";
-                        // Optionally clear the text boxes OR YOU CAN SAY refreshes the form
-                        txtNameAdd.Clear();
-                        txtSurnameAdd.Clear();
-                        txtEmailAdd.Clear();
+                        label1.Text ="Volunteer updated successfully.";
+                        cbxVName.Items.Clear();
+                        cbxVSurname.Items.Clear();
+                        cbxVEmail.Items.Clear();
+                        LoadTable(); // Refresh the DataGridView
                     }
                     else
                     {
-                        label2.Text = "Failed to add volunteer.";
+                        label1.Text = "Failed to update volunteer.";
                     }
                 }
                 catch (Exception ex)
@@ -158,6 +303,66 @@ namespace CSEDonationAndProjectTracker
                     MessageBox.Show("Error: " + ex.Message);
                 }
             }
+        }
+
+        private void cbxVName_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterUpdate();
+            PopulateComboBox("");
+        }
+
+        private void cbxVName_TextChanged(object sender, EventArgs e)
+        {
+            FilterUpdate();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (cbxVDelete.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a volunteer to delete.");
+                return;
+            }
+
+            string firstName = cbxVDelete.SelectedItem.ToString();
+
+            using (SqlConnection conn = new SqlConnection(constr))
+            {
+                try
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand("DeleteVolunteer", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@FirstName", firstName);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    if (rowsAffected > 0)
+                    {
+                        lblOutputD.Text = "Volunteer deleted successfully.";
+                        cbxVDelete.Items.Clear();
+               
+                        LoadTable(); // Refresh the DataGridView
+                    }
+                    else
+                    {
+                        lblOutputD.Text = "Failed to delete volunteer.";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
+        }
+
+        private void cbxVDelete_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FilterDelete();
+        }
+
+        private void cbxVDelete_TextChanged(object sender, EventArgs e)
+        {
+            FilterDelete();
         }
     }
 }

@@ -44,7 +44,7 @@
             this.lblSurname = new System.Windows.Forms.Label();
             this.lblName = new System.Windows.Forms.Label();
             this.tpgUpdateVol = new System.Windows.Forms.TabPage();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnUpdateV = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.cbxVEmail = new System.Windows.Forms.ComboBox();
             this.cbxVSurname = new System.Windows.Forms.ComboBox();
@@ -56,7 +56,7 @@
             this.tpgDeleteVol = new System.Windows.Forms.TabPage();
             this.button2 = new System.Windows.Forms.Button();
             this.lblOutputD = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.cbxVDelete = new System.Windows.Forms.ComboBox();
             this.lblNameD = new System.Windows.Forms.Label();
             this.dgvDeleteV = new System.Windows.Forms.DataGridView();
             this.tabControl1.SuspendLayout();
@@ -101,7 +101,7 @@
             // 
             this.cbxSearchVolunteers.FormattingEnabled = true;
             this.cbxSearchVolunteers.Location = new System.Drawing.Point(604, 113);
-            this.cbxSearchVolunteers.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxSearchVolunteers.Margin = new System.Windows.Forms.Padding(4);
             this.cbxSearchVolunteers.Name = "cbxSearchVolunteers";
             this.cbxSearchVolunteers.Size = new System.Drawing.Size(160, 24);
             this.cbxSearchVolunteers.TabIndex = 2;
@@ -149,12 +149,13 @@
             // button5
             // 
             this.button5.Location = new System.Drawing.Point(679, 80);
-            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Margin = new System.Windows.Forms.Padding(4);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(100, 28);
             this.button5.TabIndex = 8;
             this.button5.Text = "Add";
             this.button5.UseVisualStyleBackColor = true;
+            this.button5.Click += new System.EventHandler(this.button5_Click_1);
             // 
             // label2
             // 
@@ -230,7 +231,7 @@
             // 
             // tpgUpdateVol
             // 
-            this.tpgUpdateVol.Controls.Add(this.button1);
+            this.tpgUpdateVol.Controls.Add(this.btnUpdateV);
             this.tpgUpdateVol.Controls.Add(this.label1);
             this.tpgUpdateVol.Controls.Add(this.cbxVEmail);
             this.tpgUpdateVol.Controls.Add(this.cbxVSurname);
@@ -247,15 +248,16 @@
             this.tpgUpdateVol.Text = "Update Volunteers";
             this.tpgUpdateVol.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // btnUpdateV
             // 
-            this.button1.Location = new System.Drawing.Point(739, 70);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(100, 28);
-            this.button1.TabIndex = 14;
-            this.button1.Text = "Update";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnUpdateV.Location = new System.Drawing.Point(739, 70);
+            this.btnUpdateV.Margin = new System.Windows.Forms.Padding(4);
+            this.btnUpdateV.Name = "btnUpdateV";
+            this.btnUpdateV.Size = new System.Drawing.Size(100, 28);
+            this.btnUpdateV.TabIndex = 14;
+            this.btnUpdateV.Text = "Update";
+            this.btnUpdateV.UseVisualStyleBackColor = true;
+            this.btnUpdateV.Click += new System.EventHandler(this.btnUpdateV_Click);
             // 
             // label1
             // 
@@ -271,7 +273,7 @@
             // 
             this.cbxVEmail.FormattingEnabled = true;
             this.cbxVEmail.Location = new System.Drawing.Point(199, 124);
-            this.cbxVEmail.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxVEmail.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVEmail.Name = "cbxVEmail";
             this.cbxVEmail.Size = new System.Drawing.Size(227, 24);
             this.cbxVEmail.TabIndex = 12;
@@ -280,7 +282,7 @@
             // 
             this.cbxVSurname.FormattingEnabled = true;
             this.cbxVSurname.Location = new System.Drawing.Point(199, 70);
-            this.cbxVSurname.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxVSurname.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVSurname.Name = "cbxVSurname";
             this.cbxVSurname.Size = new System.Drawing.Size(227, 24);
             this.cbxVSurname.TabIndex = 11;
@@ -289,10 +291,12 @@
             // 
             this.cbxVName.FormattingEnabled = true;
             this.cbxVName.Location = new System.Drawing.Point(199, 27);
-            this.cbxVName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxVName.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVName.Name = "cbxVName";
             this.cbxVName.Size = new System.Drawing.Size(227, 24);
             this.cbxVName.TabIndex = 10;
+            this.cbxVName.SelectedIndexChanged += new System.EventHandler(this.cbxVName_SelectedIndexChanged);
+            this.cbxVName.TextChanged += new System.EventHandler(this.cbxVName_TextChanged);
             // 
             // dgvUpdateV
             // 
@@ -336,7 +340,7 @@
             // 
             this.tpgDeleteVol.Controls.Add(this.button2);
             this.tpgDeleteVol.Controls.Add(this.lblOutputD);
-            this.tpgDeleteVol.Controls.Add(this.comboBox1);
+            this.tpgDeleteVol.Controls.Add(this.cbxVDelete);
             this.tpgDeleteVol.Controls.Add(this.lblNameD);
             this.tpgDeleteVol.Controls.Add(this.dgvDeleteV);
             this.tpgDeleteVol.Location = new System.Drawing.Point(4, 25);
@@ -350,12 +354,13 @@
             // button2
             // 
             this.button2.Location = new System.Drawing.Point(729, 91);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(100, 28);
             this.button2.TabIndex = 5;
             this.button2.Text = "Delete";
             this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // lblOutputD
             // 
@@ -367,14 +372,16 @@
             this.lblOutputD.TabIndex = 4;
             this.lblOutputD.Text = "[Confirm that name has been deleted]";
             // 
-            // comboBox1
+            // cbxVDelete
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(276, 32);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(160, 24);
-            this.comboBox1.TabIndex = 3;
+            this.cbxVDelete.FormattingEnabled = true;
+            this.cbxVDelete.Location = new System.Drawing.Point(276, 32);
+            this.cbxVDelete.Margin = new System.Windows.Forms.Padding(4);
+            this.cbxVDelete.Name = "cbxVDelete";
+            this.cbxVDelete.Size = new System.Drawing.Size(160, 24);
+            this.cbxVDelete.TabIndex = 3;
+            this.cbxVDelete.SelectedIndexChanged += new System.EventHandler(this.cbxVDelete_SelectedIndexChanged);
+            this.cbxVDelete.TextChanged += new System.EventHandler(this.cbxVDelete_TextChanged);
             // 
             // lblNameD
             // 
@@ -451,9 +458,9 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbxVEmail;
         private System.Windows.Forms.Label lblOutputD;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.ComboBox cbxVDelete;
         private System.Windows.Forms.Button button5;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnUpdateV;
         private System.Windows.Forms.Button button2;
     }
 }
