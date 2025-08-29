@@ -193,6 +193,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap CMPG223_RecordDonations {
+            get {
+                object obj = ResourceManager.GetObject("CMPG223_RecordDonations", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CMPG223_RequestReports {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_RequestReports", resourceCulture);
