@@ -32,7 +32,6 @@
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.lblSearchS = new System.Windows.Forms.Label();
             this.cbxSearchS = new System.Windows.Forms.ComboBox();
-            this.button4 = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.lblOutputAS = new System.Windows.Forms.Label();
@@ -87,7 +86,6 @@
             // 
             this.tabPage1.Controls.Add(this.lblSearchS);
             this.tabPage1.Controls.Add(this.cbxSearchS);
-            this.tabPage1.Controls.Add(this.button4);
             this.tabPage1.Controls.Add(this.dataGridView1);
             this.tabPage1.Location = new System.Drawing.Point(4, 22);
             this.tabPage1.Name = "tabPage1";
@@ -113,15 +111,6 @@
             this.cbxSearchS.Name = "cbxSearchS";
             this.cbxSearchS.Size = new System.Drawing.Size(121, 21);
             this.cbxSearchS.TabIndex = 5;
-            // 
-            // button4
-            // 
-            this.button4.Location = new System.Drawing.Point(588, 383);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(75, 23);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "Clear";
-            this.button4.UseVisualStyleBackColor = true;
             // 
             // dataGridView1
             // 
@@ -395,6 +384,7 @@
             this.Controls.Add(this.tabControl1);
             this.Name = "frmMaintainSponsors";
             this.Text = "Maintain Sponsors";
+            this.Load += new System.EventHandler(this.frmMaintainSponsors_Load);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
@@ -421,7 +411,6 @@
         private System.Windows.Forms.TabPage tabPage4;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.DataGridView dataGridView3;
-        private System.Windows.Forms.Button button4;
         private System.Windows.Forms.ComboBox cbxSearchS;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.TextBox textBox10;
