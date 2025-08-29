@@ -36,6 +36,7 @@
             this.btnMaximise = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
             this.panelSideBar = new System.Windows.Forms.Panel();
+            this.lblReceiveDonationsLabel = new System.Windows.Forms.Label();
             this.btnSponsors = new System.Windows.Forms.Button();
             this.lblSponsors = new System.Windows.Forms.Label();
             this.btnEvents = new System.Windows.Forms.Button();
@@ -51,6 +52,7 @@
             this.pictureBigLogo = new System.Windows.Forms.PictureBox();
             this.lblQuote = new System.Windows.Forms.Label();
             this.btnOpenSideBar = new System.Windows.Forms.Button();
+            this.btnReceiveDonations = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.panelContainsMinimiseControls.SuspendLayout();
@@ -142,6 +144,8 @@
             // panelSideBar
             // 
             this.panelSideBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            this.panelSideBar.Controls.Add(this.btnReceiveDonations);
+            this.panelSideBar.Controls.Add(this.lblReceiveDonationsLabel);
             this.panelSideBar.Controls.Add(this.btnSponsors);
             this.panelSideBar.Controls.Add(this.lblSponsors);
             this.panelSideBar.Controls.Add(this.btnEvents);
@@ -159,6 +163,18 @@
             this.panelSideBar.Size = new System.Drawing.Size(163, 710);
             this.panelSideBar.TabIndex = 1;
             this.panelSideBar.Paint += new System.Windows.Forms.PaintEventHandler(this.panelSideBar_Paint_1);
+            // 
+            // lblReceiveDonationsLabel
+            // 
+            this.lblReceiveDonationsLabel.AutoSize = true;
+            this.lblReceiveDonationsLabel.BackColor = System.Drawing.Color.Transparent;
+            this.lblReceiveDonationsLabel.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReceiveDonationsLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lblReceiveDonationsLabel.Location = new System.Drawing.Point(4, 554);
+            this.lblReceiveDonationsLabel.Name = "lblReceiveDonationsLabel";
+            this.lblReceiveDonationsLabel.Size = new System.Drawing.Size(138, 20);
+            this.lblReceiveDonationsLabel.TabIndex = 9;
+            this.lblReceiveDonationsLabel.Text = "Receive Donations";
             // 
             // btnSponsors
             // 
@@ -187,7 +203,7 @@
             // 
             this.btnEvents.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Events;
             this.btnEvents.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnEvents.Location = new System.Drawing.Point(31, 172);
+            this.btnEvents.Location = new System.Drawing.Point(32, 143);
             this.btnEvents.Name = "btnEvents";
             this.btnEvents.Size = new System.Drawing.Size(70, 70);
             this.btnEvents.TabIndex = 1;
@@ -200,7 +216,7 @@
             this.lblEvents.BackColor = System.Drawing.Color.Transparent;
             this.lblEvents.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEvents.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblEvents.Location = new System.Drawing.Point(41, 245);
+            this.lblEvents.Location = new System.Drawing.Point(42, 216);
             this.lblEvents.Name = "lblEvents";
             this.lblEvents.Size = new System.Drawing.Size(60, 21);
             this.lblEvents.TabIndex = 3;
@@ -212,7 +228,7 @@
             this.lblVolunteers.BackColor = System.Drawing.Color.Transparent;
             this.lblVolunteers.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVolunteers.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblVolunteers.Location = new System.Drawing.Point(27, 384);
+            this.lblVolunteers.Location = new System.Drawing.Point(20, 320);
             this.lblVolunteers.Name = "lblVolunteers";
             this.lblVolunteers.Size = new System.Drawing.Size(92, 21);
             this.lblVolunteers.TabIndex = 4;
@@ -222,7 +238,7 @@
             // 
             this.btnDonationTypes.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_DonationTypes;
             this.btnDonationTypes.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDonationTypes.Location = new System.Drawing.Point(31, 441);
+            this.btnDonationTypes.Location = new System.Drawing.Point(31, 368);
             this.btnDonationTypes.Name = "btnDonationTypes";
             this.btnDonationTypes.Size = new System.Drawing.Size(70, 70);
             this.btnDonationTypes.TabIndex = 1;
@@ -233,7 +249,7 @@
             // 
             this.btnVolunteers.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Volunteers;
             this.btnVolunteers.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnVolunteers.Location = new System.Drawing.Point(31, 311);
+            this.btnVolunteers.Location = new System.Drawing.Point(31, 247);
             this.btnVolunteers.Name = "btnVolunteers";
             this.btnVolunteers.Size = new System.Drawing.Size(70, 70);
             this.btnVolunteers.TabIndex = 1;
@@ -244,7 +260,7 @@
             // 
             this.btnRequestReports.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_DonationTypes;
             this.btnRequestReports.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnRequestReports.Location = new System.Drawing.Point(31, 571);
+            this.btnRequestReports.Location = new System.Drawing.Point(31, 593);
             this.btnRequestReports.Name = "btnRequestReports";
             this.btnRequestReports.Size = new System.Drawing.Size(70, 70);
             this.btnRequestReports.TabIndex = 1;
@@ -257,7 +273,7 @@
             this.lblDonationTypes.BackColor = System.Drawing.Color.Transparent;
             this.lblDonationTypes.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDonationTypes.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblDonationTypes.Location = new System.Drawing.Point(2, 514);
+            this.lblDonationTypes.Location = new System.Drawing.Point(12, 441);
             this.lblDonationTypes.Name = "lblDonationTypes";
             this.lblDonationTypes.Size = new System.Drawing.Size(118, 20);
             this.lblDonationTypes.TabIndex = 5;
@@ -269,7 +285,7 @@
             this.label7.BackColor = System.Drawing.Color.Transparent;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label7.Location = new System.Drawing.Point(2, 644);
+            this.label7.Location = new System.Drawing.Point(8, 666);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(125, 20);
             this.label7.TabIndex = 6;
@@ -341,6 +357,17 @@
             this.btnOpenSideBar.TabIndex = 1;
             this.btnOpenSideBar.UseVisualStyleBackColor = false;
             this.btnOpenSideBar.Click += new System.EventHandler(this.btnOpenSideBar_Click);
+            // 
+            // btnReceiveDonations
+            // 
+            this.btnReceiveDonations.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_RecordDonations;
+            this.btnReceiveDonations.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReceiveDonations.Location = new System.Drawing.Point(32, 481);
+            this.btnReceiveDonations.Name = "btnReceiveDonations";
+            this.btnReceiveDonations.Size = new System.Drawing.Size(70, 70);
+            this.btnReceiveDonations.TabIndex = 10;
+            this.btnReceiveDonations.UseVisualStyleBackColor = true;
+            this.btnReceiveDonations.Click += new System.EventHandler(this.btnReceiveDonations_Click);
             // 
             // frmDefault
             // 
@@ -423,6 +450,8 @@
         private System.Windows.Forms.PictureBox pictureBigLogo;
         private System.Windows.Forms.Button btnDonationTypes;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.Label lblReceiveDonationsLabel;
+        private System.Windows.Forms.Button btnReceiveDonations;
     }
 }
 
