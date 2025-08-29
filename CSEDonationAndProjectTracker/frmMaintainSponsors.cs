@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -106,6 +107,95 @@ namespace CSEDonationAndProjectTracker
         private void btnAddSponsor_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblID_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtNameAdd_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+
+        //Design Gradients
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = ((Panel)sender).ClientRectangle;
+            if (rect.Width == 0 || rect.Height == 0) return;
+
+            Color startColor = ColorTranslator.FromHtml("#2B1515"); // bottom-right (dark brown)
+            Color endColor = ColorTranslator.FromHtml("#F5F5F5");   // top-left (light gray)
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                startColor,
+                endColor,
+                LinearGradientMode.BackwardDiagonal)) // BR -> TL
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAddNewSponsors_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = ((Panel)sender).ClientRectangle;
+            if (rect.Width == 0 || rect.Height == 0) return;
+
+            Color startColor = ColorTranslator.FromHtml("#2B1515"); // bottom-left
+            Color endColor = ColorTranslator.FromHtml("#F5F5F5");   // top-right
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                startColor,
+                endColor,
+                LinearGradientMode.ForwardDiagonal)) // bottom-left to top-right
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelUpdateSponsors_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = ((Panel)sender).ClientRectangle;
+            if (rect.Width == 0 || rect.Height == 0) return;
+
+            Color topColor = ColorTranslator.FromHtml("#F5F5F5");   // top (light gray / whitish)
+            Color bottomColor = ColorTranslator.FromHtml("#2B1515"); // bottom (dark brown)
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // Top → Bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelDeleteSponsors_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = ((Panel)sender).ClientRectangle;
+            if (rect.Width == 0 || rect.Height == 0) return;
+
+            Color startColor = ColorTranslator.FromHtml("#2B1515"); // bottom-left
+            Color endColor = ColorTranslator.FromHtml("#F5F5F5");   // top-right
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                startColor,
+                endColor,
+                LinearGradientMode.ForwardDiagonal)) // bottom-left to top-right
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
         }
     }
     
