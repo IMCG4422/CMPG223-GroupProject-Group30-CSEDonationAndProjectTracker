@@ -68,7 +68,7 @@ namespace CSEDonationAndProjectTracker
                     dgvSponsors1.DataSource = allSponsors;
                 }
             }
-            
+                    
         }
 
         private void cbxSearchS_SelectedIndexChanged(object sender, EventArgs e)
