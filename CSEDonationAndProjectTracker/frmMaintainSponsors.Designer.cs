@@ -36,6 +36,7 @@
             this.cbxSearchS = new System.Windows.Forms.ComboBox();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.panelAddNewSponsors = new System.Windows.Forms.Panel();
+            this.lblAdd = new System.Windows.Forms.Label();
             this.btnAddSponsor = new System.Windows.Forms.Button();
             this.dgvAddSponsors = new System.Windows.Forms.DataGridView();
             this.lblOutputAS = new System.Windows.Forms.Label();
@@ -70,7 +71,6 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
             this.btnMaximise = new System.Windows.Forms.Button();
-            this.lblAdd = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panelCurrentSponsors.SuspendLayout();
@@ -189,6 +189,17 @@
             this.panelAddNewSponsors.Size = new System.Drawing.Size(1154, 644);
             this.panelAddNewSponsors.TabIndex = 9;
             this.panelAddNewSponsors.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAddNewSponsors_Paint);
+            // 
+            // lblAdd
+            // 
+            this.lblAdd.AutoSize = true;
+            this.lblAdd.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblAdd.ForeColor = System.Drawing.Color.White;
+            this.lblAdd.Location = new System.Drawing.Point(935, 25);
+            this.lblAdd.Name = "lblAdd";
+            this.lblAdd.Size = new System.Drawing.Size(70, 37);
+            this.lblAdd.TabIndex = 9;
+            this.lblAdd.Text = "Add";
             // 
             // btnAddSponsor
             // 
@@ -563,17 +574,6 @@
             this.btnMaximise.Size = new System.Drawing.Size(30, 30);
             this.btnMaximise.TabIndex = 1;
             this.btnMaximise.UseVisualStyleBackColor = true;
-            // 
-            // lblAdd
-            // 
-            this.lblAdd.AutoSize = true;
-            this.lblAdd.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAdd.ForeColor = System.Drawing.Color.White;
-            this.lblAdd.Location = new System.Drawing.Point(935, 25);
-            this.lblAdd.Name = "lblAdd";
-            this.lblAdd.Size = new System.Drawing.Size(70, 37);
-            this.lblAdd.TabIndex = 9;
-            this.lblAdd.Text = "Add";
             // 
             // frmMaintainSponsors
             // 

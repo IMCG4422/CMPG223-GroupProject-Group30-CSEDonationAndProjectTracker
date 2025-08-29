@@ -4,11 +4,11 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing.Drawing2D;
 
 namespace CSEDonationAndProjectTracker
 {
@@ -124,10 +124,11 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-
+        
         //Design Gradients
         private void panel3_Paint(object sender, PaintEventArgs e)
         {
+            /*
             Rectangle rect = ((Panel)sender).ClientRectangle;
             if (rect.Width == 0 || rect.Height == 0) return;
 
@@ -142,8 +143,23 @@ namespace CSEDonationAndProjectTracker
             {
                 e.Graphics.FillRectangle(brush, rect);
             }
+            */
+            // No base call → we fully paint the background ourselves
+            Rectangle rect = this.ClientRectangle;
+            if (rect.Width <= 0 || rect.Height <= 0) return;
+
+            // Start (top-left): blue-grey; End (bottom-right): lighter green
+            Color start = ColorTranslator.FromHtml("#1E252E"); // sidebar/top tone
+            Color end = ColorTranslator.FromHtml("#8BC5C7"); // lighter green/teal
+
+            using (var brush = new LinearGradientBrush(
+                       rect, start, end, LinearGradientMode.ForwardDiagonal)) // TL -> BR
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
         }
 
+        
         private void panelAddNewSponsors_Paint(object sender, PaintEventArgs e)
         {
             Rectangle rect = ((Panel)sender).ClientRectangle;
@@ -197,6 +213,7 @@ namespace CSEDonationAndProjectTracker
                 e.Graphics.FillRectangle(brush, rect);
             }
         }
+
     }
     
 }
