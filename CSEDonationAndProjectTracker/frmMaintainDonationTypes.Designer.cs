@@ -238,6 +238,11 @@ namespace CSEDonationAndProjectTracker
             // 
             this.nudUpQuantity.Location = new System.Drawing.Point(216, 139);
             this.nudUpQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.nudUpQuantity.Maximum = new decimal(new int[] {
+            1000000,
+            0,
+            0,
+            0});
             this.nudUpQuantity.Name = "nudUpQuantity";
             this.nudUpQuantity.Size = new System.Drawing.Size(120, 22);
             this.nudUpQuantity.TabIndex = 15;
@@ -250,6 +255,7 @@ namespace CSEDonationAndProjectTracker
             this.cbxUpType.Name = "cbxUpType";
             this.cbxUpType.Size = new System.Drawing.Size(121, 24);
             this.cbxUpType.TabIndex = 14;
+            this.cbxUpType.SelectedIndexChanged += new System.EventHandler(this.cbxUpType_SelectedIndexChanged);
             // 
             // btnUpdate
             // 
@@ -332,6 +338,11 @@ namespace CSEDonationAndProjectTracker
             // 
             this.nudDelQuantity.Location = new System.Drawing.Point(273, 94);
             this.nudDelQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.nudDelQuantity.Maximum = new decimal(new int[] {
+            100000,
+            0,
+            0,
+            0});
             this.nudDelQuantity.Name = "nudDelQuantity";
             this.nudDelQuantity.Size = new System.Drawing.Size(120, 22);
             this.nudDelQuantity.TabIndex = 16;
@@ -344,6 +355,7 @@ namespace CSEDonationAndProjectTracker
             this.cbxDelType.Name = "cbxDelType";
             this.cbxDelType.Size = new System.Drawing.Size(121, 24);
             this.cbxDelType.TabIndex = 13;
+            this.cbxDelType.SelectedIndexChanged += new System.EventHandler(this.cbxDelType_SelectedIndexChanged);
             // 
             // btnDelete
             // 

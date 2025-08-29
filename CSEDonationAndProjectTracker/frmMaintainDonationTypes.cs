@@ -43,7 +43,7 @@ namespace CSEDonationAndProjectTracker
                 da.SelectCommand.CommandType = CommandType.StoredProcedure;
                 DataTable dt = new DataTable();
                 da.Fill(dt);
-                
+
                 dgvView.DataSource = dt;
                 dgvDelete.DataSource = dt;
                 dgvUpdate.DataSource = dt;
@@ -63,7 +63,7 @@ namespace CSEDonationAndProjectTracker
                 cmd.ExecuteNonQuery();
             }
             // ClearFields();
-
+            //Displays db focusing on entered data
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlDataAdapter da = new SqlDataAdapter("SELECT Type_ID, Type_Name, Type_Description FROM DONATION_TYPE", con))
             {
@@ -81,15 +81,14 @@ namespace CSEDonationAndProjectTracker
             using (SqlCommand cmd = new SqlCommand("usp_UpdateDonationType", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-               // cmd.Parameters.AddWithValue("@ID", int.Parse(txtID.Text));
-                cmd.Parameters.AddWithValue("@Type_name", cbxUpType.Text.Trim());
-                cmd.Parameters.AddWithValue("@Quantity", (int)nudUpQuantity.Value);
-                cmd.Parameters.AddWithValue("@type_description", txtUpDescription.Text.Trim());
+                cmd.Parameters.AddWithValue("@typeName", cbxUpType.Text.Trim());
+                cmd.Parameters.AddWithValue("@quantity", (int)nudUpQuantity.Value);
+                cmd.Parameters.AddWithValue("@typeDescription", txtUpDescription.Text.Trim());
 
                 con.Open();
                 cmd.ExecuteNonQuery();
             }
-           // ClearFields();
+            // ClearFields();
             LoadGrid();
         }
 
@@ -99,7 +98,7 @@ namespace CSEDonationAndProjectTracker
             using (SqlCommand cmd = new SqlCommand("usp_DeleteDonationType", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                //cmd.Parameters.AddWithValue("@ID", int.Parse(txtTypeID.Text));
+                cmd.Parameters.AddWithValue("@typeName", cbxDelType.Text);
 
                 con.Open();
                 cmd.ExecuteNonQuery();
@@ -107,19 +106,19 @@ namespace CSEDonationAndProjectTracker
             //ClearFields();
             LoadGrid();
 
-            
+
         }
 
         private void dgvDelete_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-         /*   if (e.RowIndex < 0) return;
-            DataGridViewRow r = dgvDelete.Rows[e.RowIndex];
+            /*   if (e.RowIndex < 0) return;
+               DataGridViewRow r = dgvDelete.Rows[e.RowIndex];
 
-           // txtID.Text = r.Cells["ID"].Value.ToString();
-            cbxDelType.Text = r.Cells["Type_name"].Value.ToString();
-            nudDelQuantity.Value = Convert.ToInt32(r.Cells["Quantity"].Value);
-            txtDelDescription.Text = r.Cells["type_description"].Value.ToString();
-         */
+              // txtID.Text = r.Cells["ID"].Value.ToString();
+               cbxDelType.Text = r.Cells["Type_name"].Value.ToString();
+               nudDelQuantity.Value = Convert.ToInt32(r.Cells["Quantity"].Value);
+               txtDelDescription.Text = r.Cells["type_description"].Value.ToString();
+            */
         }
 
         private void dgvUpdate_SelectionChanged(object sender, EventArgs e)
@@ -132,7 +131,7 @@ namespace CSEDonationAndProjectTracker
                 nudUpQuantity.Value = Convert.ToDecimal(dgvUpdate.CurrentRow.Cells["Qty_Stored"].Value ?? 0);
                 txtUpDescription.Text = dgvUpdate.CurrentRow.Cells["Type_Description"].Value?.ToString();
             }
-         */   
+         */
         }
 
         private void dgvUpdate_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -166,6 +165,55 @@ namespace CSEDonationAndProjectTracker
             cbxDelType.DisplayMember = "Type_Name";  // Text shown in ComboBox
             cbxDelType.ValueMember = "Type_ID";      // Actual value behind each item
             cbxDelType.DataSource = dt;
+        }
+        private void LoadDonationDetails(string typeName)
+        {
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                string query = "SELECT Qty_Stored, Type_Description FROM DONATION_TYPE WHERE Type_Name = @typeName";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@typeName", typeName);
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    txtUpDescription.Text = reader["Type_Description"].ToString();
+                    txtDelDescription.Text = reader["Type_Description"].ToString();
+
+                    int qty;
+                    if (int.TryParse(reader["Qty_Stored"].ToString(), out qty))
+                        nudUpQuantity.Value = qty;//Code for dynamic max value
+
+                    if (int.TryParse(reader["Qty_Stored"].ToString(), out qty))
+                        nudDelQuantity.Value = qty;//Code for dynamic max value
+                    /*else
+                        nudUpQuantity.Value = 0;//Fix;*/
+
+                }
+                reader.Close();
+            }
+        }
+
+        private void cbxUpType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbxUpType.SelectedValue == null)
+            {
+                MessageBox.Show("No specific donation type selected for update. Please select donation type");
+                return;
+            }
+            string typeName = cbxUpType.Text;
+            LoadDonationDetails(typeName);
+        }
+
+        private void cbxDelType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbxDelType.SelectedValue == null)
+            {
+                MessageBox.Show("No specific donation type selected for delete. Please select donation type");
+                return;
+            }
+            string typeName = cbxDelType.Text;
+            LoadDonationDetails(typeName);
         }
     }
 }
