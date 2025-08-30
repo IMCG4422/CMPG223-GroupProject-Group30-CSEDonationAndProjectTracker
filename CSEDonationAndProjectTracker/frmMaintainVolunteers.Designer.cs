@@ -247,6 +247,7 @@
             this.tpgUpdateVol.TabIndex = 2;
             this.tpgUpdateVol.Text = "Update Volunteers";
             this.tpgUpdateVol.UseVisualStyleBackColor = true;
+            this.tpgUpdateVol.Click += new System.EventHandler(this.tpgUpdateVol_Click);
             // 
             // btnUpdateV
             // 
@@ -308,6 +309,7 @@
             this.dgvUpdateV.RowTemplate.Height = 24;
             this.dgvUpdateV.Size = new System.Drawing.Size(861, 273);
             this.dgvUpdateV.TabIndex = 8;
+            this.dgvUpdateV.SelectionChanged += new System.EventHandler(this.dgvUpdateV_SelectionChanged);
             // 
             // lblEmailS
             // 
@@ -350,6 +352,7 @@
             this.tpgDeleteVol.TabIndex = 3;
             this.tpgDeleteVol.Text = "Delete Volunteers";
             this.tpgDeleteVol.UseVisualStyleBackColor = true;
+            this.tpgDeleteVol.Click += new System.EventHandler(this.tpgDeleteVol_Click);
             // 
             // button2
             // 
