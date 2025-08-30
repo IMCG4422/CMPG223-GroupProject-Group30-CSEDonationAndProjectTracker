@@ -117,7 +117,61 @@ namespace CSEDonationAndProjectTracker
 
         private void btnAddSponsor_Click(object sender, EventArgs e)
         {
+            // Validation
+            if (string.IsNullOrWhiteSpace(txtNameAdd.Text) ||
+                string.IsNullOrWhiteSpace(txtLastNameAdd.Text) ||
+                string.IsNullOrWhiteSpace(txtEmailAdd.Text))
+            {
+                MessageBox.Show("Please fill in all fields before adding a sponsor.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand(
+                    "INSERT INTO dbo.SPONSOR (Sponsor_FirstName, Sponsor_LastName, Sponsor_Email) VALUES (@fname, @lname, @mail)", conn))
+                {
+                    cmd.Parameters.AddWithValue("@fname", txtNameAdd.Text.Trim());
+                    cmd.Parameters.AddWithValue("@lname", txtLastNameAdd.Text.Trim());
+                    cmd.Parameters.AddWithValue("@mail", txtEmailAdd.Text.Trim());
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Sponsor has been added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        // Refresh grids
+                        LoadSponsorsAddTab();
+                        LoadSponsors(); // Update first tab as well
+
+                        // Clear textboxes
+                        txtNameAdd.Clear();
+                        txtLastNameAdd.Clear();
+                        txtEmailAdd.Clear();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to add sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
+        private void LoadSponsorsAddTab()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand("SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM dbo.SPONSOR", conn))
+                {
+                    SqlDataAdapter da = new SqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    dgvAddSponsors.DataSource = dt;
+                }
+            }
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -245,5 +299,6 @@ namespace CSEDonationAndProjectTracker
             this.Close();
         }
     }
-    
 }
+    
+
