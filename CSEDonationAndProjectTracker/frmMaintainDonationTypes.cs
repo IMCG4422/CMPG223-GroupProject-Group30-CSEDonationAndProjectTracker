@@ -32,10 +32,11 @@ namespace CSEDonationAndProjectTracker
 
         private void frmMaintainDonationTypes_Load(object sender, EventArgs e)
         {
+            //Loads all grids and comboboxes on form load
             LoadGrid();
             LoadDonationsIntoComboBox();
         }
-        private void LoadGrid()
+        private void LoadGrid()//Loads all donation types into the update, delete and view grids
         {
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlDataAdapter da = new SqlDataAdapter("usp_DisplayDonationsType", con))
@@ -50,32 +51,46 @@ namespace CSEDonationAndProjectTracker
             }
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object sender, EventArgs e)//Adds new donation type
         {
-            using (SqlConnection con = new SqlConnection(conStr))
-            using (SqlCommand cmd = new SqlCommand("usp_AddDonationType", con))
+            if (cbxAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@typeName", cbxAddType.Text.Trim());
-                cmd.Parameters.AddWithValue("@typeDescription", txtAddDescription.Text.Trim());
-
-                con.Open();
-                cmd.ExecuteNonQuery();
+                MessageBox.Show("Please enter a new donation type and description");
+                return;
             }
-            // ClearFields();
-            //Displays db focusing on entered data
-            using (SqlConnection con = new SqlConnection(conStr))
-            using (SqlDataAdapter da = new SqlDataAdapter("SELECT Type_ID, Type_Name, Type_Description FROM DONATION_TYPE", con))
+            
+            else
             {
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                dgvAdd.DataSource = dt;
-            }
+                //Inserts new donation type into db
+                using (SqlConnection con = new SqlConnection(conStr))
+                using (SqlCommand cmd = new SqlCommand("usp_AddDonationType", con))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@typeName", cbxAddType.Text.Trim());
+                    cmd.Parameters.AddWithValue("@typeDescription", txtAddDescription.Text.Trim());
 
-            lblConfirmation.Visible = true;
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                //Displays db focusing on entered data
+                using (SqlConnection con = new SqlConnection(conStr))
+                using (SqlDataAdapter da = new SqlDataAdapter("SELECT Type_ID, Type_Name, Type_Description FROM DONATION_TYPE", con))
+                {
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    dgvAdd.DataSource = dt;
+                }
+                lblConfirmation.Text = "New Donation Type: " + cbxAddType.Text + " Added";
+                lblConfirmation.Visible = true;
+
+                LoadGrid();//Ensures other grids have new type
+            }
+            
+            
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void btnUpdate_Click(object sender, EventArgs e)//Updates selected donation type
         {
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlCommand cmd = new SqlCommand("usp_UpdateDonationType", con))
@@ -88,55 +103,74 @@ namespace CSEDonationAndProjectTracker
                 con.Open();
                 cmd.ExecuteNonQuery();
             }
-            // ClearFields();
-            LoadGrid();
+           
+            LoadGrid();//Ensures other grids have new type
+            
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void btnDelete_Click(object sender, EventArgs e)//Deletes selected donation type
         {
-            using (SqlConnection con = new SqlConnection(conStr))
-            using (SqlCommand cmd = new SqlCommand("usp_DeleteDonationType", con))
+            var result = MessageBox.Show("Are you sure you want to delete "+cbxDelType.Text+" donation type?", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+            if (result == DialogResult.OK)//Message box that confirms delete action
             {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@typeName", cbxDelType.Text);
+                try
+                {
+                    using (SqlConnection con = new SqlConnection(conStr))
+                    using (SqlCommand cmd = new SqlCommand("usp_DeleteDonationType", con))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@typeName", cbxDelType.Text);
 
-                con.Open();
-                cmd.ExecuteNonQuery();
+                        con.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    LoadGrid();//Ensures other grids have new type
+
+                }
+                catch (SqlException ex)
+                {
+                    // Check for foreign key violation (error number 547)
+                    if (ex.Number == 547)
+                    {
+                        MessageBox.Show(
+                            "Cannot delete this donation type because it is currently in use by one or more donations.",
+                            "Delete Failed",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        );
+                    }
+                    else
+                    {
+                        MessageBox.Show(
+                            "An error occurred while deleting the donation type:\n" + ex.Message,
+                            "Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error
+                        );
+                    }
+                }
+                
             }
-            //ClearFields();
-            LoadGrid();
-
-
+            else 
+            {
+                return;
+            }
         }
 
         private void dgvDelete_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            /*   if (e.RowIndex < 0) return;
-               DataGridViewRow r = dgvDelete.Rows[e.RowIndex];
-
-              // txtID.Text = r.Cells["ID"].Value.ToString();
-               cbxDelType.Text = r.Cells["Type_name"].Value.ToString();
-               nudDelQuantity.Value = Convert.ToInt32(r.Cells["Quantity"].Value);
-               txtDelDescription.Text = r.Cells["type_description"].Value.ToString();
-            */
+            
         }
 
         private void dgvUpdate_SelectionChanged(object sender, EventArgs e)
         {
-            /*
-            if (dgvUpdate.CurrentRow != null)
-            {
-                // Example: Adjust column names/indexes as needed
-                cbxUpType.Text = dgvUpdate.CurrentRow.Cells["Type_Name"].Value?.ToString();
-                nudUpQuantity.Value = Convert.ToDecimal(dgvUpdate.CurrentRow.Cells["Qty_Stored"].Value ?? 0);
-                txtUpDescription.Text = dgvUpdate.CurrentRow.Cells["Type_Description"].Value?.ToString();
-            }
-         */
+            
         }
 
         private void dgvUpdate_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            // You can add your logic here if needed, or leave it empty if not used
+         
         }
 
         private void label8_Click(object sender, EventArgs e)
@@ -144,8 +178,8 @@ namespace CSEDonationAndProjectTracker
 
         }
         private void LoadDonationsIntoComboBox()
+        //Loads type names into the combobox for Delete and Update ;
         {
-            //Loads data into the combobox for Delete and Update ;
             string query = "SELECT Type_ID, Type_Name FROM DONATION_TYPE";
             DataTable dt = new DataTable();
             using (SqlConnection conn = new SqlConnection(conStr))
@@ -166,7 +200,7 @@ namespace CSEDonationAndProjectTracker
             cbxDelType.ValueMember = "Type_ID";      // Actual value behind each item
             cbxDelType.DataSource = dt;
         }
-        private void LoadDonationDetails(string typeName)
+        private void LoadDonationDetails(string typeName)//Fills controls with details form records
         {
             using (SqlConnection conn = new SqlConnection(conStr))
             {
@@ -186,15 +220,14 @@ namespace CSEDonationAndProjectTracker
 
                     if (int.TryParse(reader["Qty_Stored"].ToString(), out qty))
                         nudDelQuantity.Value = qty;//Code for dynamic max value
-                    /*else
-                        nudUpQuantity.Value = 0;//Fix;*/
+          
 
                 }
                 reader.Close();
             }
         }
 
-        private void cbxUpType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbxUpType_SelectedIndexChanged(object sender, EventArgs e)//Code for when selecting type and populating other controls for update 
         {
             if (cbxUpType.SelectedValue == null)
             {
@@ -205,7 +238,7 @@ namespace CSEDonationAndProjectTracker
             LoadDonationDetails(typeName);
         }
 
-        private void cbxDelType_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbxDelType_SelectedIndexChanged(object sender, EventArgs e)//Code for when selecting type and populating other controls for Delete
         {
             if (cbxDelType.SelectedValue == null)
             {
@@ -214,6 +247,40 @@ namespace CSEDonationAndProjectTracker
             }
             string typeName = cbxDelType.Text;
             LoadDonationDetails(typeName);
+        }
+
+        private void tpgUpdate_Click(object sender, EventArgs e)
+        {
+            LoadGrid();//Ensures other grids have new type
+            LoadDonationsIntoComboBox();//Ensures other comboboxes have new type     
+        }
+
+        private void tpgDelete_Click(object sender, EventArgs e)
+        {
+            LoadGrid();//Ensures other grids have new type
+            LoadDonationsIntoComboBox();//Ensures other comboboxes have new type
+        }
+
+        private void tpgAdd_Click(object sender, EventArgs e)
+        {
+            LoadGrid();//Ensures other grids have new type
+            LoadDonationsIntoComboBox();//Ensures other comboboxes have new type
+        }
+
+        private void nudUpQuantity_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtRecord_TextChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtRecord.Text + "%' OR Type_Description LIKE '%" + txtRecord.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvView.DataSource = ds.Tables["DONATION_TYPE"];
+
         }
     }
 }

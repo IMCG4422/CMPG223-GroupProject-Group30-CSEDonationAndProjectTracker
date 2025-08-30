@@ -108,6 +108,7 @@ namespace CSEDonationAndProjectTracker
             this.txtRecord.Name = "txtRecord";
             this.txtRecord.Size = new System.Drawing.Size(100, 22);
             this.txtRecord.TabIndex = 2;
+            this.txtRecord.TextChanged += new System.EventHandler(this.txtRecord_TextChanged);
             // 
             // label1
             // 
@@ -147,6 +148,7 @@ namespace CSEDonationAndProjectTracker
             this.tpgAdd.TabIndex = 1;
             this.tpgAdd.Text = "Add New Donation Type";
             this.tpgAdd.UseVisualStyleBackColor = true;
+            this.tpgAdd.Click += new System.EventHandler(this.tpgAdd_Click);
             // 
             // lblConfirmation
             // 
@@ -161,7 +163,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // txtAddDescription
             // 
-            this.txtAddDescription.Location = new System.Drawing.Point(207, 149);
+            this.txtAddDescription.Location = new System.Drawing.Point(281, 126);
             this.txtAddDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtAddDescription.Name = "txtAddDescription";
             this.txtAddDescription.Size = new System.Drawing.Size(100, 22);
@@ -169,7 +171,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(485, 150);
+            this.btnAdd.Location = new System.Drawing.Point(530, 126);
             this.btnAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(75, 23);
@@ -181,7 +183,7 @@ namespace CSEDonationAndProjectTracker
             // cbxAddType
             // 
             this.cbxAddType.FormattingEnabled = true;
-            this.cbxAddType.Location = new System.Drawing.Point(207, 55);
+            this.cbxAddType.Location = new System.Drawing.Point(281, 55);
             this.cbxAddType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxAddType.Name = "cbxAddType";
             this.cbxAddType.Size = new System.Drawing.Size(121, 24);
@@ -190,7 +192,7 @@ namespace CSEDonationAndProjectTracker
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(63, 148);
+            this.label12.Location = new System.Drawing.Point(86, 132);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(75, 16);
             this.label12.TabIndex = 7;
@@ -210,11 +212,11 @@ namespace CSEDonationAndProjectTracker
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(63, 58);
+            this.label10.Location = new System.Drawing.Point(86, 63);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(96, 16);
+            this.label10.Size = new System.Drawing.Size(116, 16);
             this.label10.TabIndex = 5;
-            this.label10.Text = "Donation Type";
+            this.label10.Text = "Add donation type";
             // 
             // tpgUpdate
             // 
@@ -233,10 +235,11 @@ namespace CSEDonationAndProjectTracker
             this.tpgUpdate.TabIndex = 2;
             this.tpgUpdate.Text = "Update Donation Types";
             this.tpgUpdate.UseVisualStyleBackColor = true;
+            this.tpgUpdate.Click += new System.EventHandler(this.tpgUpdate_Click);
             // 
             // nudUpQuantity
             // 
-            this.nudUpQuantity.Location = new System.Drawing.Point(216, 139);
+            this.nudUpQuantity.Location = new System.Drawing.Point(256, 137);
             this.nudUpQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudUpQuantity.Maximum = new decimal(new int[] {
             1000000,
@@ -246,11 +249,12 @@ namespace CSEDonationAndProjectTracker
             this.nudUpQuantity.Name = "nudUpQuantity";
             this.nudUpQuantity.Size = new System.Drawing.Size(120, 22);
             this.nudUpQuantity.TabIndex = 15;
+            this.nudUpQuantity.ValueChanged += new System.EventHandler(this.nudUpQuantity_ValueChanged);
             // 
             // cbxUpType
             // 
             this.cbxUpType.FormattingEnabled = true;
-            this.cbxUpType.Location = new System.Drawing.Point(216, 97);
+            this.cbxUpType.Location = new System.Drawing.Point(255, 102);
             this.cbxUpType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxUpType.Name = "cbxUpType";
             this.cbxUpType.Size = new System.Drawing.Size(121, 24);
@@ -270,7 +274,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // txtUpDescription
             // 
-            this.txtUpDescription.Location = new System.Drawing.Point(216, 182);
+            this.txtUpDescription.Location = new System.Drawing.Point(276, 182);
             this.txtUpDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtUpDescription.Name = "txtUpDescription";
             this.txtUpDescription.Size = new System.Drawing.Size(100, 22);
@@ -291,7 +295,7 @@ namespace CSEDonationAndProjectTracker
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(86, 188);
+            this.label8.Location = new System.Drawing.Point(26, 185);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(75, 16);
             this.label8.TabIndex = 6;
@@ -301,16 +305,16 @@ namespace CSEDonationAndProjectTracker
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(86, 105);
+            this.label6.Location = new System.Drawing.Point(26, 110);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(96, 16);
+            this.label6.Size = new System.Drawing.Size(223, 16);
             this.label6.TabIndex = 5;
-            this.label6.Text = "Donation Type";
+            this.label6.Text = "Select Donation Type to be updated";
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(65, 145);
+            this.label9.Location = new System.Drawing.Point(26, 143);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(105, 16);
             this.label9.TabIndex = 7;
@@ -333,10 +337,11 @@ namespace CSEDonationAndProjectTracker
             this.tpgDelete.TabIndex = 3;
             this.tpgDelete.Text = "Delete Donation Types";
             this.tpgDelete.UseVisualStyleBackColor = true;
+            this.tpgDelete.Click += new System.EventHandler(this.tpgDelete_Click);
             // 
             // nudDelQuantity
             // 
-            this.nudDelQuantity.Location = new System.Drawing.Point(273, 94);
+            this.nudDelQuantity.Location = new System.Drawing.Point(303, 94);
             this.nudDelQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudDelQuantity.Maximum = new decimal(new int[] {
             100000,
@@ -350,7 +355,7 @@ namespace CSEDonationAndProjectTracker
             // cbxDelType
             // 
             this.cbxDelType.FormattingEnabled = true;
-            this.cbxDelType.Location = new System.Drawing.Point(272, 54);
+            this.cbxDelType.Location = new System.Drawing.Point(302, 54);
             this.cbxDelType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxDelType.Name = "cbxDelType";
             this.cbxDelType.Size = new System.Drawing.Size(121, 24);
@@ -370,7 +375,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // txtDelDescription
             // 
-            this.txtDelDescription.Location = new System.Drawing.Point(272, 127);
+            this.txtDelDescription.Location = new System.Drawing.Point(323, 130);
             this.txtDelDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDelDescription.Name = "txtDelDescription";
             this.txtDelDescription.Size = new System.Drawing.Size(100, 22);
@@ -393,9 +398,9 @@ namespace CSEDonationAndProjectTracker
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(84, 57);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(96, 16);
+            this.label5.Size = new System.Drawing.Size(202, 16);
             this.label5.TabIndex = 7;
-            this.label5.Text = "Donation Type";
+            this.label5.Text = "Select Donation Type to Deleted";
             // 
             // label4
             // 
