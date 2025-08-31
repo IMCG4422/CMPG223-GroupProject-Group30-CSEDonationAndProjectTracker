@@ -517,5 +517,10 @@ namespace CSEDonationAndProjectTracker
             cbxRecordAtt.SelectedValue = eventId;
             nudRecordAtt.Value = attendees;
         }
+
+        private void dgvShowCurrent_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

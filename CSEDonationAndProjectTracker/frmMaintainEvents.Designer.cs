@@ -168,6 +168,7 @@
             this.dgvShowCurrent.RowTemplate.Height = 24;
             this.dgvShowCurrent.Size = new System.Drawing.Size(1079, 225);
             this.dgvShowCurrent.TabIndex = 2;
+            this.dgvShowCurrent.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvShowCurrent_CellContentClick);
             // 
             // label1
             // 
