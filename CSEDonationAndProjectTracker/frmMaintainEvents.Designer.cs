@@ -34,7 +34,6 @@
             this.dgvShowCurrent = new System.Windows.Forms.DataGridView();
             this.label1 = new System.Windows.Forms.Label();
             this.tbcPage2 = new System.Windows.Forms.TabPage();
-            this.lblOutputAS = new System.Windows.Forms.Label();
             this.btnAdd = new System.Windows.Forms.Button();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -44,25 +43,27 @@
             this.txtAddName = new System.Windows.Forms.TextBox();
             this.dgvAdd = new System.Windows.Forms.DataGridView();
             this.tbcUpdate = new System.Windows.Forms.TabPage();
-            this.label12 = new System.Windows.Forms.Label();
-            this.cbxUpdateSearch = new System.Windows.Forms.ComboBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label10 = new System.Windows.Forms.Label();
-            this.btnUpdate = new System.Windows.Forms.Button();
+            this.txtUpdateName = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
             this.dtpUpdateDate = new System.Windows.Forms.DateTimePicker();
             this.txtUpdateDesc = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label23 = new System.Windows.Forms.Label();
+            this.cbxUpdateSearch = new System.Windows.Forms.ComboBox();
+            this.btnUpdate = new System.Windows.Forms.Button();
             this.dgvUpdate = new System.Windows.Forms.DataGridView();
             this.tbcDelete = new System.Windows.Forms.TabPage();
-            this.label21 = new System.Windows.Forms.Label();
-            this.cbxDeleteSearch = new System.Windows.Forms.ComboBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.dtpDeleteDate = new System.Windows.Forms.DateTimePicker();
-            this.txtDeleteDesc = new System.Windows.Forms.TextBox();
-            this.btnDelete = new System.Windows.Forms.Button();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtDeleteName = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtDeleteDesc = new System.Windows.Forms.TextBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.dtpDeleteDate = new System.Windows.Forms.DateTimePicker();
+            this.cbxDeleteSearch = new System.Windows.Forms.ComboBox();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.label11 = new System.Windows.Forms.Label();
             this.dgvDelete = new System.Windows.Forms.DataGridView();
             this.tbcAllocateVol = new System.Windows.Forms.TabPage();
@@ -86,6 +87,13 @@
             this.cbxDonType = new System.Windows.Forms.ComboBox();
             this.label17 = new System.Windows.Forms.Label();
             this.dgvAllocateDon = new System.Windows.Forms.DataGridView();
+            this.tbcRecordAtt = new System.Windows.Forms.TabPage();
+            this.btnRecordAtt = new System.Windows.Forms.Button();
+            this.dgvRecordAtt = new System.Windows.Forms.DataGridView();
+            this.label18 = new System.Windows.Forms.Label();
+            this.nudRecordAtt = new System.Windows.Forms.NumericUpDown();
+            this.cbxRecordAtt = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.directorySearcher1 = new System.DirectoryServices.DirectorySearcher();
             this.backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
@@ -95,13 +103,18 @@
             this.tbcPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdd)).BeginInit();
             this.tbcUpdate.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdate)).BeginInit();
             this.tbcDelete.SuspendLayout();
+            this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).BeginInit();
             this.tbcAllocateVol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllocateVol)).BeginInit();
             this.tbcAllocateDon.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllocateDon)).BeginInit();
+            this.tbcRecordAtt.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecordAtt)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudRecordAtt)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -112,6 +125,7 @@
             this.tabControl1.Controls.Add(this.tbcDelete);
             this.tabControl1.Controls.Add(this.tbcAllocateVol);
             this.tabControl1.Controls.Add(this.tbcAllocateDon);
+            this.tabControl1.Controls.Add(this.tbcRecordAtt);
             this.tabControl1.Location = new System.Drawing.Point(0, 0);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabControl1.Name = "tabControl1";
@@ -154,6 +168,7 @@
             this.dgvShowCurrent.RowTemplate.Height = 24;
             this.dgvShowCurrent.Size = new System.Drawing.Size(1079, 225);
             this.dgvShowCurrent.TabIndex = 2;
+            this.dgvShowCurrent.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvShowCurrent_CellContentClick);
             // 
             // label1
             // 
@@ -166,7 +181,6 @@
             // 
             // tbcPage2
             // 
-            this.tbcPage2.Controls.Add(this.lblOutputAS);
             this.tbcPage2.Controls.Add(this.btnAdd);
             this.tbcPage2.Controls.Add(this.label5);
             this.tbcPage2.Controls.Add(this.label4);
@@ -184,19 +198,9 @@
             this.tbcPage2.Text = "Add New Event";
             this.tbcPage2.UseVisualStyleBackColor = true;
             // 
-            // lblOutputAS
-            // 
-            this.lblOutputAS.AutoSize = true;
-            this.lblOutputAS.Location = new System.Drawing.Point(471, 193);
-            this.lblOutputAS.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblOutputAS.Name = "lblOutputAS";
-            this.lblOutputAS.Size = new System.Drawing.Size(177, 16);
-            this.lblOutputAS.TabIndex = 9;
-            this.lblOutputAS.Text = "[Confirm that Event is added]";
-            // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(914, 375);
+            this.btnAdd.Location = new System.Drawing.Point(878, 156);
             this.btnAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(139, 48);
@@ -208,7 +212,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(43, 78);
+            this.label5.Location = new System.Drawing.Point(43, 72);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(97, 16);
             this.label5.TabIndex = 7;
@@ -227,7 +231,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(507, 78);
+            this.label3.Location = new System.Drawing.Point(507, 66);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(75, 16);
             this.label3.TabIndex = 5;
@@ -235,6 +239,7 @@
             // 
             // dtpAddDate
             // 
+            this.dtpAddDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpAddDate.Location = new System.Drawing.Point(192, 156);
             this.dtpAddDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpAddDate.Name = "dtpAddDate";
@@ -243,42 +248,38 @@
             // 
             // txtAddDesc
             // 
-            this.txtAddDesc.Location = new System.Drawing.Point(605, 72);
+            this.txtAddDesc.Location = new System.Drawing.Point(612, 60);
             this.txtAddDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtAddDesc.Name = "txtAddDesc";
             this.txtAddDesc.Size = new System.Drawing.Size(337, 22);
             this.txtAddDesc.TabIndex = 2;
-            this.txtAddDesc.Text = "Please Enter a brief decsription4";
+            this.txtAddDesc.Text = "Please Enter a brief decsription";
             // 
             // txtAddName
             // 
-            this.txtAddName.Location = new System.Drawing.Point(192, 78);
+            this.txtAddName.Location = new System.Drawing.Point(192, 66);
             this.txtAddName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtAddName.Name = "txtAddName";
-            this.txtAddName.Size = new System.Drawing.Size(133, 22);
+            this.txtAddName.Size = new System.Drawing.Size(200, 22);
             this.txtAddName.TabIndex = 1;
             // 
             // dgvAdd
             // 
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAdd.Location = new System.Drawing.Point(205, 230);
+            this.dgvAdd.Location = new System.Drawing.Point(8, 230);
             this.dgvAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAdd.Name = "dgvAdd";
             this.dgvAdd.RowHeadersWidth = 51;
             this.dgvAdd.RowTemplate.Height = 24;
-            this.dgvAdd.Size = new System.Drawing.Size(568, 230);
+            this.dgvAdd.Size = new System.Drawing.Size(1097, 230);
             this.dgvAdd.TabIndex = 0;
             // 
             // tbcUpdate
             // 
-            this.tbcUpdate.Controls.Add(this.label12);
+            this.tbcUpdate.Controls.Add(this.groupBox2);
+            this.tbcUpdate.Controls.Add(this.label23);
             this.tbcUpdate.Controls.Add(this.cbxUpdateSearch);
-            this.tbcUpdate.Controls.Add(this.label10);
             this.tbcUpdate.Controls.Add(this.btnUpdate);
-            this.tbcUpdate.Controls.Add(this.label8);
-            this.tbcUpdate.Controls.Add(this.label7);
-            this.tbcUpdate.Controls.Add(this.dtpUpdateDate);
-            this.tbcUpdate.Controls.Add(this.txtUpdateDesc);
             this.tbcUpdate.Controls.Add(this.dgvUpdate);
             this.tbcUpdate.Location = new System.Drawing.Point(4, 25);
             this.tbcUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -288,19 +289,83 @@
             this.tbcUpdate.Text = "Update Events";
             this.tbcUpdate.UseVisualStyleBackColor = true;
             // 
-            // label12
+            // groupBox2
             // 
-            this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(423, 160);
-            this.label12.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(186, 16);
-            this.label12.TabIndex = 11;
-            this.label12.Text = "[Confirm that event is updated]";
+            this.groupBox2.Controls.Add(this.label10);
+            this.groupBox2.Controls.Add(this.txtUpdateName);
+            this.groupBox2.Controls.Add(this.label8);
+            this.groupBox2.Controls.Add(this.dtpUpdateDate);
+            this.groupBox2.Controls.Add(this.txtUpdateDesc);
+            this.groupBox2.Controls.Add(this.label7);
+            this.groupBox2.Location = new System.Drawing.Point(8, 3);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(425, 213);
+            this.groupBox2.TabIndex = 14;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Event Details";
+            // 
+            // label10
+            // 
+            this.label10.Location = new System.Drawing.Point(6, 38);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(116, 16);
+            this.label10.TabIndex = 0;
+            this.label10.Text = "Name of Event:";
+            // 
+            // txtUpdateName
+            // 
+            this.txtUpdateName.Location = new System.Drawing.Point(129, 35);
+            this.txtUpdateName.Name = "txtUpdateName";
+            this.txtUpdateName.Size = new System.Drawing.Size(190, 22);
+            this.txtUpdateName.TabIndex = 13;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(6, 83);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(76, 16);
+            this.label8.TabIndex = 7;
+            this.label8.Text = "Event Date:";
+            // 
+            // dtpUpdateDate
+            // 
+            this.dtpUpdateDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpUpdateDate.Location = new System.Drawing.Point(129, 78);
+            this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dtpUpdateDate.Name = "dtpUpdateDate";
+            this.dtpUpdateDate.Size = new System.Drawing.Size(200, 22);
+            this.dtpUpdateDate.TabIndex = 4;
+            // 
+            // txtUpdateDesc
+            // 
+            this.txtUpdateDesc.Location = new System.Drawing.Point(129, 121);
+            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtUpdateDesc.Multiline = true;
+            this.txtUpdateDesc.Name = "txtUpdateDesc";
+            this.txtUpdateDesc.Size = new System.Drawing.Size(237, 78);
+            this.txtUpdateDesc.TabIndex = 2;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(7, 124);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(115, 16);
+            this.label7.TabIndex = 6;
+            this.label7.Text = "Event Description:";
+            // 
+            // label23
+            // 
+            this.label23.Location = new System.Drawing.Point(27, 254);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(116, 16);
+            this.label23.TabIndex = 12;
+            this.label23.Text = "Search Name of Event:";
             // 
             // cbxUpdateSearch
             // 
-            this.cbxUpdateSearch.Location = new System.Drawing.Point(179, 44);
+            this.cbxUpdateSearch.Location = new System.Drawing.Point(164, 246);
             this.cbxUpdateSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxUpdateSearch.Name = "cbxUpdateSearch";
             this.cbxUpdateSearch.Size = new System.Drawing.Size(121, 24);
@@ -308,17 +373,9 @@
             this.cbxUpdateSearch.SelectedIndexChanged += new System.EventHandler(this.cbxUpdateSearch_SelectedIndexChanged);
             this.cbxUpdateSearch.TextChanged += new System.EventHandler(this.cbxUpdateSearch_TextChanged);
             // 
-            // label10
-            // 
-            this.label10.Location = new System.Drawing.Point(27, 48);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(116, 16);
-            this.label10.TabIndex = 0;
-            this.label10.Text = "Name of Event:";
-            // 
             // btnUpdate
             // 
-            this.btnUpdate.Location = new System.Drawing.Point(699, 128);
+            this.btnUpdate.Location = new System.Drawing.Point(930, 222);
             this.btnUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(139, 48);
@@ -327,62 +384,24 @@
             this.btnUpdate.UseVisualStyleBackColor = true;
             this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(57, 137);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(76, 16);
-            this.label8.TabIndex = 7;
-            this.label8.Text = "Event Date:";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(468, 44);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(115, 16);
-            this.label7.TabIndex = 6;
-            this.label7.Text = "Event Description:";
-            // 
-            // dtpUpdateDate
-            // 
-            this.dtpUpdateDate.Location = new System.Drawing.Point(196, 137);
-            this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.dtpUpdateDate.Name = "dtpUpdateDate";
-            this.dtpUpdateDate.Size = new System.Drawing.Size(200, 22);
-            this.dtpUpdateDate.TabIndex = 4;
-            // 
-            // txtUpdateDesc
-            // 
-            this.txtUpdateDesc.Location = new System.Drawing.Point(664, 39);
-            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtUpdateDesc.Name = "txtUpdateDesc";
-            this.txtUpdateDesc.Size = new System.Drawing.Size(333, 22);
-            this.txtUpdateDesc.TabIndex = 2;
-            // 
             // dgvUpdate
             // 
+            this.dgvUpdate.AllowUserToAddRows = false;
             this.dgvUpdate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvUpdate.Location = new System.Drawing.Point(196, 208);
+            this.dgvUpdate.Location = new System.Drawing.Point(30, 282);
             this.dgvUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvUpdate.Name = "dgvUpdate";
             this.dgvUpdate.RowHeadersWidth = 51;
             this.dgvUpdate.RowTemplate.Height = 24;
-            this.dgvUpdate.Size = new System.Drawing.Size(619, 295);
+            this.dgvUpdate.Size = new System.Drawing.Size(1039, 226);
             this.dgvUpdate.TabIndex = 0;
+            this.dgvUpdate.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellClick_1);
             // 
             // tbcDelete
             // 
-            this.tbcDelete.Controls.Add(this.label21);
+            this.tbcDelete.Controls.Add(this.groupBox1);
             this.tbcDelete.Controls.Add(this.cbxDeleteSearch);
-            this.tbcDelete.Controls.Add(this.label2);
-            this.tbcDelete.Controls.Add(this.label6);
-            this.tbcDelete.Controls.Add(this.label9);
-            this.tbcDelete.Controls.Add(this.dtpDeleteDate);
-            this.tbcDelete.Controls.Add(this.txtDeleteDesc);
             this.tbcDelete.Controls.Add(this.btnDelete);
-            this.tbcDelete.Controls.Add(this.txtDeleteName);
             this.tbcDelete.Controls.Add(this.label11);
             this.tbcDelete.Controls.Add(this.dgvDelete);
             this.tbcDelete.Location = new System.Drawing.Point(4, 25);
@@ -393,88 +412,101 @@
             this.tbcDelete.Text = "Delete Events";
             this.tbcDelete.UseVisualStyleBackColor = true;
             // 
-            // label21
+            // groupBox1
             // 
-            this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(562, 260);
-            this.label21.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(182, 16);
-            this.label21.TabIndex = 14;
-            this.label21.Text = "[Confirm that event is deleted]";
+            this.groupBox1.Controls.Add(this.txtDeleteName);
+            this.groupBox1.Controls.Add(this.label2);
+            this.groupBox1.Controls.Add(this.txtDeleteDesc);
+            this.groupBox1.Controls.Add(this.label9);
+            this.groupBox1.Controls.Add(this.label6);
+            this.groupBox1.Controls.Add(this.dtpDeleteDate);
+            this.groupBox1.Location = new System.Drawing.Point(8, 13);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(414, 240);
+            this.groupBox1.TabIndex = 14;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Event Details";
             // 
-            // cbxDeleteSearch
+            // txtDeleteName
             // 
-            this.cbxDeleteSearch.Location = new System.Drawing.Point(520, 193);
-            this.cbxDeleteSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.cbxDeleteSearch.Name = "cbxDeleteSearch";
-            this.cbxDeleteSearch.Size = new System.Drawing.Size(121, 24);
-            this.cbxDeleteSearch.TabIndex = 8;
+            this.txtDeleteName.Location = new System.Drawing.Point(154, 20);
+            this.txtDeleteName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtDeleteName.Name = "txtDeleteName";
+            this.txtDeleteName.ReadOnly = true;
+            this.txtDeleteName.Size = new System.Drawing.Size(136, 22);
+            this.txtDeleteName.TabIndex = 3;
             // 
             // label2
             // 
-            this.label2.Location = new System.Drawing.Point(21, 46);
+            this.label2.Location = new System.Drawing.Point(6, 26);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(116, 16);
             this.label2.TabIndex = 9;
             this.label2.Text = "Name of Event:";
             // 
-            // label6
+            // txtDeleteDesc
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(21, 104);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(76, 16);
-            this.label6.TabIndex = 13;
-            this.label6.Text = "Event Date:";
+            this.txtDeleteDesc.Location = new System.Drawing.Point(154, 101);
+            this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtDeleteDesc.Multiline = true;
+            this.txtDeleteDesc.Name = "txtDeleteDesc";
+            this.txtDeleteDesc.ReadOnly = true;
+            this.txtDeleteDesc.Size = new System.Drawing.Size(241, 118);
+            this.txtDeleteDesc.TabIndex = 10;
             // 
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(459, 52);
+            this.label9.Location = new System.Drawing.Point(6, 101);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(115, 16);
             this.label9.TabIndex = 12;
             this.label9.Text = "Event Description:";
             // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(6, 57);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(76, 16);
+            this.label6.TabIndex = 13;
+            this.label6.Text = "Event Date:";
+            // 
             // dtpDeleteDate
             // 
-            this.dtpDeleteDate.Location = new System.Drawing.Point(141, 104);
+            this.dtpDeleteDate.Enabled = false;
+            this.dtpDeleteDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDeleteDate.Location = new System.Drawing.Point(154, 57);
             this.dtpDeleteDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpDeleteDate.Name = "dtpDeleteDate";
             this.dtpDeleteDate.Size = new System.Drawing.Size(174, 22);
             this.dtpDeleteDate.TabIndex = 11;
             // 
-            // txtDeleteDesc
+            // cbxDeleteSearch
             // 
-            this.txtDeleteDesc.Location = new System.Drawing.Point(636, 46);
-            this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtDeleteDesc.Name = "txtDeleteDesc";
-            this.txtDeleteDesc.Size = new System.Drawing.Size(333, 22);
-            this.txtDeleteDesc.TabIndex = 10;
+            this.cbxDeleteSearch.Location = new System.Drawing.Point(204, 276);
+            this.cbxDeleteSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cbxDeleteSearch.Name = "cbxDeleteSearch";
+            this.cbxDeleteSearch.Size = new System.Drawing.Size(151, 24);
+            this.cbxDeleteSearch.TabIndex = 8;
+            this.cbxDeleteSearch.SelectedIndexChanged += new System.EventHandler(this.cbxDeleteSearch_SelectedIndexChanged);
+            this.cbxDeleteSearch.TextChanged += new System.EventHandler(this.cbxDeleteSearch_TextChanged);
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(364, 243);
+            this.btnDelete.Location = new System.Drawing.Point(877, 239);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(167, 50);
             this.btnDelete.TabIndex = 6;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
-            // 
-            // txtDeleteName
-            // 
-            this.txtDeleteName.Location = new System.Drawing.Point(162, 46);
-            this.txtDeleteName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtDeleteName.Name = "txtDeleteName";
-            this.txtDeleteName.Size = new System.Drawing.Size(136, 22);
-            this.txtDeleteName.TabIndex = 3;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(361, 196);
+            this.label11.Location = new System.Drawing.Point(49, 284);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(127, 16);
             this.label11.TabIndex = 2;
@@ -482,14 +514,16 @@
             // 
             // dgvDelete
             // 
+            this.dgvDelete.AllowUserToAddRows = false;
             this.dgvDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDelete.Location = new System.Drawing.Point(103, 312);
+            this.dgvDelete.Location = new System.Drawing.Point(43, 312);
             this.dgvDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvDelete.Name = "dgvDelete";
             this.dgvDelete.RowHeadersWidth = 51;
             this.dgvDelete.RowTemplate.Height = 24;
-            this.dgvDelete.Size = new System.Drawing.Size(776, 196);
+            this.dgvDelete.Size = new System.Drawing.Size(1039, 196);
             this.dgvDelete.TabIndex = 0;
+            this.dgvDelete.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellClick_1);
             // 
             // tbcAllocateVol
             // 
@@ -707,6 +741,83 @@
             this.dgvAllocateDon.Size = new System.Drawing.Size(593, 249);
             this.dgvAllocateDon.TabIndex = 8;
             // 
+            // tbcRecordAtt
+            // 
+            this.tbcRecordAtt.Controls.Add(this.btnRecordAtt);
+            this.tbcRecordAtt.Controls.Add(this.dgvRecordAtt);
+            this.tbcRecordAtt.Controls.Add(this.label18);
+            this.tbcRecordAtt.Controls.Add(this.nudRecordAtt);
+            this.tbcRecordAtt.Controls.Add(this.cbxRecordAtt);
+            this.tbcRecordAtt.Controls.Add(this.label13);
+            this.tbcRecordAtt.Location = new System.Drawing.Point(4, 25);
+            this.tbcRecordAtt.Name = "tbcRecordAtt";
+            this.tbcRecordAtt.Size = new System.Drawing.Size(1111, 521);
+            this.tbcRecordAtt.TabIndex = 6;
+            this.tbcRecordAtt.Text = "Record Number of Atendees";
+            this.tbcRecordAtt.UseVisualStyleBackColor = true;
+            // 
+            // btnRecordAtt
+            // 
+            this.btnRecordAtt.Location = new System.Drawing.Point(767, 111);
+            this.btnRecordAtt.Name = "btnRecordAtt";
+            this.btnRecordAtt.Size = new System.Drawing.Size(161, 53);
+            this.btnRecordAtt.TabIndex = 5;
+            this.btnRecordAtt.Text = "Record Attendence";
+            this.btnRecordAtt.UseVisualStyleBackColor = true;
+            this.btnRecordAtt.Click += new System.EventHandler(this.btnRecordAtt_Click);
+            // 
+            // dgvRecordAtt
+            // 
+            this.dgvRecordAtt.AllowUserToAddRows = false;
+            this.dgvRecordAtt.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvRecordAtt.Location = new System.Drawing.Point(21, 198);
+            this.dgvRecordAtt.Name = "dgvRecordAtt";
+            this.dgvRecordAtt.RowHeadersWidth = 51;
+            this.dgvRecordAtt.RowTemplate.Height = 24;
+            this.dgvRecordAtt.Size = new System.Drawing.Size(1042, 211);
+            this.dgvRecordAtt.TabIndex = 4;
+            this.dgvRecordAtt.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRecordAtt_CellClick);
+            // 
+            // label18
+            // 
+            this.label18.AutoSize = true;
+            this.label18.Location = new System.Drawing.Point(94, 134);
+            this.label18.Name = "label18";
+            this.label18.Size = new System.Drawing.Size(133, 16);
+            this.label18.TabIndex = 3;
+            this.label18.Text = "Number of Attendees";
+            // 
+            // nudRecordAtt
+            // 
+            this.nudRecordAtt.Location = new System.Drawing.Point(308, 128);
+            this.nudRecordAtt.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nudRecordAtt.Name = "nudRecordAtt";
+            this.nudRecordAtt.Size = new System.Drawing.Size(120, 22);
+            this.nudRecordAtt.TabIndex = 2;
+            // 
+            // cbxRecordAtt
+            // 
+            this.cbxRecordAtt.FormattingEnabled = true;
+            this.cbxRecordAtt.Location = new System.Drawing.Point(308, 63);
+            this.cbxRecordAtt.Name = "cbxRecordAtt";
+            this.cbxRecordAtt.Size = new System.Drawing.Size(121, 24);
+            this.cbxRecordAtt.TabIndex = 1;
+            this.cbxRecordAtt.SelectedIndexChanged += new System.EventHandler(this.cbxRecordAtt_SelectedIndexChanged);
+            this.cbxRecordAtt.TextChanged += new System.EventHandler(this.cbxRecordAtt_TextChanged);
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Location = new System.Drawing.Point(94, 63);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(95, 16);
+            this.label13.TabIndex = 0;
+            this.label13.Text = "Nmae of Event";
+            // 
             // directorySearcher1
             // 
             this.directorySearcher1.ClientTimeout = System.TimeSpan.Parse("-00:00:01");
@@ -730,10 +841,13 @@
             this.tbcPage2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdd)).EndInit();
             this.tbcUpdate.ResumeLayout(false);
-            this.tbcUpdate.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdate)).EndInit();
             this.tbcDelete.ResumeLayout(false);
             this.tbcDelete.PerformLayout();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).EndInit();
             this.tbcAllocateVol.ResumeLayout(false);
             this.tbcAllocateVol.PerformLayout();
@@ -741,6 +855,10 @@
             this.tbcAllocateDon.ResumeLayout(false);
             this.tbcAllocateDon.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllocateDon)).EndInit();
+            this.tbcRecordAtt.ResumeLayout(false);
+            this.tbcRecordAtt.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecordAtt)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudRecordAtt)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -749,21 +867,12 @@
 
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tbcPage1;
-        private System.Windows.Forms.TabPage tbcPage2;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.TabPage tbcUpdate;
         private System.Windows.Forms.TabPage tbcDelete;
         private System.Windows.Forms.DataGridView dgvShowCurrent;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtAddDesc;
-        private System.Windows.Forms.TextBox txtAddName;
-        private System.Windows.Forms.DataGridView dgvAdd;
         private System.DirectoryServices.DirectorySearcher directorySearcher1;
-        private System.Windows.Forms.DateTimePicker dtpAddDate;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.DataGridView dgvUpdate;
         private System.ComponentModel.BackgroundWorker backgroundWorker2;
         private System.Windows.Forms.TextBox txtUpdateDesc;
@@ -803,10 +912,27 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.DateTimePicker dtpDeleteDate;
         private System.Windows.Forms.TextBox txtDeleteDesc;
-        private System.Windows.Forms.Label lblOutputAS;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.Label lblDonConfirm;
+        private System.Windows.Forms.TabPage tbcRecordAtt;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.NumericUpDown nudRecordAtt;
+        private System.Windows.Forms.ComboBox cbxRecordAtt;
+        private System.Windows.Forms.Button btnRecordAtt;
+        private System.Windows.Forms.DataGridView dgvRecordAtt;
+        private System.Windows.Forms.TextBox txtUpdateName;
+        private System.Windows.Forms.Label label23;
+        private System.Windows.Forms.TabPage tbcPage2;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.DateTimePicker dtpAddDate;
+        private System.Windows.Forms.TextBox txtAddDesc;
+        private System.Windows.Forms.TextBox txtAddName;
+        private System.Windows.Forms.DataGridView dgvAdd;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.GroupBox groupBox1;
     }
 }
