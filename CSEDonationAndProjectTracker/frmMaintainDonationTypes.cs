@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
 
 namespace CSEDonationAndProjectTracker
 {
@@ -32,12 +33,15 @@ namespace CSEDonationAndProjectTracker
 
         private void frmMaintainDonationTypes_Load(object sender, EventArgs e)
         {
+            /*
             //Loads all grids and comboboxes on form load
             LoadGrid();
             LoadDonationsIntoComboBox();
+            */
         }
         private void LoadGrid()//Loads all donation types into the update, delete and view grids
         {
+            /*
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlDataAdapter da = new SqlDataAdapter("usp_DisplayDonationsType", con))
             {
@@ -49,16 +53,18 @@ namespace CSEDonationAndProjectTracker
                 dgvDelete.DataSource = dt;
                 dgvUpdate.DataSource = dt;
             }
+            */
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)//Adds new donation type
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
+            /*
             if (cbxAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
             {
                 MessageBox.Show("Please enter a new donation type and description");
                 return;
             }
-            
+
             else
             {
                 //Inserts new donation type into db
@@ -86,12 +92,13 @@ namespace CSEDonationAndProjectTracker
 
                 LoadGrid();//Ensures other grids have new type
             }
-            
-            
+            */
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)//Updates selected donation type
+
+        private void pictureBox1_Click_1(object sender, EventArgs e)
         {
+            /*
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlCommand cmd = new SqlCommand("usp_UpdateDonationType", con))
             {
@@ -103,14 +110,15 @@ namespace CSEDonationAndProjectTracker
                 con.Open();
                 cmd.ExecuteNonQuery();
             }
-           
+
             LoadGrid();//Ensures other grids have new type
-            
+            */
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)//Deletes selected donation type
+        private void pictureBox1_Click_2(object sender, EventArgs e)
         {
-            var result = MessageBox.Show("Are you sure you want to delete "+cbxDelType.Text+" donation type?", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+            /*
+            var result = MessageBox.Show("Are you sure you want to delete " + cbxDelType.Text + " donation type?", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
             if (result == DialogResult.OK)//Message box that confirms delete action
             {
                 try
@@ -150,12 +158,13 @@ namespace CSEDonationAndProjectTracker
                         );
                     }
                 }
-                
+
             }
-            else 
+            else
             {
                 return;
             }
+            */
         }
 
         private void dgvDelete_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -180,6 +189,7 @@ namespace CSEDonationAndProjectTracker
         private void LoadDonationsIntoComboBox()
         //Loads type names into the combobox for Delete and Update ;
         {
+            /*
             string query = "SELECT Type_ID, Type_Name FROM DONATION_TYPE";
             DataTable dt = new DataTable();
             using (SqlConnection conn = new SqlConnection(conStr))
@@ -199,9 +209,11 @@ namespace CSEDonationAndProjectTracker
             cbxDelType.DisplayMember = "Type_Name";  // Text shown in ComboBox
             cbxDelType.ValueMember = "Type_ID";      // Actual value behind each item
             cbxDelType.DataSource = dt;
+            */
         }
         private void LoadDonationDetails(string typeName)//Fills controls with details form records
         {
+            /*
             using (SqlConnection conn = new SqlConnection(conStr))
             {
                 string query = "SELECT Qty_Stored, Type_Description FROM DONATION_TYPE WHERE Type_Name = @typeName";
@@ -225,10 +237,12 @@ namespace CSEDonationAndProjectTracker
                 }
                 reader.Close();
             }
+            */
         }
 
         private void cbxUpType_SelectedIndexChanged(object sender, EventArgs e)//Code for when selecting type and populating other controls for update 
         {
+            /*
             if (cbxUpType.SelectedValue == null)
             {
                 MessageBox.Show("No specific donation type selected for update. Please select donation type");
@@ -236,10 +250,12 @@ namespace CSEDonationAndProjectTracker
             }
             string typeName = cbxUpType.Text;
             LoadDonationDetails(typeName);
+            */
         }
 
         private void cbxDelType_SelectedIndexChanged(object sender, EventArgs e)//Code for when selecting type and populating other controls for Delete
         {
+            /*
             if (cbxDelType.SelectedValue == null)
             {
                 MessageBox.Show("No specific donation type selected for delete. Please select donation type");
@@ -247,24 +263,31 @@ namespace CSEDonationAndProjectTracker
             }
             string typeName = cbxDelType.Text;
             LoadDonationDetails(typeName);
+            */
         }
 
         private void tpgUpdate_Click(object sender, EventArgs e)
         {
+            /*
             LoadGrid();//Ensures other grids have new type
-            LoadDonationsIntoComboBox();//Ensures other comboboxes have new type     
+            LoadDonationsIntoComboBox();//Ensures other comboboxes have new type   
+            */
         }
 
         private void tpgDelete_Click(object sender, EventArgs e)
         {
+            /*
             LoadGrid();//Ensures other grids have new type
             LoadDonationsIntoComboBox();//Ensures other comboboxes have new type
+            */
         }
 
         private void tpgAdd_Click(object sender, EventArgs e)
         {
+            /*
             LoadGrid();//Ensures other grids have new type
             LoadDonationsIntoComboBox();//Ensures other comboboxes have new type
+            */
         }
 
         private void nudUpQuantity_ValueChanged(object sender, EventArgs e)
@@ -274,17 +297,19 @@ namespace CSEDonationAndProjectTracker
 
         private void txtRecord_TextChanged(object sender, EventArgs e)
         {
+            /*
             //Filter as you type functionality
             string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtRecord.Text + "%' OR Type_Description LIKE '%" + txtRecord.Text + "%'";
             SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
             DataSet ds = new DataSet();
             da.Fill(ds, "DONATION_TYPE");
             dgvView.DataSource = ds.Tables["DONATION_TYPE"];
-
+            */
         }
 
         private void dgvUpdate_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            /*
             if (e.RowIndex < 0) return;               // header row
             DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
 
@@ -298,10 +323,12 @@ namespace CSEDonationAndProjectTracker
             cbxUpType.Text = type;
             nudUpQuantity.Value = qty;
             txtUpDescription.Text = desc;
+            */
         }
 
         private void dgvDelete_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            /*
             if (e.RowIndex < 0) return;               // header row
             DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
 
@@ -315,6 +342,97 @@ namespace CSEDonationAndProjectTracker
             cbxDelType.Text = type;
             nudDelQuantity.Value = qty;
             txtDelDescription.Text = desc;
+            */
+        }
+
+        private void panelCurrentDonationTypes_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Steel blue
+            Color bottomColor = ColorTranslator.FromHtml("#4682B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAddNewDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Steel blue
+            Color bottomColor = ColorTranslator.FromHtml("#4682B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelUpdateDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Steel blue
+            Color bottomColor = ColorTranslator.FromHtml("#4682B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelDeleteDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Steel blue
+            Color bottomColor = ColorTranslator.FromHtml("#4682B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
         }
     }
 }
