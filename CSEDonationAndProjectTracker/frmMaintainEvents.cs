@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Runtime.Remoting.Contexts;
 using System.Text;
@@ -26,6 +27,7 @@ namespace CSEDonationAndProjectTracker
         public frmMaintainEvents()
         {
             InitializeComponent();
+            
             loadTable();          
             PopulateComboBox("");
             populateRecordCombo();          
@@ -36,9 +38,10 @@ namespace CSEDonationAndProjectTracker
             //cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
             cbxViewSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             
-
+            
 
         }
+
 
         private void label4_Click(object sender, EventArgs e)
         {
@@ -47,6 +50,7 @@ namespace CSEDonationAndProjectTracker
 
         private void populateRecordCombo()
         {
+            
             using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -63,12 +67,13 @@ namespace CSEDonationAndProjectTracker
                 cbxRecordAtt.ValueMember = "Event_ID";
                 cbxRecordAtt.DataSource = dt;
                 cbxRecordAtt.SelectedIndex = -1;
-
             }
+            
         }
 
         private void PopulateDeleteComboBox(string filterText)
         {
+            
             using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -88,10 +93,12 @@ namespace CSEDonationAndProjectTracker
                 cbxDeleteSearch.ValueMember = "Event_ID";
                 cbxDeleteSearch.SelectedIndex = -1;
             }
+            
         }
 
         private void PopulateUpdateComboBox(string filterText)
         {
+            
             using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -110,10 +117,12 @@ namespace CSEDonationAndProjectTracker
                 cbxUpdateSearch.ValueMember = "Event_ID";
                 cbxUpdateSearch.SelectedIndex = -1;
             }
+            
         }
 
         private void PopulateComboBox(string filterText)
         {
+            
             using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -134,10 +143,12 @@ namespace CSEDonationAndProjectTracker
 
                 reader.Close();
             }
+            
         }
 
         private void FilterGrid(ComboBox searchBox, DataGridView targetGrid)
         {
+            
             using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -161,11 +172,13 @@ namespace CSEDonationAndProjectTracker
                 dt.Load(cmd.ExecuteReader());
                 targetGrid.DataSource = dt;
             }
+            
         }
             
 
         private void loadTable()
         {
+            
             using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -181,24 +194,28 @@ namespace CSEDonationAndProjectTracker
                 dgvAllocateDon.DataSource = dt;
                 dgvAllocateVol.DataSource = dt;
                 dgvRecordAtt.DataSource = dt;
-
-
             }
+            
         }
 
         private void cbxViewSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxViewSearch, dgvShowCurrent);
+            
         }
 
         private void cbxViewSearch_TextChanged(object sender, EventArgs e)
         {
+            
             //PopulateComboBox(cbxViewSearch.Text);   
             FilterGrid(cbxViewSearch, dgvShowCurrent);
+            
         }
 
-        private void btnAdd_Click(object sender, EventArgs e)
+        private void pictureBox1_Click(object sender, EventArgs e)
         {
+            
             string name = txtAddName.Text.Trim();
             DateTime date = dtpAddDate.Value.Date;
             string description = txtAddDesc.Text.Trim();
@@ -226,7 +243,7 @@ namespace CSEDonationAndProjectTracker
                     txtAddDesc.Clear();
                     dtpAddDate.Value = DateTime.Today;
 
-                    
+
                     PopulateComboBox("");
                     populateRecordCombo();
                     PopulateDeleteComboBox("");
@@ -241,9 +258,12 @@ namespace CSEDonationAndProjectTracker
             
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
-        {
 
+        
+
+        private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+            
             if (cbxUpdateSearch.SelectedItem == null)
             {
                 MessageBox.Show("Select an event to update.");
@@ -280,7 +300,7 @@ namespace CSEDonationAndProjectTracker
                 {
                     MessageBox.Show("Event updated successfully.");
                     loadTable();                 // refresh all grids
-                      // refresh combo
+                                                 // refresh combo
                     PopulateComboBox("");
                     populateRecordCombo();
                     PopulateDeleteComboBox("");
@@ -291,12 +311,14 @@ namespace CSEDonationAndProjectTracker
                     MessageBox.Show("Failed to update event.");
                 }
             }
-
-
+            
         }
+
+
 
         private void cbxUpdateSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxUpdateSearch, dgvUpdate);
 
             if (cbxUpdateSearch.SelectedItem == null)
@@ -328,15 +350,17 @@ namespace CSEDonationAndProjectTracker
                 }
                 reader.Close();
             }
-
+            
         }
 
         private void cbxUpdateSearch_TextChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxUpdateSearch, dgvUpdate);
+            
         }
 
-        private void btnRecordAtt_Click(object sender, EventArgs e)
+        private void pictureBox9_Click_1(object sender, EventArgs e)
         {
             if (cbxRecordAtt.SelectedItem == null) { MessageBox.Show("Select an event."); return; }
 
@@ -362,23 +386,30 @@ namespace CSEDonationAndProjectTracker
                 {
                     MessageBox.Show("Failed to record.");
                 }
-
-                 
             }
+            
         }
+
+
+        
 
         private void cbxRecordAtt_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxRecordAtt, dgvRecordAtt);
+            
         }
 
         private void cbxRecordAtt_TextChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxRecordAtt, dgvRecordAtt);
+            
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void pictureBox3_Click(object sender, EventArgs e)
         {
+            
             if (cbxDeleteSearch.SelectedItem == null)
             {
                 MessageBox.Show("Please select a volunteer to delete.");
@@ -410,7 +441,7 @@ namespace CSEDonationAndProjectTracker
                         txtDeleteName.Clear();
                         txtDeleteDesc.Clear();
                         dtpDeleteDate.Value = DateTime.Today;
-                        loadTable(); 
+                        loadTable();
                     }
                     else
                     {
@@ -422,11 +453,14 @@ namespace CSEDonationAndProjectTracker
                     MessageBox.Show("Error: " + ex.Message);
                 }
             }
-
+            
         }
+
+       
 
         private void cbxDeleteSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxDeleteSearch, dgvDelete);
 
             if (cbxDeleteSearch.SelectedItem == null)
@@ -464,16 +498,19 @@ namespace CSEDonationAndProjectTracker
                 }
                 reader.Close();
             }
-
+            
         }
 
         private void cbxDeleteSearch_TextChanged(object sender, EventArgs e)
         {
+            
             FilterGrid(cbxDeleteSearch, dgvDelete);
+            
         }
 
         private void dgvUpdate_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
+            
             if (e.RowIndex < 0) return;               
             DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
 
@@ -486,10 +523,12 @@ namespace CSEDonationAndProjectTracker
             txtUpdateName.Text = name;
             dtpUpdateDate.Value = date;
             txtUpdateDesc.Text = desc;
+            
         }
 
         private void dgvDelete_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
+            
             if (e.RowIndex < 0) return;
             DataGridViewRow row = dgvDelete.Rows[e.RowIndex];
 
@@ -502,10 +541,12 @@ namespace CSEDonationAndProjectTracker
             txtDeleteName.Text = name;
             dtpDeleteDate.Value = date;
             txtDeleteDesc.Text = desc;
+            
         }
 
         private void dgvRecordAtt_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            
             if (e.RowIndex < 0) return;                 
             DataGridViewRow row = dgvRecordAtt.Rows[e.RowIndex];
 
@@ -516,11 +557,185 @@ namespace CSEDonationAndProjectTracker
             
             cbxRecordAtt.SelectedValue = eventId;
             nudRecordAtt.Value = attendees;
+            
         }
 
         private void dgvShowCurrent_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
+
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void label22_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelCurrentEvents_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAddNewEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelUpdateEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelDeleteEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAllocateVolunteerToAnEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAllocateDonationsToAnEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelRecordNumberOfAttendees_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void btnAllocateVol_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox10_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        
     }
 }
