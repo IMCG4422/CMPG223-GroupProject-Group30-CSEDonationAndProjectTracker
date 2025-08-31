@@ -290,6 +290,7 @@ namespace CSEDonationAndProjectTracker
             this.dgvUpdate.RowTemplate.Height = 24;
             this.dgvUpdate.Size = new System.Drawing.Size(525, 150);
             this.dgvUpdate.TabIndex = 1;
+            this.dgvUpdate.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellClick);
             this.dgvUpdate.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellContentClick);
             // 
             // label8
@@ -391,6 +392,7 @@ namespace CSEDonationAndProjectTracker
             this.dgvDelete.RowTemplate.Height = 24;
             this.dgvDelete.Size = new System.Drawing.Size(641, 150);
             this.dgvDelete.TabIndex = 1;
+            this.dgvDelete.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellClick);
             this.dgvDelete.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellContentClick);
             // 
             // label5

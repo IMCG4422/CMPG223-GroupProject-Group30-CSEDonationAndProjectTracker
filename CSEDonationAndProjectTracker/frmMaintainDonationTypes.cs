@@ -282,5 +282,39 @@ namespace CSEDonationAndProjectTracker
             dgvView.DataSource = ds.Tables["DONATION_TYPE"];
 
         }
+
+        private void dgvUpdate_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;               // header row
+            DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
+
+            int id = Convert.ToInt32(row.Cells["Type_ID"].Value);
+            string type = row.Cells["Type_Name"].Value.ToString();
+            // Fix: Convert the cell value to int, not DateTime
+            object qtyValue = row.Cells["Qty_Stored"].Value;
+            int qty = qtyValue == DBNull.Value || qtyValue == null ? 0 : Convert.ToInt32(qtyValue);
+            string desc = row.Cells["Type_Description"].Value.ToString();
+
+            cbxUpType.Text = type;
+            nudUpQuantity.Value = qty;
+            txtUpDescription.Text = desc;
+        }
+
+        private void dgvDelete_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;               // header row
+            DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
+
+            int id = Convert.ToInt32(row.Cells["Type_ID"].Value);
+            string type = row.Cells["Type_Name"].Value.ToString();
+            // Fix: Convert the cell value to int, not DateTime
+            object qtyValue = row.Cells["Qty_Stored"].Value;
+            int qty = qtyValue == DBNull.Value || qtyValue == null ? 0 : Convert.ToInt32(qtyValue);
+            string desc = row.Cells["Type_Description"].Value.ToString();
+
+            cbxDelType.Text = type;
+            nudDelQuantity.Value = qty;
+            txtDelDescription.Text = desc;
+        }
     }
 }
