@@ -14,10 +14,6 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainEvents : Form
     {
-        private readonly string constr = 
-
-        @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;";
-
         private readonly string conStr =
     @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;";
 
@@ -37,7 +33,7 @@ namespace CSEDonationAndProjectTracker
             PopulateUpdateComboBox("");
 
             
-            cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
+            //cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
             cbxViewSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             
 
@@ -393,7 +389,7 @@ namespace CSEDonationAndProjectTracker
             int eventId = Convert.ToInt32(cbxDeleteSearch.SelectedValue);
 
 
-            using (SqlConnection conn = new SqlConnection(constr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 try
                 {
@@ -436,7 +432,7 @@ namespace CSEDonationAndProjectTracker
             if (cbxDeleteSearch.SelectedItem == null)
                 return;
 
-            // Get the DataRowView behind the ComboBox
+            
             DataRowView drv = cbxDeleteSearch.SelectedItem as DataRowView;
             if (drv == null)
                 return;
@@ -474,6 +470,52 @@ namespace CSEDonationAndProjectTracker
         private void cbxDeleteSearch_TextChanged(object sender, EventArgs e)
         {
             FilterGrid(cbxDeleteSearch, dgvDelete);
+        }
+
+        private void dgvUpdate_CellClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;               
+            DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
+
+            int id = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Event_Name"].Value.ToString();
+            DateTime date = Convert.ToDateTime(row.Cells["Event_Date"].Value);
+            string desc = row.Cells["Event_Description"].Value.ToString();
+
+            cbxUpdateSearch.SelectedValue = id;       
+            txtUpdateName.Text = name;
+            dtpUpdateDate.Value = date;
+            txtUpdateDesc.Text = desc;
+        }
+
+        private void dgvDelete_CellClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            DataGridViewRow row = dgvDelete.Rows[e.RowIndex];
+
+            int id = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Event_Name"].Value.ToString();
+            DateTime date = Convert.ToDateTime(row.Cells["Event_Date"].Value);
+            string desc = row.Cells["Event_Description"].Value.ToString();
+
+            cbxDeleteSearch.SelectedValue = id;       
+            txtDeleteName.Text = name;
+            dtpDeleteDate.Value = date;
+            txtDeleteDesc.Text = desc;
+        }
+
+        private void dgvRecordAtt_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;                 
+            DataGridViewRow row = dgvRecordAtt.Rows[e.RowIndex];
+
+            int eventId = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Event_Name"].Value?.ToString() ?? "";
+            int attendees = Convert.ToInt32(row.Cells["Event_Attendance"].Value);
+
+            
+            cbxRecordAtt.SelectedValue = eventId;
+            nudRecordAtt.Value = attendees;
         }
     }
 }
