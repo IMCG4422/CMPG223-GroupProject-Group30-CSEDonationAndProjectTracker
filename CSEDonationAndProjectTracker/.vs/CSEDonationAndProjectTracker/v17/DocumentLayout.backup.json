@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\users\\sekob\\documents\\project github\\csedonationandprojecttracker\\csedonationandprojecttracker\\frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\users\\sekob\\documents\\project github\\csedonationandprojecttracker\\csedonationandprojecttracker\\frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainvolunteers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -30,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
@@ -52,20 +52,20 @@
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\Users\\madis\\OneDrive\\Desktop\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]",
-              "RelativeToolTip": "..\\..\\..\\..\\..\\madis\\OneDrive\\Desktop\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]",
+              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]*",
+              "RelativeToolTip": "Form1.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-27T13:12:24.858Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "frmMaintainVolunteers.cs",
               "DocumentMoniker": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
               "RelativeDocumentMoniker": "frmMaintainVolunteers.cs",
               "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
               "RelativeToolTip": "frmMaintainVolunteers.cs",
-              "ViewState": "AgIAALQBAAAAAAAAAADwvxMBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGEBAAAAAAAAAAAswDcCAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-31T08:48:50.843Z",
               "EditorCaption": ""
@@ -76,15 +76,15 @@
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
-              "RelativeToolTip": "Form1.cs",
+              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs*",
+              "RelativeToolTip": "Form1.cs*",
               "ViewState": "AgIAAAEAAAAAAAAAAAAIwBwAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-31T09:11:42.318Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "frmMaintainVolunteers.cs [Design]",
               "DocumentMoniker": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
               "RelativeDocumentMoniker": "frmMaintainVolunteers.cs",
