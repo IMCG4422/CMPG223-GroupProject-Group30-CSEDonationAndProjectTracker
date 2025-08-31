@@ -36,7 +36,7 @@ namespace CSEDonationAndProjectTracker
             cbxVName.SelectedIndexChanged += cbxVName_SelectedIndexChanged;
             cbxVName.TextChanged += cbxVName_TextChanged;
             cbxVDelete.SelectedIndexChanged += cbxVDelete_SelectedIndexChanged;
-            cbxVDelete.TextChanged += cbxVName_TextChanged;
+            cbxVDelete.TextChanged += cbxVDelete_TextChanged;
             
         }
 
@@ -69,7 +69,7 @@ namespace CSEDonationAndProjectTracker
                 dgvAddV.DataSource = dt;
                 dgvDeleteV.DataSource = dt;
                 dgvUpdateV.DataSource = dt;
-
+               
             }
             
         }
@@ -95,7 +95,7 @@ namespace CSEDonationAndProjectTracker
 
                 SqlDataReader reader = cmd.ExecuteReader();
                 cbxSearchVolunteers.Items.Clear(); // Clear existing items
-                //cbxVName.Items.Clear(); // Clear existing items
+                cbxVName.Items.Clear(); // Clear existing items
                  cbxVDelete.Items.Clear(); // Clear existing items
               
 
@@ -169,6 +169,7 @@ namespace CSEDonationAndProjectTracker
                    
 
                     SqlDataReader reader = cmd.ExecuteReader();
+                    
                     if (reader.Read())
                     {
                         string firstName = reader["Volunteer_FirstName"].ToString();
@@ -177,6 +178,7 @@ namespace CSEDonationAndProjectTracker
                         cbxVName.Text = firstName;
                         cbxVSurname.Text = lastName;
                         cbxVEmail.Text = email;
+                        
                     }
 
                     reader.Close();
@@ -243,7 +245,7 @@ namespace CSEDonationAndProjectTracker
         {
             
             FilterUpdate();
-            PopulateComboBox("");
+            //PopulateComboBox("");
             
         }
 
@@ -251,7 +253,7 @@ namespace CSEDonationAndProjectTracker
         {
             
             FilterUpdate();
-            
+           
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -322,7 +324,7 @@ namespace CSEDonationAndProjectTracker
             
             cbxVName.Items.Clear();
             PopulateComboBox("");
-            // LoadTable();
+             //LoadTable();
             
         }
 
@@ -330,28 +332,14 @@ namespace CSEDonationAndProjectTracker
         {
             
             //cbxVDelete.Items.Clear();
-           // PopulateComboBox("");4
-            
+            PopulateComboBox("");
+            //LoadTable();
+
         }
 
         private void dgvUpdateV_SelectionChanged(object sender, EventArgs e)
         {
-            cbxVName.Items.Clear();
-            cbxVSurname.Items.Clear();
-            cbxVEmail.Items.Clear();
 
-            // Check if there is a selected row
-            if (dgvUpdateV.SelectedRows.Count > 0)
-            {
-                // Get the currently selected row
-                DataGridViewRow selectedRow = dgvUpdateV.SelectedRows[0] as DataGridViewRow;
-                DataRow row = selectedRow.DataBoundItem as DataRow;
-
-                // Add the selected volunteer's details to the ComboBox
-                cbxVName.Items.Add(row["Volunteer_FirstName"].ToString());
-                cbxVSurname.Items.Add(row["Volunteer_LastName"].ToString());
-                cbxVEmail.Items.Add(row["Volunteer_Email"].ToString());
-            }
         }
 
         private void btnMinimise_Click(object sender, EventArgs e)
@@ -555,6 +543,44 @@ namespace CSEDonationAndProjectTracker
                 }
             }
             
+        }
+
+        private void dgvUpdateV_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;               // header row
+            DataGridViewRow row = dgvUpdateV.Rows[e.RowIndex];
+
+            //int id = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Volunteer_FirstName"].Value.ToString();
+            //DateTime date = Convert.ToDateTime(row.Cells["Event_Date"].Value);
+            string lastname = row.Cells["Volunteer_LastName"].Value.ToString();
+            string email = row.Cells["Volunteer_Email"].Value.ToString();
+
+
+            cbxVName.Text = name;
+            cbxVSurname.Text = lastname;
+            cbxVEmail.Text = email;
+
+
+        }
+
+        private void dgvShowCurrentV_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;               // header row
+            DataGridViewRow row = dgvShowCurrentV.Rows[e.RowIndex];
+            string name = row.Cells["Volunteer_FirstName"].Value.ToString();
+
+            cbxSearchVolunteers.Text = name;
+
+        }
+
+        private void dgvDeleteV_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;               // header row
+            DataGridViewRow row = dgvDeleteV.Rows[e.RowIndex];
+            string name = row.Cells["Volunteer_FirstName"].Value.ToString();
+
+            cbxVDelete.Text = name;
         }
     }
 }
