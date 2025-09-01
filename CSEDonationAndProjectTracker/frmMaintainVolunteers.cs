@@ -355,50 +355,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            if (cbxVDelete.SelectedItem == null)
-            {
-                MessageBox.Show("Please select a volunteer to delete.");
-                return;
-            }
-
-            string firstName = cbxVDelete.SelectedItem.ToString();
-
-            using (SqlConnection conn = new SqlConnection(constr))
-            {
-                try
-                {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand("DeleteVolunteer", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@FirstName", firstName);
-
-                    int rowsAffected = cmd.ExecuteNonQuery();
-                    if (rowsAffected > 0)
-                    {
-                        lblOutputD.Text = "Volunteer deleted successfully.";
-                        cbxVDelete.Items.Clear();
-
-                        LoadTable(); // Refresh the DataGridView
-                        PopulateComboBox("");
-                        
-                    }
-                    else
-                    {
-                        lblOutputD.Text = "Failed to delete volunteer.";
-                    }
-                    if (cbxVDelete.Text == firstName)
-                    {
-                        string sql = "DELETE FROM dbo WHERE Volunteer_FistName =" + cbxVDelete.Text;
-                    }
-
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message);
-                }
-                this.Close();
-            }
-
+            this.Close();
             
         }
 
@@ -483,8 +440,7 @@ namespace CSEDonationAndProjectTracker
         }
 
         private void pictureBox6_Click(object sender, EventArgs e)
-        { 
-            
+        {
             if (cbxVDelete.SelectedItem == null)
             {
                 MessageBox.Show("Please select a volunteer to delete.");
@@ -507,17 +463,18 @@ namespace CSEDonationAndProjectTracker
                     {
                         lblOutputD.Text = "Volunteer deleted successfully.";
                         cbxVDelete.Items.Clear();
-               
+
                         LoadTable(); // Refresh the DataGridView
                         PopulateComboBox("");
+
                     }
                     else
                     {
                         lblOutputD.Text = "Failed to delete volunteer.";
                     }
-                    if( cbxVDelete.Text==firstName )
+                    if (cbxVDelete.Text == firstName)
                     {
-                        string sql = "DELETE FROM dbo WHERE Volunteer_FistName ="+ cbxVDelete.Text;
+                        string sql = "DELETE FROM dbo WHERE Volunteer_FistName =" + cbxVDelete.Text;
                     }
 
                 }
@@ -526,7 +483,7 @@ namespace CSEDonationAndProjectTracker
                     MessageBox.Show("Error: " + ex.Message);
                 }
             }
-            
+
         }
 
         private void button2_Click_1(object sender, EventArgs e)
