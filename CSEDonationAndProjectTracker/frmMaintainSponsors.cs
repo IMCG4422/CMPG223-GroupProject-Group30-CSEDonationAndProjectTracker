@@ -14,13 +14,14 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainSponsors : Form
     {
-        
+
 
         //string connectionString = @"Data Source=DESKTOP-T6A3DV8\\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
         string connectionString = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
 
         DataTable allSponsors = new DataTable();
         DataTable deleteSponsors = new DataTable();
+        DataTable updateSponsors = new DataTable();
 
         public frmMaintainSponsors()
         {
@@ -29,13 +30,14 @@ namespace CSEDonationAndProjectTracker
 
         private void frmMaintainSponsors_Load(object sender, EventArgs e)
         {
-            
+
             LoadSponsors();
             LoadDeleteTab();
+            LoadUpdateTab();
         }
         private void LoadSponsors()
         {
-            
+
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
@@ -70,12 +72,12 @@ namespace CSEDonationAndProjectTracker
                     dgvSponsors1.DataSource = allSponsors;
                 }
             }
-                    
+
         }
 
         private void cbxSearchS_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+
             if (cbxSearchS.SelectedValue != null && int.TryParse(cbxSearchS.SelectedValue.ToString(), out int sponsorID))
             {
                 using (SqlConnection conn = new SqlConnection(connectionString))
@@ -93,12 +95,12 @@ namespace CSEDonationAndProjectTracker
                     }
                 }
             }
-            
+
         }
 
         private void cbxSearchS_TextChanged(object sender, EventArgs e)
         {
-            
+
             string filterText = cbxSearchS.Text.Trim();
 
             if (string.IsNullOrEmpty(filterText))
@@ -113,7 +115,7 @@ namespace CSEDonationAndProjectTracker
                 dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' OR FullName LIKE '%{filterText}%'";
                 dgvSponsors1.DataSource = dv;
             }
-            
+
 
         }
 
@@ -160,7 +162,7 @@ namespace CSEDonationAndProjectTracker
                 }
             }
         }
-        
+
         private void LoadSponsorsAddTab()
         {
             using (SqlConnection conn = new SqlConnection(connectionString))
@@ -191,8 +193,8 @@ namespace CSEDonationAndProjectTracker
         {
 
         }
-        
-        
+
+
         //Design Gradients
         private void panel3_Paint(object sender, PaintEventArgs e)
         {
@@ -216,7 +218,7 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        
+
         private void panelAddNewSponsors_Paint(object sender, PaintEventArgs e)
         {
             Rectangle rect = new Rectangle(0, 0, 1154, 644);
@@ -406,7 +408,145 @@ namespace CSEDonationAndProjectTracker
 
         private void cbxDeleteSponsor_TextChanged(object sender, EventArgs e)
         {
-           
+
+        }
+
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LoadDeleteTab();
+            LoadSponsorsAddTab();
+        }
+
+        private void LoadUpdateTab()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = "SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName FROM SPONSOR";
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+
+                updateSponsors.Clear(); // clear old data
+                da.Fill(updateSponsors);
+
+                // Add FullName column if it doesn't exist
+                if (!updateSponsors.Columns.Contains("FullName"))
+                    updateSponsors.Columns.Add("FullName", typeof(string));
+
+                foreach (DataRow row in updateSponsors.Rows)
+                    row["FullName"] = row["Sponsor_FirstName"].ToString() + " " + row["Sponsor_LastName"].ToString();
+
+                // Bind to ComboBox
+                cbxSelectUpdate.DataSource = updateSponsors;
+                cbxSelectUpdate.DisplayMember = "FullName";
+                cbxSelectUpdate.ValueMember = "Sponsor_ID";
+                cbxSelectUpdate.SelectedIndex = -1;
+                cbxSelectUpdate.Text = string.Empty;
+
+                // Setup autocomplete
+                AutoCompleteStringCollection auto = new AutoCompleteStringCollection();
+                foreach (DataRow row in updateSponsors.Rows)
+                    auto.Add(row["FullName"].ToString());
+
+                cbxSelectUpdate.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                cbxSelectUpdate.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                cbxSelectUpdate.AutoCompleteCustomSource = auto;
+            }
+
+            // Load DataGridView
+            LoadUpdateGrid();
+        }
+
+        private void LoadUpdateGrid()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM SPONSOR";
+                SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                dgvUpdateV.DataSource = dt;
+            }
+        }
+
+        private void cbxSelectUpdate_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbxSelectUpdate.SelectedIndex != -1 && cbxSelectUpdate.SelectedValue != null)
+            {
+                int sponsorId;
+                if (!int.TryParse(cbxSelectUpdate.SelectedValue.ToString(), out sponsorId))
+                    return;
+
+                using (SqlConnection conn = new SqlConnection(connectionString))
+                {
+                    string query = "SELECT Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM SPONSOR WHERE Sponsor_ID = @SponsorID";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@SponsorID", sponsorId);
+
+                    conn.Open();
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        txtUpdateNameS.Text = reader["Sponsor_FirstName"].ToString();
+                        txtUpdateSurnameS.Text = reader["Sponsor_LastName"].ToString();
+                        txtUpdateEmailS.Text = reader["Sponsor_Email"].ToString();
+                    }
+                }
+            }
+        }
+
+        private void btnUpdateSponsorS_Click(object sender, EventArgs e)
+        {
+            // Check if a sponsor is selected
+            if (cbxSelectUpdate.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a sponsor to update.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Check if all text fields are filled
+            if (string.IsNullOrWhiteSpace(txtUpdateNameS.Text) ||
+                string.IsNullOrWhiteSpace(txtUpdateSurnameS.Text) ||
+                string.IsNullOrWhiteSpace(txtUpdateEmailS.Text))
+            {
+                MessageBox.Show("Please fill in all fields before updating.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Confirmation before updating
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to update sponsor '{txtUpdateNameS.Text} {txtUpdateSurnameS.Text}'?",
+                "Confirm Update",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            // Proceed with database update
+            int sponsorId = Convert.ToInt32(cbxSelectUpdate.SelectedValue);
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand("UpdateSponsor", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@SponsorID", sponsorId);
+                cmd.Parameters.AddWithValue("@FirstName", txtUpdateNameS.Text.Trim());
+                cmd.Parameters.AddWithValue("@LastName", txtUpdateSurnameS.Text.Trim());
+                cmd.Parameters.AddWithValue("@Email", txtUpdateEmailS.Text.Trim());
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            MessageBox.Show("Sponsor updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Refresh the ComboBox and grid, clear textboxes
+            LoadUpdateTab();
+            txtUpdateNameS.Clear();
+            txtUpdateSurnameS.Clear();
+            txtUpdateEmailS.Clear();
         }
     }
 }
