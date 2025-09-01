@@ -117,11 +117,11 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        private void btnAddSponsor_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtNameAdd.Text) ||
-                 string.IsNullOrWhiteSpace(txtLastNameAdd.Text) ||
-                 string.IsNullOrWhiteSpace(txtEmailAdd.Text))
+                string.IsNullOrWhiteSpace(txtLastNameAdd.Text) ||
+                string.IsNullOrWhiteSpace(txtEmailAdd.Text))
             {
                 MessageBox.Show("Please fill in all fields before adding a sponsor.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -159,6 +159,7 @@ namespace CSEDonationAndProjectTracker
                     }
                 }
             }
+
         }
         
         private void LoadSponsorsAddTab()
@@ -358,7 +359,13 @@ namespace CSEDonationAndProjectTracker
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+        private void pictureBox6_Click(object sender, EventArgs e)
         {
             if (cbxDeleteSponsor.SelectedIndex == -1 || cbxDeleteSponsor.SelectedValue == null)
             {
@@ -402,12 +409,17 @@ namespace CSEDonationAndProjectTracker
 
             cbxDeleteSponsor.SelectedIndex = -1;
             cbxDeleteSponsor.Text = string.Empty;
+
         }
+        
+            
 
         private void cbxDeleteSponsor_TextChanged(object sender, EventArgs e)
         {
            
         }
+
+       
     }
 }
     

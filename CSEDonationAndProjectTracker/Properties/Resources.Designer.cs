@@ -63,6 +63,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap AddGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("AddGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CloseSidePanel_TransParrent {
             get {
                 object obj = ResourceManager.GetObject("CloseSidePanel_TransParrent", resourceCulture);
@@ -226,6 +236,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap CMPG223_Volunteers {
             get {
                 object obj = ResourceManager.GetObject("CMPG223_Volunteers", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap DeleteGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("DeleteGreyScale", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
