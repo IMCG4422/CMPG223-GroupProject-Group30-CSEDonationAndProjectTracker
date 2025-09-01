@@ -16,21 +16,20 @@ using System.Xml.Linq;
 namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainVolunteers : Form
-    {
+    { // Connection string to the database.
         private readonly string constr  = @"Data Source=KENPACHI;Initial Catalog=CSEDatabase;Integrated Security=True;";
        //string constr = @"Data Source=KENPACHI;Initial Catalog = CSEDatabase; Integrated Security = True;Trust Server Certificate=False";
        SqlConnection conn;
        SqlDataAdapter Adapter;
        DataSet ds;
-       //DataTable dt;
-       //SqlCommand cmd;
+  
         public frmMaintainVolunteers()
         {
             
             InitializeComponent();
             
-            LoadTable();
-            PopulateComboBox("");
+            LoadTable(); // Load the initial data into the DataGridView.
+            PopulateComboBox("");// Populate the ComboBox with volunteer names.
             cbxSearchVolunteers.SelectedIndexChanged += cbxSearchVolunteers_SelectedIndexChanged;
             cbxSearchVolunteers.TextChanged += cbxSearchVolunteers_TextChanged;
             cbxVName.SelectedIndexChanged += cbxVName_SelectedIndexChanged;
@@ -48,7 +47,7 @@ namespace CSEDonationAndProjectTracker
             this.ResizeRedraw = true;
         }
 
-
+        // Load data into the DataGridViews.
 
         private void LoadTable()
         {
@@ -61,9 +60,7 @@ namespace CSEDonationAndProjectTracker
                 SqlCommand cmd = new SqlCommand(query, conn);
                 DataTable dt = new DataTable();
                 dt.Load(cmd.ExecuteReader());
-               // Adapter = new SqlDataAdapter(cmd);
-                
-                //Adapter.Fill(dt);
+         
 
                 dgvShowCurrentV.DataSource = dt;
                 dgvAddV.DataSource = dt;
@@ -75,17 +72,8 @@ namespace CSEDonationAndProjectTracker
         }
         private void PopulateComboBox(string filterText)
         {
-         //This code was commented out already  
-           /*if (string.IsNullOrWhiteSpace(filterText) || filterText.Length < 2)
-            {
-                cbxSearchVolunteers.Items.Clear();
-                return;
-            }*/
-           
 
-
-
-            
+                     
             using (SqlConnection conn = new SqlConnection(constr))
             {
                 conn.Open();
@@ -108,14 +96,14 @@ namespace CSEDonationAndProjectTracker
 
                 }
 
-                //cbxVName.Items.Clear();
+                
 
                 reader.Close();
 
             }
             
         }
-        private void FilterGrid()
+        private void FilterGrid()// Filter the DataGridView based on the selected ComboBox item.
         {
             
             using ( conn = new SqlConnection(constr))
@@ -130,9 +118,9 @@ namespace CSEDonationAndProjectTracker
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@Search", "%" + cbxSearchVolunteers.Text.Trim() + "%");
 
-                //Adapter = new SqlDataAdapter(cmd);
+               
                 DataTable dt = new DataTable();
-                //Adapter.Fill(dt);
+               
                 dt.Load(cmd.ExecuteReader());
 
                 dgvShowCurrentV.DataSource = dt;
@@ -141,7 +129,7 @@ namespace CSEDonationAndProjectTracker
             }
             
         }
-        private void FilterUpdate()
+        private void FilterUpdate()// for update section
         {
             
             using (conn = new SqlConnection(constr))
@@ -157,9 +145,9 @@ namespace CSEDonationAndProjectTracker
                 SqlCommand cmd = new SqlCommand(query, conn);
               
                 cmd.Parameters.AddWithValue("@Search", "%" + cbxVName.Text.Trim() + "%");               
-                //Adapter = new SqlDataAdapter(cmd);
+                
                 DataTable dt = new DataTable();
-                //Adapter.Fill(dt);
+               
                 dt.Load(cmd.ExecuteReader());
 
                 dgvUpdateV.DataSource = dt;
@@ -188,7 +176,7 @@ namespace CSEDonationAndProjectTracker
             }
             
         }
-        private void FilterDelete()
+        private void FilterDelete()// for delete section
         {
             
             using (conn = new SqlConnection(constr))
@@ -205,9 +193,9 @@ namespace CSEDonationAndProjectTracker
                 cmd.Parameters.AddWithValue("@Search", "%" + cbxVDelete.Text.Trim() + "%");
 
 
-                //Adapter = new SqlDataAdapter(cmd);
+                
                 DataTable dt = new DataTable();
-                //Adapter.Fill(dt);
+               
                 dt.Load(cmd.ExecuteReader());
                 dgvDeleteV.DataSource = dt;
                
@@ -219,7 +207,6 @@ namespace CSEDonationAndProjectTracker
         private void cbxSearchVolunteers_SelectedIndexChanged(object sender, EventArgs e)
         {
             
-            //PopulateComboBox(cbxSearchVolunteers.Text);
             FilterGrid();
             
         }
@@ -227,7 +214,7 @@ namespace CSEDonationAndProjectTracker
         private void cbxSearchVolunteers_TextChanged(object sender, EventArgs e)
         {
             
-            //PopulateComboBox(cbxSearchVolunteers.Text);
+          
             FilterGrid();
             
         }
@@ -245,7 +232,7 @@ namespace CSEDonationAndProjectTracker
         {
             
             FilterUpdate();
-            //PopulateComboBox("");
+            
             
         }
 
@@ -308,7 +295,6 @@ namespace CSEDonationAndProjectTracker
             
            FilterDelete();
 
-           //PopulateComboBox("");
             
         }
 
@@ -324,16 +310,15 @@ namespace CSEDonationAndProjectTracker
             
             cbxVName.Items.Clear();
             PopulateComboBox("");
-             //LoadTable();
+             
             
         }
 
         private void tpgDeleteVol_Click(object sender, EventArgs e)
         {
             
-            //cbxVDelete.Items.Clear();
             PopulateComboBox("");
-            //LoadTable();
+           
 
         }
 
@@ -438,7 +423,7 @@ namespace CSEDonationAndProjectTracker
                 e.Graphics.FillRectangle(brush, rect);
             }
         }
-
+        // Event handler for the "DELETE Volunteer" button.
         private void pictureBox6_Click(object sender, EventArgs e)
         {
             if (cbxVDelete.SelectedItem == null)
@@ -490,13 +475,13 @@ namespace CSEDonationAndProjectTracker
         {
 
         }
-
+        // Event handler for the "Update Volunteer" button.
         private void pictureBox6_Click_1(object sender, EventArgs e)
         {
             string firstName = cbxVName.Text.Trim();
             string lastName = cbxVSurname.Text.Trim();
             string email = cbxVEmail.Text.Trim();
-
+            // Check if all fields are filled.
             if (firstName == "" || lastName == "" || email == "")
             {
                 MessageBox.Show("Please fill in all fields.");
@@ -535,7 +520,7 @@ namespace CSEDonationAndProjectTracker
                 }
             }
         }
-
+        // Event handler for the "Add New Volunteer" button.
         private void pictureBox6_Click_2(object sender, EventArgs e)
         {
             
@@ -592,9 +577,7 @@ namespace CSEDonationAndProjectTracker
             if (e.RowIndex < 0) return;               // header row
             DataGridViewRow row = dgvUpdateV.Rows[e.RowIndex];
 
-            //int id = Convert.ToInt32(row.Cells["Event_ID"].Value);
-            string name = row.Cells["Volunteer_FirstName"].Value.ToString();
-            //DateTime date = Convert.ToDateTime(row.Cells["Event_Date"].Value);
+            string name = row.Cells["Volunteer_FirstName"].Value.ToString();            
             string lastname = row.Cells["Volunteer_LastName"].Value.ToString();
             string email = row.Cells["Volunteer_Email"].Value.ToString();
 
