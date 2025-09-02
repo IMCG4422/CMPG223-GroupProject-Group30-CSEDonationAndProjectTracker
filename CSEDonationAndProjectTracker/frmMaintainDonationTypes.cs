@@ -53,12 +53,19 @@ namespace CSEDonationAndProjectTracker
 
         private void btnAdd_Click(object sender, EventArgs e)//Adds new donation type
         {
+            string newName = cbxAddType.Text.Trim();
             if (cbxAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
             {
                 MessageBox.Show("Please enter a new donation type and description");
                 return;
             }
-            
+
+            if (TypeAlreadyExists(newName))
+            {
+                MessageBox.Show("This type already exists.");
+                return;
+            }
+         
             else
             {
                 //Inserts new donation type into db
@@ -110,7 +117,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnDelete_Click(object sender, EventArgs e)//Deletes selected donation type
         {
-            var result = MessageBox.Show("Are you sure you want to delete "+cbxDelType.Text+" donation type?", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+            var result = MessageBox.Show("Are you sure you want to delete " + cbxDelType.Text + " donation type?", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
             if (result == DialogResult.OK)//Message box that confirms delete action
             {
                 try
@@ -119,7 +126,8 @@ namespace CSEDonationAndProjectTracker
                     using (SqlCommand cmd = new SqlCommand("usp_DeleteDonationType", con))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@typeName", cbxDelType.Text);
+                        // Fix: Use the selected type name from the ComboBox, not the CellClick event
+                        cmd.Parameters.AddWithValue("@typeName", cbxDelType.Text.Trim());
 
                         con.Open();
                         cmd.ExecuteNonQuery();
@@ -150,9 +158,9 @@ namespace CSEDonationAndProjectTracker
                         );
                     }
                 }
-                
+
             }
-            else 
+            else
             {
                 return;
             }
@@ -315,6 +323,18 @@ namespace CSEDonationAndProjectTracker
             cbxDelType.Text = type;
             nudDelQuantity.Value = qty;
             txtDelDescription.Text = desc;
+        }
+
+        private bool TypeAlreadyExists(string name)
+        {
+            using (SqlConnection con = new SqlConnection(conStr))
+            using (SqlCommand cmd = new SqlCommand(
+                "SELECT COUNT(*) FROM DONATION_TYPE WHERE Type_name = @Type_name", con))
+            {
+                cmd.Parameters.AddWithValue("@Type_name", name.Trim());
+                con.Open();
+                return (int)cmd.ExecuteScalar() > 0;
+            }
         }
     }
 }

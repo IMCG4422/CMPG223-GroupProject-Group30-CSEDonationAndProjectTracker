@@ -84,9 +84,9 @@
               "Title": "frmMaintainDonationTypes.cs",
               "DocumentMoniker": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs",
               "RelativeDocumentMoniker": "frmMaintainDonationTypes.cs",
-              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs",
-              "RelativeToolTip": "frmMaintainDonationTypes.cs",
-              "ViewState": "AgIAACsBAAAAAAAAAAAAAHkAAAA+AAAAAAAAAA==",
+              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs*",
+              "RelativeToolTip": "frmMaintainDonationTypes.cs*",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAuwEMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-30T07:30:41.308Z",
               "EditorCaption": ""
@@ -97,8 +97,8 @@
               "Title": "frmMaintainDonationTypes.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs",
               "RelativeDocumentMoniker": "frmMaintainDonationTypes.cs",
-              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs [Design]",
-              "RelativeToolTip": "frmMaintainDonationTypes.cs [Design]",
+              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs [Design]*",
+              "RelativeToolTip": "frmMaintainDonationTypes.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-27T22:24:18.313Z",
               "EditorCaption": " [Design]"
@@ -112,8 +112,7 @@
               "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs [Design]",
               "RelativeToolTip": "frmMaintainEvents.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:16.355Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-08-27T22:24:16.355Z"
             },
             {
               "$type": "Document",
@@ -124,8 +123,7 @@
               "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
               "RelativeToolTip": "frmMaintainSponsors.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:14.746Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-08-27T22:24:14.746Z"
             },
             {
               "$type": "Document",
@@ -137,8 +135,7 @@
               "RelativeToolTip": "Form1.cs",
               "ViewState": "AgIAAMQAAAAAAAAAAAAowNMAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:14:52.325Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-27T13:14:52.325Z"
             },
             {
               "$type": "Document",
@@ -160,8 +157,7 @@
               "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]",
               "RelativeToolTip": "Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:12:24.858Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-08-27T13:12:24.858Z"
             },
             {
               "$type": "Document",
@@ -172,8 +168,7 @@
               "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRecordAttendees.cs [Design]",
               "RelativeToolTip": "frmRecordAttendees.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:22.528Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-08-27T22:24:22.528Z"
             },
             {
               "$type": "Document",
@@ -185,8 +180,7 @@
               "RelativeToolTip": "frmMaintainSponsors.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-28T06:40:34.729Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-28T06:40:34.729Z"
             },
             {
               "$type": "Document",
@@ -209,8 +203,7 @@
               "RelativeToolTip": "Form1.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAH0BAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:12:51.06Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-27T13:12:51.06Z"
             }
           ]
         }
