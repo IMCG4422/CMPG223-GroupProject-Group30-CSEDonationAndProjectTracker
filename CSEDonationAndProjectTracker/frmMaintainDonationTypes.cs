@@ -60,7 +60,7 @@ namespace CSEDonationAndProjectTracker
                 return;
             }
 
-            if (TypeAlreadyExists(newName))
+            if (TypeAlreadyExists(newName))//Implements check for existing type
             {
                 MessageBox.Show("This type already exists.");
                 return;
@@ -325,7 +325,7 @@ namespace CSEDonationAndProjectTracker
             txtDelDescription.Text = desc;
         }
 
-        private bool TypeAlreadyExists(string name)
+        private bool TypeAlreadyExists(string name)//Checks if donation type already exists in db
         {
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlCommand cmd = new SqlCommand(
