@@ -36,6 +36,7 @@
             this.btnMaximise = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
             this.panelSideBar = new System.Windows.Forms.Panel();
+            this.btnReceiveDonations = new System.Windows.Forms.Button();
             this.lblReceiveDonationsLabel = new System.Windows.Forms.Label();
             this.btnSponsors = new System.Windows.Forms.Button();
             this.lblSponsors = new System.Windows.Forms.Label();
@@ -52,7 +53,6 @@
             this.pictureBigLogo = new System.Windows.Forms.PictureBox();
             this.lblQuote = new System.Windows.Forms.Label();
             this.btnOpenSideBar = new System.Windows.Forms.Button();
-            this.btnReceiveDonations = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.panelContainsMinimiseControls.SuspendLayout();
@@ -163,6 +163,17 @@
             this.panelSideBar.Size = new System.Drawing.Size(163, 710);
             this.panelSideBar.TabIndex = 1;
             this.panelSideBar.Paint += new System.Windows.Forms.PaintEventHandler(this.panelSideBar_Paint_1);
+            // 
+            // btnReceiveDonations
+            // 
+            this.btnReceiveDonations.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_RecordDonations;
+            this.btnReceiveDonations.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReceiveDonations.Location = new System.Drawing.Point(32, 481);
+            this.btnReceiveDonations.Name = "btnReceiveDonations";
+            this.btnReceiveDonations.Size = new System.Drawing.Size(70, 70);
+            this.btnReceiveDonations.TabIndex = 10;
+            this.btnReceiveDonations.UseVisualStyleBackColor = true;
+            this.btnReceiveDonations.Click += new System.EventHandler(this.btnReceiveDonations_Click);
             // 
             // lblReceiveDonationsLabel
             // 
@@ -323,7 +334,6 @@
             this.pictureBigLogo.BackColor = System.Drawing.Color.Transparent;
             this.pictureBigLogo.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.Untitled_design1;
             this.pictureBigLogo.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBigLogo.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBigLogo.Location = new System.Drawing.Point(35, 0);
             this.pictureBigLogo.Name = "pictureBigLogo";
             this.pictureBigLogo.Size = new System.Drawing.Size(986, 689);
@@ -357,17 +367,6 @@
             this.btnOpenSideBar.TabIndex = 1;
             this.btnOpenSideBar.UseVisualStyleBackColor = false;
             this.btnOpenSideBar.Click += new System.EventHandler(this.btnOpenSideBar_Click);
-            // 
-            // btnReceiveDonations
-            // 
-            this.btnReceiveDonations.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_RecordDonations;
-            this.btnReceiveDonations.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnReceiveDonations.Location = new System.Drawing.Point(32, 481);
-            this.btnReceiveDonations.Name = "btnReceiveDonations";
-            this.btnReceiveDonations.Size = new System.Drawing.Size(70, 70);
-            this.btnReceiveDonations.TabIndex = 10;
-            this.btnReceiveDonations.UseVisualStyleBackColor = true;
-            this.btnReceiveDonations.Click += new System.EventHandler(this.btnReceiveDonations_Click);
             // 
             // frmDefault
             // 
