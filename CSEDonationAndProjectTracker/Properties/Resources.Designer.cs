@@ -63,6 +63,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap AddGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("AddGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CloseSidePanel_TransParrent {
             get {
                 object obj = ResourceManager.GetObject("CloseSidePanel_TransParrent", resourceCulture);
@@ -233,6 +243,26 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DeleteGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("DeleteGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap DonationTypesGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("DonationTypesGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap LogoGreen {
             get {
                 object obj = ResourceManager.GetObject("LogoGreen", resourceCulture);
@@ -266,6 +296,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap Untitled_design1 {
             get {
                 object obj = ResourceManager.GetObject("Untitled design1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap UpdateGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("UpdateGreyScale", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
