@@ -60,6 +60,10 @@
               "EditorCaption": " [Design]"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "frmMaintainEvents.cs",
@@ -67,9 +71,10 @@
               "RelativeDocumentMoniker": "frmMaintainEvents.cs",
               "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs",
               "RelativeToolTip": "frmMaintainEvents.cs",
-              "ViewState": "AgIAACICAAAAAAAAAADgvy8CAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAADMDAAAAAAAAAAAUwE4DAABPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-31T17:15:44.237Z"
+              "WhenOpened": "2025-08-31T17:15:44.237Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -77,8 +82,8 @@
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs*",
-              "RelativeToolTip": "Form1.cs*",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
+              "RelativeToolTip": "Form1.cs",
               "ViewState": "AgIAAMIAAAAAAAAAAAAewOcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-27T13:14:52.325Z",
@@ -90,8 +95,8 @@
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]*",
-              "RelativeToolTip": "Form1.cs [Design]*",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]",
+              "RelativeToolTip": "Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-27T13:12:24.858Z",
               "EditorCaption": " [Design]"

@@ -90,10 +90,10 @@
             this.txtVolLName = new System.Windows.Forms.TextBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.tbcAllocateDon = new System.Windows.Forms.TabPage();
-            this.label17 = new System.Windows.Forms.Label();
             this.splitter1 = new System.Windows.Forms.Splitter();
             this.dgvAllocateDon = new System.Windows.Forms.DataGridView();
             this.panelAllocateDonationsToAnEvent = new System.Windows.Forms.Panel();
+            this.label17 = new System.Windows.Forms.Label();
             this.btnAllocateDonations = new System.Windows.Forms.PictureBox();
             this.label16 = new System.Windows.Forms.Label();
             this.lblDonConfirm = new System.Windows.Forms.Label();
@@ -201,7 +201,7 @@
             this.panelCurrentEvents.Controls.Add(this.pictureBox1);
             this.panelCurrentEvents.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCurrentEvents.Location = new System.Drawing.Point(3, 2);
-            this.panelCurrentEvents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelCurrentEvents.Margin = new System.Windows.Forms.Padding(4);
             this.panelCurrentEvents.Name = "panelCurrentEvents";
             this.panelCurrentEvents.Size = new System.Drawing.Size(1543, 783);
             this.panelCurrentEvents.TabIndex = 4;
@@ -209,6 +209,7 @@
             // 
             // dgvShowCurrent
             // 
+            this.dgvShowCurrent.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrent.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvShowCurrent.Location = new System.Drawing.Point(81, 378);
             this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -224,7 +225,7 @@
             this.cbxViewSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxViewSearch.FormattingEnabled = true;
             this.cbxViewSearch.Location = new System.Drawing.Point(385, 110);
-            this.cbxViewSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbxViewSearch.Margin = new System.Windows.Forms.Padding(4);
             this.cbxViewSearch.Name = "cbxViewSearch";
             this.cbxViewSearch.Size = new System.Drawing.Size(231, 36);
             this.cbxViewSearch.TabIndex = 3;
@@ -248,7 +249,7 @@
             this.pictureBox1.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox1.Location = new System.Drawing.Point(827, -90);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(816, 577);
             this.pictureBox1.TabIndex = 4;
@@ -269,6 +270,7 @@
             // 
             // dgvAdd
             // 
+            this.dgvAdd.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAdd.Location = new System.Drawing.Point(81, 378);
             this.dgvAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -284,7 +286,7 @@
             this.panelAddNewEvent.Controls.Add(this.pictureBox3);
             this.panelAddNewEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAddNewEvent.Location = new System.Drawing.Point(3, 2);
-            this.panelAddNewEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelAddNewEvent.Margin = new System.Windows.Forms.Padding(4);
             this.panelAddNewEvent.Name = "panelAddNewEvent";
             this.panelAddNewEvent.Size = new System.Drawing.Size(1543, 783);
             this.panelAddNewEvent.TabIndex = 9;
@@ -301,9 +303,9 @@
             this.groupBox3.Controls.Add(this.dtpAddDate);
             this.groupBox3.ForeColor = System.Drawing.Color.White;
             this.groupBox3.Location = new System.Drawing.Point(0, 0);
-            this.groupBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox3.Size = new System.Drawing.Size(784, 373);
             this.groupBox3.TabIndex = 13;
             this.groupBox3.TabStop = false;
@@ -338,7 +340,7 @@
             this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnAdd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnAdd.Location = new System.Drawing.Point(87, 259);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(4);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(114, 77);
             this.btnAdd.TabIndex = 11;
@@ -392,7 +394,7 @@
             this.pictureBox3.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox3.Location = new System.Drawing.Point(825, -90);
-            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(816, 577);
             this.pictureBox3.TabIndex = 12;
@@ -418,7 +420,7 @@
             this.panelUpdateEvent.Controls.Add(this.pictureBox4);
             this.panelUpdateEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelUpdateEvent.Location = new System.Drawing.Point(0, 0);
-            this.panelUpdateEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelUpdateEvent.Margin = new System.Windows.Forms.Padding(4);
             this.panelUpdateEvent.Name = "panelUpdateEvent";
             this.panelUpdateEvent.Size = new System.Drawing.Size(1549, 787);
             this.panelUpdateEvent.TabIndex = 15;
@@ -471,7 +473,7 @@
             this.btnUpdate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnUpdate.Image = global::CSEDonationAndProjectTracker.Properties.Resources.UpdateGreyScale;
             this.btnUpdate.Location = new System.Drawing.Point(87, 238);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(133, 98);
             this.btnUpdate.TabIndex = 14;
@@ -542,6 +544,7 @@
             // dgvUpdate
             // 
             this.dgvUpdate.AllowUserToAddRows = false;
+            this.dgvUpdate.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUpdate.Location = new System.Drawing.Point(81, 378);
             this.dgvUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -558,7 +561,7 @@
             this.pictureBox4.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox4.Location = new System.Drawing.Point(819, 31);
-            this.pictureBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox4.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(816, 577);
             this.pictureBox4.TabIndex = 15;
@@ -584,7 +587,7 @@
             this.panelDeleteEvent.Controls.Add(this.pictureBox5);
             this.panelDeleteEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDeleteEvent.Location = new System.Drawing.Point(0, 0);
-            this.panelDeleteEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelDeleteEvent.Margin = new System.Windows.Forms.Padding(4);
             this.panelDeleteEvent.Name = "panelDeleteEvent";
             this.panelDeleteEvent.Size = new System.Drawing.Size(1549, 787);
             this.panelDeleteEvent.TabIndex = 15;
@@ -638,7 +641,7 @@
             this.btnDelete.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnDelete.Image = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
             this.btnDelete.Location = new System.Drawing.Point(87, 238);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(133, 98);
             this.btnDelete.TabIndex = 15;
@@ -712,6 +715,7 @@
             // dgvDelete
             // 
             this.dgvDelete.AllowUserToAddRows = false;
+            this.dgvDelete.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDelete.Location = new System.Drawing.Point(81, 378);
             this.dgvDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -727,7 +731,7 @@
             this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox5.Location = new System.Drawing.Point(817, 31);
-            this.pictureBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox5.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(816, 577);
             this.pictureBox5.TabIndex = 15;
@@ -747,6 +751,8 @@
             // 
             // dgvAllocateVol
             // 
+            this.dgvAllocateVol.AllowUserToAddRows = false;
+            this.dgvAllocateVol.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllocateVol.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAllocateVol.Location = new System.Drawing.Point(81, 378);
             this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -771,7 +777,7 @@
             this.panelAllocateVolunteerToAnEvent.Controls.Add(this.pictureBox6);
             this.panelAllocateVolunteerToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAllocateVolunteerToAnEvent.Location = new System.Drawing.Point(0, 0);
-            this.panelAllocateVolunteerToAnEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelAllocateVolunteerToAnEvent.Margin = new System.Windows.Forms.Padding(4);
             this.panelAllocateVolunteerToAnEvent.Name = "panelAllocateVolunteerToAnEvent";
             this.panelAllocateVolunteerToAnEvent.Size = new System.Drawing.Size(1549, 787);
             this.panelAllocateVolunteerToAnEvent.TabIndex = 13;
@@ -784,7 +790,7 @@
             this.btnAllocateVolunteer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnAllocateVolunteer.Image = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
             this.btnAllocateVolunteer.Location = new System.Drawing.Point(773, 41);
-            this.btnAllocateVolunteer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAllocateVolunteer.Margin = new System.Windows.Forms.Padding(4);
             this.btnAllocateVolunteer.Name = "btnAllocateVolunteer";
             this.btnAllocateVolunteer.Size = new System.Drawing.Size(133, 98);
             this.btnAllocateVolunteer.TabIndex = 18;
@@ -891,7 +897,7 @@
             this.pictureBox6.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox6.Location = new System.Drawing.Point(817, 31);
-            this.pictureBox6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox6.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox6.Name = "pictureBox6";
             this.pictureBox6.Size = new System.Drawing.Size(816, 577);
             this.pictureBox6.TabIndex = 17;
@@ -910,17 +916,6 @@
             this.tbcAllocateDon.Text = "Allocate Donations to an Event";
             this.tbcAllocateDon.UseVisualStyleBackColor = true;
             // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.ForeColor = System.Drawing.Color.White;
-            this.label17.Location = new System.Drawing.Point(78, 100);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(263, 46);
-            this.label17.TabIndex = 18;
-            this.label17.Text = "Donation Type ";
-            // 
             // splitter1
             // 
             this.splitter1.Location = new System.Drawing.Point(0, 0);
@@ -932,6 +927,8 @@
             // 
             // dgvAllocateDon
             // 
+            this.dgvAllocateDon.AllowUserToAddRows = false;
+            this.dgvAllocateDon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllocateDon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAllocateDon.Location = new System.Drawing.Point(81, 378);
             this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -952,11 +949,22 @@
             this.panelAllocateDonationsToAnEvent.Controls.Add(this.pictureBox7);
             this.panelAllocateDonationsToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAllocateDonationsToAnEvent.Location = new System.Drawing.Point(0, 0);
-            this.panelAllocateDonationsToAnEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelAllocateDonationsToAnEvent.Margin = new System.Windows.Forms.Padding(4);
             this.panelAllocateDonationsToAnEvent.Name = "panelAllocateDonationsToAnEvent";
             this.panelAllocateDonationsToAnEvent.Size = new System.Drawing.Size(1549, 787);
             this.panelAllocateDonationsToAnEvent.TabIndex = 17;
             this.panelAllocateDonationsToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateDonationsToAnEvent_Paint);
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.ForeColor = System.Drawing.Color.White;
+            this.label17.Location = new System.Drawing.Point(78, 100);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(263, 46);
+            this.label17.TabIndex = 18;
+            this.label17.Text = "Donation Type ";
             // 
             // btnAllocateDonations
             // 
@@ -965,7 +973,7 @@
             this.btnAllocateDonations.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnAllocateDonations.Image = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
             this.btnAllocateDonations.Location = new System.Drawing.Point(773, 41);
-            this.btnAllocateDonations.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAllocateDonations.Margin = new System.Windows.Forms.Padding(4);
             this.btnAllocateDonations.Name = "btnAllocateDonations";
             this.btnAllocateDonations.Size = new System.Drawing.Size(133, 98);
             this.btnAllocateDonations.TabIndex = 19;
@@ -1019,7 +1027,7 @@
             this.pictureBox7.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox7.Location = new System.Drawing.Point(817, 31);
-            this.pictureBox7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox7.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox7.Name = "pictureBox7";
             this.pictureBox7.Size = new System.Drawing.Size(816, 577);
             this.pictureBox7.TabIndex = 18;
@@ -1060,7 +1068,7 @@
             this.panelRecordNumberOfAttendees.Controls.Add(this.nudRecordAtt);
             this.panelRecordNumberOfAttendees.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelRecordNumberOfAttendees.Location = new System.Drawing.Point(0, 0);
-            this.panelRecordNumberOfAttendees.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelRecordNumberOfAttendees.Margin = new System.Windows.Forms.Padding(4);
             this.panelRecordNumberOfAttendees.Name = "panelRecordNumberOfAttendees";
             this.panelRecordNumberOfAttendees.Size = new System.Drawing.Size(1549, 787);
             this.panelRecordNumberOfAttendees.TabIndex = 6;
@@ -1073,7 +1081,7 @@
             this.btnRecordAttendance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnRecordAttendance.Image = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
             this.btnRecordAttendance.Location = new System.Drawing.Point(87, 238);
-            this.btnRecordAttendance.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnRecordAttendance.Margin = new System.Windows.Forms.Padding(4);
             this.btnRecordAttendance.Name = "btnRecordAttendance";
             this.btnRecordAttendance.Size = new System.Drawing.Size(133, 98);
             this.btnRecordAttendance.TabIndex = 20;
@@ -1085,7 +1093,7 @@
             this.pictureBox8.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox8.Location = new System.Drawing.Point(825, -90);
-            this.pictureBox8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox8.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox8.Name = "pictureBox8";
             this.pictureBox8.Size = new System.Drawing.Size(816, 577);
             this.pictureBox8.TabIndex = 7;
@@ -1154,7 +1162,7 @@
             this.panelTop.Controls.Add(this.panelContainsMinimiseControls);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(4);
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1557, 62);
             this.panelTop.TabIndex = 1;
@@ -1164,7 +1172,7 @@
             this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
             this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.pictureBox2.Location = new System.Drawing.Point(16, 4);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(56, 52);
             this.pictureBox2.TabIndex = 2;
@@ -1189,7 +1197,7 @@
             this.panelContainsMinimiseControls.Controls.Add(this.btnMinimise);
             this.panelContainsMinimiseControls.Dock = System.Windows.Forms.DockStyle.Right;
             this.panelContainsMinimiseControls.Location = new System.Drawing.Point(1386, 0);
-            this.panelContainsMinimiseControls.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelContainsMinimiseControls.Margin = new System.Windows.Forms.Padding(4);
             this.panelContainsMinimiseControls.Name = "panelContainsMinimiseControls";
             this.panelContainsMinimiseControls.Size = new System.Drawing.Size(169, 60);
             this.panelContainsMinimiseControls.TabIndex = 0;
@@ -1200,7 +1208,7 @@
             this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnClose.Location = new System.Drawing.Point(111, 11);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(43, 39);
             this.btnClose.TabIndex = 2;
@@ -1213,7 +1221,7 @@
             this.btnMaximise.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnMaximise.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnMaximise.Location = new System.Drawing.Point(55, 11);
-            this.btnMaximise.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMaximise.Margin = new System.Windows.Forms.Padding(4);
             this.btnMaximise.Name = "btnMaximise";
             this.btnMaximise.Size = new System.Drawing.Size(43, 39);
             this.btnMaximise.TabIndex = 1;
@@ -1225,7 +1233,7 @@
             this.btnMinimise.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnMinimise.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnMinimise.Location = new System.Drawing.Point(4, 11);
-            this.btnMinimise.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMinimise.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinimise.Name = "btnMinimise";
             this.btnMinimise.Size = new System.Drawing.Size(43, 39);
             this.btnMinimise.TabIndex = 0;
