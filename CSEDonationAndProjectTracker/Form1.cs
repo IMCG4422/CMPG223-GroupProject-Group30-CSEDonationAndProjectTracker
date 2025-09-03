@@ -226,5 +226,10 @@ namespace CSEDonationAndProjectTracker
             this.Show();
             this.Activate();
         }
+
+        private void btnMaximise_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

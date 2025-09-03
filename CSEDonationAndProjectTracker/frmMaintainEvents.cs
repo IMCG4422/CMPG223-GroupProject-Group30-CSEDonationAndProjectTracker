@@ -2,8 +2,11 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -12,14 +15,871 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainEvents : Form
     {
+        private readonly string conStr =
+    @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;";
+
+        
+
+        private SqlConnection conn;
+        private SqlCommand cmd;
+        private SqlDataAdapter dataAdapter;
+        private DataSet ds;
         public frmMaintainEvents()
         {
             InitializeComponent();
+            
+            loadTable();          
+            PopulateComboBox("");
+            populateRecordCombo();          
+            PopulateDeleteComboBox("");
+            PopulateUpdateComboBox("");
+            PopulateDonationCombos();   
+            PopulateVolunteerCombos();
+            loadDonationTable();
+            loadVolunteerTable();
+
+
+            //cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
+            cbxViewSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            
+            
+
         }
+
 
         private void label4_Click(object sender, EventArgs e)
         {
 
         }
+
+        private void PopulateDonationCombos()
+        {
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query =
+                    "SELECT Event_ID, Event_Name FROM dbo.EVENT ORDER BY Event_Name";
+                cmd = new SqlCommand(query, conn);
+                DataTable dt = new DataTable();
+                DataTable dtE = new DataTable();
+                dtE.Load(cmd.ExecuteReader());
+                cbxDonEvent.DataSource = dtE;
+                cbxDonEvent.DisplayMember = "Event_Name";
+                cbxDonEvent.ValueMember = "Event_ID";
+                cbxDonEvent.SelectedIndex = -1;
+
+                query =
+                    "SELECT Type_ID, Type_Description FROM DONATION_TYPE ORDER BY Type_Description";
+                SqlCommand cmdT = new SqlCommand(query, conn);
+                DataTable dtT = new DataTable();
+                dtT.Load(cmdT.ExecuteReader());
+                cbxDonType.DataSource = dtT;
+                cbxDonType.DisplayMember = "Type_Description";
+                cbxDonType.ValueMember = "Type_ID";
+                cbxDonType.SelectedIndex = -1;
+            }
+        }
+
+        private void PopulateVolunteerCombos()
+        {
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query =
+                    "SELECT Event_ID, Event_Name FROM dbo.EVENT ORDER BY Event_Name";
+                cmd = new SqlCommand(query, conn);
+                DataTable dt = new DataTable();
+                DataTable dtE = new DataTable();
+                dtE.Load(cmd.ExecuteReader());
+                cbxVolEvent.DataSource = dtE;
+                cbxVolEvent.DisplayMember = "Event_Name";
+                cbxVolEvent.ValueMember = "Event_ID";
+                cbxVolEvent.SelectedIndex = -1;
+                query =
+                    "SELECT Volunteer_ID, Volunteer_FirstName + ' ' + Volunteer_LastName AS FullName FROM VOLUNTEER ORDER BY Volunteer_LastName, Volunteer_FirstName";
+                SqlCommand cmdV = new SqlCommand(query, conn);
+                DataTable dtV = new DataTable();
+                dtV.Load(cmdV.ExecuteReader());
+                cbxVolFName.DataSource = dtV;
+                cbxVolFName.DisplayMember = "FullName";
+                cbxVolFName.ValueMember = "Volunteer_ID";
+                cbxVolFName.SelectedIndex = -1;
+            }
+        }
+
+        private void populateRecordCombo()
+        {
+            
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query =
+                    "SELECT Event_ID, Event_Name " +
+                    "FROM dbo.EVENT " +
+                    "ORDER BY Event_Name";
+                cmd = new SqlCommand(query, conn);
+                
+                DataTable dt = new DataTable();
+                
+                dt.Load(new SqlCommand(query, conn).ExecuteReader());
+                cbxRecordAtt.DisplayMember = "Event_Name";
+                cbxRecordAtt.ValueMember = "Event_ID";
+                cbxRecordAtt.DataSource = dt;
+                cbxRecordAtt.SelectedIndex = -1;
+            }
+            
+        }
+
+        private void PopulateDeleteComboBox(string filterText)
+        {
+            
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT Event_ID, Event_Name " +
+                       "FROM dbo.EVENT " +
+                       "WHERE Event_Name LIKE @SearchPattern " +
+                       "ORDER BY Event_Name";
+
+                cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@SearchPattern", "%" + filterText + "%");
+
+                DataTable dt = new DataTable();
+                dt.Load(cmd.ExecuteReader());
+
+                cbxDeleteSearch.DataSource = dt;
+                cbxDeleteSearch.DisplayMember = "Event_Name";
+                cbxDeleteSearch.ValueMember = "Event_ID";
+                cbxDeleteSearch.SelectedIndex = -1;
+            }
+            
+        }
+
+        private void PopulateUpdateComboBox(string filterText)
+        {
+            
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT Event_ID, Event_Name FROM dbo.EVENT " +
+                               "WHERE Event_Name LIKE @SearchPattern " +
+                               "ORDER BY Event_Name";
+
+                cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@SearchPattern", "%" + filterText + "%");
+
+                DataTable dt = new DataTable();
+                dt.Load(cmd.ExecuteReader());
+
+                cbxUpdateSearch.DataSource = dt;
+                cbxUpdateSearch.DisplayMember = "Event_Name";
+                cbxUpdateSearch.ValueMember = "Event_ID";
+                cbxUpdateSearch.SelectedIndex = -1;
+            }
+            
+        }
+
+        private void PopulateComboBox(string filterText)
+        {
+            
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query =
+                    "SELECT DISTINCT Event_Name " +
+                    "FROM dbo.EVENT " +
+                    "WHERE Event_Name LIKE @SearchPattern " +
+                    "ORDER BY Event_Name";
+
+                cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@SearchPattern", "%" + filterText + "%");
+
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                cbxViewSearch.Items.Clear();                 // clear old items
+                while (reader.Read())
+                    cbxViewSearch.Items.Add(reader["Event_Name"].ToString());
+
+                reader.Close();
+            }
+            
+        }
+
+        private void FilterGrid(ComboBox searchBox, DataGridView targetGrid)
+        {
+            
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query;
+
+                if (string.IsNullOrWhiteSpace(searchBox.Text))
+                {
+                    // Show all events if nothing is typed/selected
+                    query = "SELECT Event_ID, Event_Name, Event_Date, Event_Description, Event_Attendance FROM dbo.EVENT";
+                    cmd = new SqlCommand(query, conn);
+                }
+                else
+                {
+                    query = "SELECT Event_ID, Event_Name, Event_Date, Event_Description, Event_Attendance " +
+                            "FROM dbo.EVENT WHERE Event_Name LIKE @SearchTerm";
+                    cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+                }
+
+                DataTable dt = new DataTable();
+                dt.Load(cmd.ExecuteReader());
+                targetGrid.DataSource = dt;
+            }
+            
+        }
+            
+
+        private void loadTable()
+        {
+            
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT Event_ID, Event_Name, Event_Date, Event_Description,  Event_Attendance  FROM dbo.EVENT";
+                cmd = new SqlCommand(query, conn);
+                dataAdapter = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                dataAdapter.Fill(dt);
+                dgvShowCurrent.DataSource = dt;
+                dgvAdd.DataSource = dt;
+                dgvUpdate.DataSource = dt;
+                dgvDelete.DataSource = dt;
+                dgvRecordAtt.DataSource = dt;
+            }
+            
+        }
+
+        private void loadDonationTable()
+        {
+            
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT e. Event_ID ,e.Event_Name, dt.Type_Name, ed.Qty_Allocated " +
+                               "FROM EVENT_DONATION ed " +
+                               "JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID " +
+                               "JOIN EVENT e ON e.Event_ID = ed.Event_ID";
+                cmd = new SqlCommand(query, conn);
+                dataAdapter = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                dataAdapter.Fill(dt);
+                dgvAllocateDon.DataSource = dt;
+            }
+
+        }
+
+        private void loadVolunteerTable()
+        {
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT e.Event_ID, e.Event_Name, v.Volunteer_FirstName + ' ' + v.Volunteer_LastName AS VolunteerName, Hrs_Volunteered " +
+                               "FROM EVENT_VOLUNTEER ev " +
+                               "JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID " +
+                               "JOIN EVENT e ON e.Event_ID = ev.Event_ID";
+                cmd = new SqlCommand(query, conn);
+                dataAdapter = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                dataAdapter.Fill(dt);
+                dgvAllocateVol.DataSource = dt;
+            }
+        }
+
+        private void cbxViewSearch_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxViewSearch, dgvShowCurrent);
+            
+        }
+
+        private void cbxViewSearch_TextChanged(object sender, EventArgs e)
+        {
+            
+            //PopulateComboBox(cbxViewSearch.Text);   
+            FilterGrid(cbxViewSearch, dgvShowCurrent);
+            
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+            
+            string name = txtAddName.Text.Trim();
+            DateTime date = dtpAddDate.Value.Date;
+            string description = txtAddDesc.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                MessageBox.Show("Event Name is required.");
+                return;
+            }
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                cmd = new SqlCommand("AddEvent", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EventName", name);
+                cmd.Parameters.AddWithValue("@EventDate", date);
+                cmd.Parameters.AddWithValue("@EventDescription", description);
+
+                int rows = cmd.ExecuteNonQuery();
+                if (rows > 0)
+                {
+                    MessageBox.Show("Event added successfully.");
+                    txtAddName.Clear();
+                    txtAddDesc.Clear();
+                    dtpAddDate.Value = DateTime.Today;
+
+
+                    PopulateComboBox("");
+                    populateRecordCombo();
+                    PopulateDeleteComboBox("");
+                    PopulateUpdateComboBox("");
+                }
+                else
+                {
+                    MessageBox.Show("Failed to add event.");
+                }
+                loadTable();
+            }
+            
+        }
+
+
+        
+
+        private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+            
+            if (cbxUpdateSearch.SelectedItem == null)
+            {
+                MessageBox.Show("Select an event to update.");
+                return;
+            }
+
+            DataRowView drv = cbxUpdateSearch.SelectedItem as DataRowView;
+            if (drv == null) return;
+
+            int eventId = Convert.ToInt32(drv["Event_ID"]);
+            string name = txtUpdateName.Text.Trim();
+            DateTime date = dtpUpdateDate.Value.Date;
+            string description = txtUpdateDesc.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                MessageBox.Show("Event Name cannot be empty.");
+                return;
+            }
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                cmd = new SqlCommand("UpdateEvent", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+                cmd.Parameters.AddWithValue("@EventName", name);
+                cmd.Parameters.AddWithValue("@EventDate", date);
+                cmd.Parameters.AddWithValue("@EventDescription", description);
+
+                int rows = cmd.ExecuteNonQuery();
+                if (rows > 0)
+                {
+                    MessageBox.Show("Event updated successfully.");
+                    loadTable();                 // refresh all grids
+                                                 // refresh combo
+                    PopulateComboBox("");
+                    populateRecordCombo();
+                    PopulateDeleteComboBox("");
+                    PopulateUpdateComboBox("");
+                }
+                else
+                {
+                    MessageBox.Show("Failed to update event.");
+                }
+            }
+            
+        }
+
+
+
+        private void cbxUpdateSearch_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxUpdateSearch, dgvUpdate);
+
+            if (cbxUpdateSearch.SelectedItem == null)
+                return;
+
+            DataRowView drv = cbxUpdateSearch.SelectedItem as DataRowView;
+            if (drv == null)
+                return;
+
+            int eventId = Convert.ToInt32(drv["Event_ID"]);
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT Event_Name, Event_Date, Event_Description " +
+                               "FROM dbo.EVENT WHERE Event_ID = @EventID";
+
+                cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    txtUpdateName.Text = reader["Event_Name"].ToString();
+                    txtUpdateDesc.Text = reader["Event_Description"].ToString();
+
+                    if (reader["Event_Date"] != DBNull.Value)
+                        dtpUpdateDate.Value = Convert.ToDateTime(reader["Event_Date"]);
+                }
+                reader.Close();
+            }
+            
+        }
+
+        private void cbxUpdateSearch_TextChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxUpdateSearch, dgvUpdate);
+            
+        }
+
+        private void pictureBox9_Click_1(object sender, EventArgs e)
+        {
+            if (cbxRecordAtt.SelectedItem == null) { MessageBox.Show("Select an event."); return; }
+
+            int eventId = (int)cbxRecordAtt.SelectedValue;
+            int attendees = (int)nudRecordAtt.Value;
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string sql = "UPDATE dbo.EVENT SET Event_Attendance = @Att WHERE Event_ID = @ID";
+                cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@Att", attendees);
+                cmd.Parameters.AddWithValue("@ID", eventId);
+                int rows = cmd.ExecuteNonQuery();
+                if (rows > 0)
+                {
+                    MessageBox.Show("Attendance recorded.");
+                    nudRecordAtt.Value = 0;
+                    loadTable();
+
+                }
+                else
+                {
+                    MessageBox.Show("Failed to record.");
+                }
+            }
+            
+        }
+
+
+        
+
+        private void cbxRecordAtt_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxRecordAtt, dgvRecordAtt);
+            
+        }
+
+        private void cbxRecordAtt_TextChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxRecordAtt, dgvRecordAtt);
+            
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+            
+            if (cbxDeleteSearch.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a volunteer to delete.");
+                return;
+            }
+
+            string firstName = cbxDeleteSearch.SelectedItem.ToString();
+            int eventId = Convert.ToInt32(cbxDeleteSearch.SelectedValue);
+
+
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                try
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand("DeleteEvent", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@EventID", eventId);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Event deleted successfully.");
+                        PopulateDeleteComboBox("");
+                        PopulateComboBox("");
+                        populateRecordCombo();
+                        PopulateDeleteComboBox("");
+                        PopulateUpdateComboBox("");
+                        txtDeleteName.Clear();
+                        txtDeleteDesc.Clear();
+                        dtpDeleteDate.Value = DateTime.Today;
+                        loadTable();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to delete Event.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
+            
+        }
+
+       
+
+        private void cbxDeleteSearch_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxDeleteSearch, dgvDelete);
+
+            if (cbxDeleteSearch.SelectedItem == null)
+                return;
+
+            
+            DataRowView drv = cbxDeleteSearch.SelectedItem as DataRowView;
+            if (drv == null)
+                return;
+
+            int eventId = Convert.ToInt32(drv["Event_ID"]);
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query = "SELECT Event_Name, Event_Date, Event_Description " +
+                               "FROM dbo.EVENT " +
+                               "WHERE Event_ID = @EventID";
+
+                cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    txtDeleteName.Text = reader["Event_Name"].ToString();
+                    
+                    txtDeleteDesc.Text = reader["Event_Description"].ToString();
+                    if (reader["Event_Date"] != DBNull.Value)
+                    {
+                        DateTime eventDate = Convert.ToDateTime(reader["Event_Date"]);
+                        dtpDeleteDate.Value = eventDate;
+                    }
+
+                }
+                reader.Close();
+            }
+            
+        }
+
+        private void cbxDeleteSearch_TextChanged(object sender, EventArgs e)
+        {
+            
+            FilterGrid(cbxDeleteSearch, dgvDelete);
+            
+        }
+
+        private void dgvUpdate_CellClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+            
+            if (e.RowIndex < 0) return;               
+            DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
+
+            int id = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Event_Name"].Value.ToString();
+            DateTime date = Convert.ToDateTime(row.Cells["Event_Date"].Value);
+            string desc = row.Cells["Event_Description"].Value.ToString();
+
+            cbxUpdateSearch.SelectedValue = id;       
+            txtUpdateName.Text = name;
+            dtpUpdateDate.Value = date;
+            txtUpdateDesc.Text = desc;
+            
+        }
+
+        private void dgvDelete_CellClick_1(object sender, DataGridViewCellEventArgs e)
+        {
+            
+            if (e.RowIndex < 0) return;
+            DataGridViewRow row = dgvDelete.Rows[e.RowIndex];
+
+            int id = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Event_Name"].Value.ToString();
+            DateTime date = Convert.ToDateTime(row.Cells["Event_Date"].Value);
+            string desc = row.Cells["Event_Description"].Value.ToString();
+
+            cbxDeleteSearch.SelectedValue = id;       
+            txtDeleteName.Text = name;
+            dtpDeleteDate.Value = date;
+            txtDeleteDesc.Text = desc;
+            
+        }
+
+        private void dgvRecordAtt_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            
+            if (e.RowIndex < 0) return;                 
+            DataGridViewRow row = dgvRecordAtt.Rows[e.RowIndex];
+
+            int eventId = Convert.ToInt32(row.Cells["Event_ID"].Value);
+            string name = row.Cells["Event_Name"].Value?.ToString() ?? "";
+            int attendees = Convert.ToInt32(row.Cells["Event_Attendance"].Value);
+
+            
+            cbxRecordAtt.SelectedValue = eventId;
+            nudRecordAtt.Value = attendees;
+            
+        }
+
+        private void dgvShowCurrent_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void label22_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelCurrentEvents_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAddNewEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelUpdateEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelDeleteEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAllocateVolunteerToAnEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAllocateDonationsToAnEvent_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelRecordNumberOfAttendees_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: Olive green
+            Color bottomColor = ColorTranslator.FromHtml("#556B2F");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void btnAllocateVol_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox9_Click(object sender, EventArgs e)
+        {
+            if (cbxVolEvent.SelectedItem == null || cbxVolFName.SelectedItem == null)
+            {
+                MessageBox.Show("Select event and volunteer.");
+                return;
+            }
+
+            int eventId = (int)cbxVolEvent.SelectedValue;
+            int volunteer = (int)cbxVolFName.SelectedValue;
+            string text = txtHoursVol.Text.Trim();
+            float hrsVolunteered = float.TryParse(text, out float val) ? val : 0f;
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string sql = "MERGE EVENT_VOLUNTEER AS T " +
+                             "USING (VALUES (@EventID, @VolunteerID, @HrsVolunteered)) " +
+                             "AS S(Event_ID, Volunteer_ID, Hrs_Volunteered) " +
+                             "ON (T.Event_ID = S.Event_ID AND T.Volunteer_ID = S.Volunteer_ID) " +
+                             "WHEN NOT MATCHED THEN INSERT (Event_ID, Volunteer_ID, Hrs_Volunteered) " +
+                             "VALUES (S.Event_ID, S.Volunteer_ID, S.Hrs_Volunteered);";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+                cmd.Parameters.AddWithValue("@VolunteerID", volunteer);
+                cmd.Parameters.AddWithValue("@HrsVolunteered", hrsVolunteered);
+                cmd.ExecuteNonQuery();
+            }
+
+    MessageBox.Show("Volunteer assigned.");
+            loadVolunteerTable();
+        }
+
+        private void pictureBox10_Click(object sender, EventArgs e)
+        {
+            if (cbxDonEvent.SelectedItem == null || cbxDonType.SelectedItem == null)
+            {
+                MessageBox.Show("Select event and donation type.");
+                return;
+            }
+
+            int eventId = (int)cbxDonEvent.SelectedValue;
+            int typeId = (int)cbxDonType.SelectedValue;
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string sql = "INSERT INTO EVENT_DONATION(Event_ID, Type_ID, Qty_Allocated) " +
+                             "VALUES (@EventID, @TypeID, 0)";
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+                cmd.Parameters.AddWithValue("@TypeID", typeId);
+                cmd.ExecuteNonQuery();
+                
+            }
+            
+
+    MessageBox.Show("Donation assigned.");
+            loadDonationTable();
+        }
+
+        
     }
 }

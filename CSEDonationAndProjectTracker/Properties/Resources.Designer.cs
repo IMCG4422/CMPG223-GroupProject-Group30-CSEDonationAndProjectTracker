@@ -73,6 +73,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap AllocateGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("AllocateGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CloseSidePanel_TransParrent {
             get {
                 object obj = ResourceManager.GetObject("CloseSidePanel_TransParrent", resourceCulture);
@@ -253,6 +263,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap EventsGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("EventsGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap LogoGreen {
             get {
                 object obj = ResourceManager.GetObject("LogoGreen", resourceCulture);
@@ -273,9 +293,9 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap SponsorsGreyscale {
+        internal static System.Drawing.Bitmap RecordAttendanceGreyScale {
             get {
-                object obj = ResourceManager.GetObject("SponsorsGreyscale", resourceCulture);
+                object obj = ResourceManager.GetObject("RecordAttendanceGreyScale", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -306,16 +326,6 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap UpdateGreyScale {
             get {
                 object obj = ResourceManager.GetObject("UpdateGreyScale", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap VolunteersGreyScale {
-            get {
-                object obj = ResourceManager.GetObject("VolunteersGreyScale", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

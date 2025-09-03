@@ -160,10 +160,12 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
-    <None Include="Resources\AddGreyScale.png" />
-    <None Include="Resources\UpdateGreyScale.png" />
+    <None Include="Resources\RecordAttendanceGreyScale.png" />
+    <None Include="Resources\AllocateGreyScale.png" />
+    <None Include="Resources\EventsGreyScale.png" />
     <None Include="Resources\DeleteGreyScale.png" />
-    <None Include="Resources\VolunteersGreyScale.png" />
+    <None Include="Resources\UpdateGreyScale.png" />
+    <None Include="Resources\AddGreyScale.png" />
     <None Include="Resources\CMPG223_RecordDonations.png" />
     <None Include="Resources\OpenSidePanelTransparrent.png" />
     <None Include="Resources\CloseSidePanel_TransParrent.png" />

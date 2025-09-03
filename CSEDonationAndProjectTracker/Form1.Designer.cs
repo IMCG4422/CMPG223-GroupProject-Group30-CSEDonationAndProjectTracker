@@ -128,6 +128,7 @@
             this.btnMaximise.Size = new System.Drawing.Size(32, 32);
             this.btnMaximise.TabIndex = 1;
             this.btnMaximise.UseVisualStyleBackColor = true;
+            this.btnMaximise.Click += new System.EventHandler(this.btnMaximise_Click);
             // 
             // btnMinimise
             // 
