@@ -73,6 +73,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap AddGreyScale1 {
+            get {
+                object obj = ResourceManager.GetObject("AddGreyScale1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap AllocateGreyScale {
             get {
                 object obj = ResourceManager.GetObject("AllocateGreyScale", resourceCulture);
@@ -263,6 +273,26 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DeleteGreyScale1 {
+            get {
+                object obj = ResourceManager.GetObject("DeleteGreyScale1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap DonationTypesGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("DonationTypesGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap EventsGreyScale {
             get {
                 object obj = ResourceManager.GetObject("EventsGreyScale", resourceCulture);
@@ -293,9 +323,49 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap RecAttendanceGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("RecAttendanceGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap recieveDonationsGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("recieveDonationsGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap RecordAttendanceGreyScale {
             get {
                 object obj = ResourceManager.GetObject("RecordAttendanceGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap RecordAttendanceGreyScale1 {
+            get {
+                object obj = ResourceManager.GetObject("RecordAttendanceGreyScale1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SponsorsGreyscale {
+            get {
+                object obj = ResourceManager.GetObject("SponsorsGreyscale", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -326,6 +396,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap UpdateGreyScale {
             get {
                 object obj = ResourceManager.GetObject("UpdateGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap VolunteersGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("VolunteersGreyScale", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

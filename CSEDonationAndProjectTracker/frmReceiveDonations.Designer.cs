@@ -35,104 +35,237 @@
             this.lblSponsorsR = new System.Windows.Forms.Label();
             this.lblQtyDon = new System.Windows.Forms.Label();
             this.nudQtyDon = new System.Windows.Forms.NumericUpDown();
-            this.btnReceivedD = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.panelRecieveDonations = new System.Windows.Forms.Panel();
+            this.panelTop = new System.Windows.Forms.Panel();
+            this.lblHeading = new System.Windows.Forms.Label();
+            this.panelContainsMinimiseControls = new System.Windows.Forms.Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.btnMaximise = new System.Windows.Forms.Button();
+            this.btnMinimise = new System.Windows.Forms.Button();
+            this.btnReceivedD = new System.Windows.Forms.Button();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudQtyDon)).BeginInit();
+            this.panelRecieveDonations.SuspendLayout();
+            this.panelTop.SuspendLayout();
+            this.panelContainsMinimiseControls.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.SuspendLayout();
             // 
             // lblDonationT
             // 
             this.lblDonationT.AutoSize = true;
-            this.lblDonationT.Location = new System.Drawing.Point(248, 50);
+            this.lblDonationT.BackColor = System.Drawing.Color.Transparent;
+            this.lblDonationT.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDonationT.ForeColor = System.Drawing.Color.White;
+            this.lblDonationT.Location = new System.Drawing.Point(54, 76);
             this.lblDonationT.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblDonationT.Name = "lblDonationT";
-            this.lblDonationT.Size = new System.Drawing.Size(80, 13);
+            this.lblDonationT.Size = new System.Drawing.Size(213, 37);
             this.lblDonationT.TabIndex = 0;
             this.lblDonationT.Text = "Donation Type:";
             // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(161, 189);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dataGridView1.Location = new System.Drawing.Point(58, 358);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(633, 216);
+            this.dataGridView1.Size = new System.Drawing.Size(1021, 242);
             this.dataGridView1.TabIndex = 1;
             // 
             // cbxDonType
             // 
+            this.cbxDonType.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxDonType.FormattingEnabled = true;
-            this.cbxDonType.Location = new System.Drawing.Point(325, 47);
-            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxDonType.Location = new System.Drawing.Point(343, 86);
+            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2);
             this.cbxDonType.Name = "cbxDonType";
-            this.cbxDonType.Size = new System.Drawing.Size(92, 21);
+            this.cbxDonType.Size = new System.Drawing.Size(163, 29);
             this.cbxDonType.TabIndex = 2;
             // 
             // cbxSpons
             // 
+            this.cbxSpons.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxSpons.FormattingEnabled = true;
-            this.cbxSpons.Location = new System.Drawing.Point(325, 112);
-            this.cbxSpons.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxSpons.Location = new System.Drawing.Point(343, 140);
+            this.cbxSpons.Margin = new System.Windows.Forms.Padding(2);
             this.cbxSpons.Name = "cbxSpons";
-            this.cbxSpons.Size = new System.Drawing.Size(92, 21);
+            this.cbxSpons.Size = new System.Drawing.Size(163, 29);
             this.cbxSpons.TabIndex = 3;
             // 
             // lblSponsorsR
             // 
             this.lblSponsorsR.AutoSize = true;
-            this.lblSponsorsR.Location = new System.Drawing.Point(258, 112);
+            this.lblSponsorsR.BackColor = System.Drawing.Color.Transparent;
+            this.lblSponsorsR.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSponsorsR.ForeColor = System.Drawing.Color.White;
+            this.lblSponsorsR.Location = new System.Drawing.Point(54, 132);
             this.lblSponsorsR.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblSponsorsR.Name = "lblSponsorsR";
-            this.lblSponsorsR.Size = new System.Drawing.Size(49, 13);
+            this.lblSponsorsR.Size = new System.Drawing.Size(130, 37);
             this.lblSponsorsR.TabIndex = 4;
             this.lblSponsorsR.Text = "Sponsor:";
             // 
             // lblQtyDon
             // 
             this.lblQtyDon.AutoSize = true;
-            this.lblQtyDon.Location = new System.Drawing.Point(454, 51);
+            this.lblQtyDon.BackColor = System.Drawing.Color.Transparent;
+            this.lblQtyDon.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblQtyDon.ForeColor = System.Drawing.Color.White;
+            this.lblQtyDon.Location = new System.Drawing.Point(54, 185);
             this.lblQtyDon.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblQtyDon.Name = "lblQtyDon";
-            this.lblQtyDon.Size = new System.Drawing.Size(98, 13);
+            this.lblQtyDon.Size = new System.Drawing.Size(258, 37);
             this.lblQtyDon.TabIndex = 5;
             this.lblQtyDon.Text = "Quantity Received:";
             // 
             // nudQtyDon
             // 
-            this.nudQtyDon.Location = new System.Drawing.Point(556, 49);
-            this.nudQtyDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudQtyDon.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.nudQtyDon.Location = new System.Drawing.Point(343, 193);
+            this.nudQtyDon.Margin = new System.Windows.Forms.Padding(2);
             this.nudQtyDon.Name = "nudQtyDon";
-            this.nudQtyDon.Size = new System.Drawing.Size(90, 20);
+            this.nudQtyDon.Size = new System.Drawing.Size(90, 29);
             this.nudQtyDon.TabIndex = 7;
-            // 
-            // btnReceivedD
-            // 
-            this.btnReceivedD.Location = new System.Drawing.Point(543, 123);
-            this.btnReceivedD.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.btnReceivedD.Name = "btnReceivedD";
-            this.btnReceivedD.Size = new System.Drawing.Size(103, 28);
-            this.btnReceivedD.TabIndex = 8;
-            this.btnReceivedD.Text = "Update Donations";
-            this.btnReceivedD.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(375, 163);
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(55, 343);
             this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(239, 13);
+            this.label1.Size = new System.Drawing.Size(267, 13);
             this.label1.TabIndex = 9;
             this.label1.Text = "[Confirmation that donations have been received]";
+            // 
+            // panelRecieveDonations
+            // 
+            this.panelRecieveDonations.Controls.Add(this.pictureBox5);
+            this.panelRecieveDonations.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelRecieveDonations.Location = new System.Drawing.Point(0, 0);
+            this.panelRecieveDonations.Name = "panelRecieveDonations";
+            this.panelRecieveDonations.Size = new System.Drawing.Size(1168, 722);
+            this.panelRecieveDonations.TabIndex = 10;
+            this.panelRecieveDonations.Paint += new System.Windows.Forms.PaintEventHandler(this.panelRecieveDonations_Paint);
+            // 
+            // panelTop
+            // 
+            this.panelTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
+            this.panelTop.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelTop.Controls.Add(this.pictureBox2);
+            this.panelTop.Controls.Add(this.lblHeading);
+            this.panelTop.Controls.Add(this.panelContainsMinimiseControls);
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(0, 0);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(1168, 51);
+            this.panelTop.TabIndex = 11;
+            // 
+            // lblHeading
+            // 
+            this.lblHeading.AutoSize = true;
+            this.lblHeading.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHeading.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lblHeading.Location = new System.Drawing.Point(60, 0);
+            this.lblHeading.Name = "lblHeading";
+            this.lblHeading.Size = new System.Drawing.Size(295, 45);
+            this.lblHeading.TabIndex = 1;
+            this.lblHeading.Text = "Recieve Donations";
+            // 
+            // panelContainsMinimiseControls
+            // 
+            this.panelContainsMinimiseControls.Controls.Add(this.btnClose);
+            this.panelContainsMinimiseControls.Controls.Add(this.btnMaximise);
+            this.panelContainsMinimiseControls.Controls.Add(this.btnMinimise);
+            this.panelContainsMinimiseControls.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panelContainsMinimiseControls.Location = new System.Drawing.Point(1039, 0);
+            this.panelContainsMinimiseControls.Name = "panelContainsMinimiseControls";
+            this.panelContainsMinimiseControls.Size = new System.Drawing.Size(127, 49);
+            this.panelContainsMinimiseControls.TabIndex = 0;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
+            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox2.Location = new System.Drawing.Point(12, 3);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(42, 42);
+            this.pictureBox2.TabIndex = 2;
+            this.pictureBox2.TabStop = false;
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Close;
+            this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnClose.Location = new System.Drawing.Point(83, 9);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(32, 32);
+            this.btnClose.TabIndex = 2;
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // btnMaximise
+            // 
+            this.btnMaximise.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Maximise;
+            this.btnMaximise.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnMaximise.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnMaximise.Location = new System.Drawing.Point(41, 9);
+            this.btnMaximise.Name = "btnMaximise";
+            this.btnMaximise.Size = new System.Drawing.Size(32, 32);
+            this.btnMaximise.TabIndex = 1;
+            this.btnMaximise.UseVisualStyleBackColor = true;
+            // 
+            // btnMinimise
+            // 
+            this.btnMinimise.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Minimise;
+            this.btnMinimise.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnMinimise.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnMinimise.Location = new System.Drawing.Point(3, 9);
+            this.btnMinimise.Name = "btnMinimise";
+            this.btnMinimise.Size = new System.Drawing.Size(32, 32);
+            this.btnMinimise.TabIndex = 0;
+            this.btnMinimise.UseVisualStyleBackColor = true;
+            this.btnMinimise.Click += new System.EventHandler(this.btnMinimise_Click);
+            // 
+            // btnReceivedD
+            // 
+            this.btnReceivedD.BackColor = System.Drawing.Color.Transparent;
+            this.btnReceivedD.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
+            this.btnReceivedD.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReceivedD.Location = new System.Drawing.Point(58, 251);
+            this.btnReceivedD.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReceivedD.Name = "btnReceivedD";
+            this.btnReceivedD.Size = new System.Drawing.Size(100, 80);
+            this.btnReceivedD.TabIndex = 8;
+            this.btnReceivedD.UseVisualStyleBackColor = false;
+            // 
+            // pictureBox5
+            // 
+            this.pictureBox5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.recieveDonationsGreyScale;
+            this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox5.Location = new System.Drawing.Point(607, 12);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(600, 521);
+            this.pictureBox5.TabIndex = 18;
+            this.pictureBox5.TabStop = false;
             // 
             // frmReceiveDonations
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(901, 422);
+            this.ClientSize = new System.Drawing.Size(1168, 722);
+            this.Controls.Add(this.panelTop);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btnReceivedD);
             this.Controls.Add(this.nudQtyDon);
@@ -142,11 +275,19 @@
             this.Controls.Add(this.cbxDonType);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.lblDonationT);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Controls.Add(this.panelRecieveDonations);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmReceiveDonations";
             this.Text = "Receive Donations";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudQtyDon)).EndInit();
+            this.panelRecieveDonations.ResumeLayout(false);
+            this.panelTop.ResumeLayout(false);
+            this.panelTop.PerformLayout();
+            this.panelContainsMinimiseControls.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -163,5 +304,14 @@
         private System.Windows.Forms.NumericUpDown nudQtyDon;
         private System.Windows.Forms.Button btnReceivedD;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel panelRecieveDonations;
+        private System.Windows.Forms.Panel panelTop;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.Label lblHeading;
+        private System.Windows.Forms.Panel panelContainsMinimiseControls;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnMaximise;
+        private System.Windows.Forms.Button btnMinimise;
+        private System.Windows.Forms.PictureBox pictureBox5;
     }
 }

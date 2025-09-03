@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
 
 namespace CSEDonationAndProjectTracker
 {
@@ -339,6 +340,106 @@ namespace CSEDonationAndProjectTracker
                 con.Open();
                 return (int)cmd.ExecuteScalar() > 0;
             }
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbxAddType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelCurrentDonationTypes_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: pink
+            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAddNewDonationTypes_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: pink
+            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelUpdateDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: pink
+            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelDeleteDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1176, 678);
+
+            // Top: dark blue
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: pink
+            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,
+                bottomColor,
+                LinearGradientMode.Vertical)) // top → bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

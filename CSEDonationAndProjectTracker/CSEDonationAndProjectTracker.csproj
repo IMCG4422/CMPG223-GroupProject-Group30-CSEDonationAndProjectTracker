@@ -160,6 +160,14 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\RecAttendanceGreyScale.png" />
+    <None Include="Resources\RecordAttendanceGreyScale1.png" />
+    <None Include="Resources\AddGreyScale1.png" />
+    <None Include="Resources\recieveDonationsGreyScale.png" />
+    <None Include="Resources\DonationTypesGreyScale.png" />
+    <None Include="Resources\DeleteGreyScale1.png" />
+    <None Include="Resources\VolunteersGreyScale1.png" />
+    <None Include="Resources\SponsorsGreyscale1.png" />
     <None Include="Resources\RecordAttendanceGreyScale.png" />
     <None Include="Resources\AllocateGreyScale.png" />
     <None Include="Resources\EventsGreyScale.png" />
