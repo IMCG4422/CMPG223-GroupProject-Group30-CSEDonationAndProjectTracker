@@ -363,7 +363,56 @@ namespace CSEDonationAndProjectTracker
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
+            // Check if a sponsor is selected
+            if (cbxSelectUpdate.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a sponsor to update.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
+            // Check if all text fields are filled
+            if (string.IsNullOrWhiteSpace(txtUpdateNameS.Text) ||
+                string.IsNullOrWhiteSpace(txtUpdateSurnameS.Text) ||
+                string.IsNullOrWhiteSpace(txtUpdateEmailS.Text))
+            {
+                MessageBox.Show("Please fill in all fields before updating.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Confirmation before updating
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to update sponsor '{txtUpdateNameS.Text} {txtUpdateSurnameS.Text}'?",
+                "Confirm Update",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            // Proceed with database update
+            int sponsorId = Convert.ToInt32(cbxSelectUpdate.SelectedValue);
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                SqlCommand cmd = new SqlCommand("UpdateSponsor", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@SponsorID", sponsorId);
+                cmd.Parameters.AddWithValue("@FirstName", txtUpdateNameS.Text.Trim());
+                cmd.Parameters.AddWithValue("@LastName", txtUpdateSurnameS.Text.Trim());
+                cmd.Parameters.AddWithValue("@Email", txtUpdateEmailS.Text.Trim());
+
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+
+            MessageBox.Show("Sponsor updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // Refresh the ComboBox and grid, clear textboxes
+            LoadUpdateTab();
+            txtUpdateNameS.Clear();
+            txtUpdateSurnameS.Clear();
+            txtUpdateEmailS.Clear();
         }
 
 
@@ -479,7 +528,7 @@ namespace CSEDonationAndProjectTracker
             }
         }
 
-        private void cbxSelectUpdate_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbxSelectUpdate_SelectedIndexChanged_1(object sender, EventArgs e)
         {
             if (cbxSelectUpdate.SelectedIndex != -1 && cbxSelectUpdate.SelectedValue != null)
             {
@@ -504,62 +553,6 @@ namespace CSEDonationAndProjectTracker
                 }
             }
         }
-
-        private void btnUpdateSponsorS_Click(object sender, EventArgs e)
-        {
-            // Check if a sponsor is selected
-            if (cbxSelectUpdate.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please select a sponsor to update.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Check if all text fields are filled
-            if (string.IsNullOrWhiteSpace(txtUpdateNameS.Text) ||
-                string.IsNullOrWhiteSpace(txtUpdateSurnameS.Text) ||
-                string.IsNullOrWhiteSpace(txtUpdateEmailS.Text))
-            {
-                MessageBox.Show("Please fill in all fields before updating.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Confirmation before updating
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to update sponsor '{txtUpdateNameS.Text} {txtUpdateSurnameS.Text}'?",
-                "Confirm Update",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question
-            );
-
-            if (confirm != DialogResult.Yes)
-                return;
-
-            // Proceed with database update
-            int sponsorId = Convert.ToInt32(cbxSelectUpdate.SelectedValue);
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                SqlCommand cmd = new SqlCommand("UpdateSponsor", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@SponsorID", sponsorId);
-                cmd.Parameters.AddWithValue("@FirstName", txtUpdateNameS.Text.Trim());
-                cmd.Parameters.AddWithValue("@LastName", txtUpdateSurnameS.Text.Trim());
-                cmd.Parameters.AddWithValue("@Email", txtUpdateEmailS.Text.Trim());
-
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
-
-            MessageBox.Show("Sponsor updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // Refresh the ComboBox and grid, clear textboxes
-            LoadUpdateTab();
-            txtUpdateNameS.Clear();
-            txtUpdateSurnameS.Clear();
-            txtUpdateEmailS.Clear();
-        }
-
-       
     }
 }
     
