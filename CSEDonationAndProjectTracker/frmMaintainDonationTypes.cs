@@ -14,7 +14,8 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainDonationTypes : Form
     {
-        string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
+        //string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
+        string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
         public frmMaintainDonationTypes()
         {
             InitializeComponent();
@@ -134,6 +135,9 @@ namespace CSEDonationAndProjectTracker
                     }
 
                     LoadGrid();//Ensures other grids have new type
+
+                    cbxDelType.Text = "";
+                    cbxDelType.Focus();
 
                 }
                 catch (SqlException ex)
@@ -329,7 +333,7 @@ namespace CSEDonationAndProjectTracker
         {
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlCommand cmd = new SqlCommand(
-                "SELECT COUNT(*) FROM DONATION_TYPE WHERE Type_name = @Type_name", con))
+                "SELECT COUNT(*) FROM DONATION_TYPE WHERE Type_Name = '@Type_Name'", con))
             {
                 cmd.Parameters.AddWithValue("@Type_name", name.Trim());
                 con.Open();
