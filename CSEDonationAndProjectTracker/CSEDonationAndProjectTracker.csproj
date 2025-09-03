@@ -161,8 +161,9 @@
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
     <None Include="Resources\AddGreyScale.png" />
+    <None Include="Resources\UpdateGreyScale.png" />
     <None Include="Resources\DeleteGreyScale.png" />
-    <None Include="Resources\SponsorsGreyscale.png" />
+    <None Include="Resources\VolunteersGreyScale.png" />
     <None Include="Resources\CMPG223_RecordDonations.png" />
     <None Include="Resources\OpenSidePanelTransparrent.png" />
     <None Include="Resources\CloseSidePanel_TransParrent.png" />
