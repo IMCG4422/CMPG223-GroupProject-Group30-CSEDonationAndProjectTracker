@@ -340,6 +340,7 @@
             this.pictureBigLogo.Size = new System.Drawing.Size(986, 682);
             this.pictureBigLogo.TabIndex = 5;
             this.pictureBigLogo.TabStop = false;
+            this.pictureBigLogo.Click += new System.EventHandler(this.pictureBigLogo_Click);
             // 
             // lblQuote
             // 
