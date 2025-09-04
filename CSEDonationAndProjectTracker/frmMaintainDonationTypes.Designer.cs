@@ -64,6 +64,8 @@ namespace CSEDonationAndProjectTracker
             this.label2 = new System.Windows.Forms.Label();
             this.txtUpSearch = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.tabControl1.SuspendLayout();
             this.tpgView.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvView)).BeginInit();
@@ -75,6 +77,8 @@ namespace CSEDonationAndProjectTracker
             this.tpgDelete.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDelQuantity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -213,16 +217,11 @@ namespace CSEDonationAndProjectTracker
             // 
             // tpgUpdate
             // 
+            this.tpgUpdate.Controls.Add(this.groupBox1);
             this.tpgUpdate.Controls.Add(this.label7);
             this.tpgUpdate.Controls.Add(this.txtUpSearch);
-            this.tpgUpdate.Controls.Add(this.nudUpQuantity);
-            this.tpgUpdate.Controls.Add(this.cbxUpType);
             this.tpgUpdate.Controls.Add(this.btnUpdate);
-            this.tpgUpdate.Controls.Add(this.txtUpDescription);
             this.tpgUpdate.Controls.Add(this.dgvUpdate);
-            this.tpgUpdate.Controls.Add(this.label8);
-            this.tpgUpdate.Controls.Add(this.label6);
-            this.tpgUpdate.Controls.Add(this.label9);
             this.tpgUpdate.Location = new System.Drawing.Point(4, 25);
             this.tpgUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tpgUpdate.Name = "tpgUpdate";
@@ -234,7 +233,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // nudUpQuantity
             // 
-            this.nudUpQuantity.Location = new System.Drawing.Point(256, 137);
+            this.nudUpQuantity.Location = new System.Drawing.Point(343, 61);
             this.nudUpQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudUpQuantity.Maximum = new decimal(new int[] {
             1000000,
@@ -249,7 +248,7 @@ namespace CSEDonationAndProjectTracker
             // cbxUpType
             // 
             this.cbxUpType.FormattingEnabled = true;
-            this.cbxUpType.Location = new System.Drawing.Point(255, 102);
+            this.cbxUpType.Location = new System.Drawing.Point(342, 23);
             this.cbxUpType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxUpType.Name = "cbxUpType";
             this.cbxUpType.Size = new System.Drawing.Size(121, 24);
@@ -258,7 +257,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // btnUpdate
             // 
-            this.btnUpdate.Location = new System.Drawing.Point(301, 246);
+            this.btnUpdate.Location = new System.Drawing.Point(765, 236);
             this.btnUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(75, 23);
@@ -269,7 +268,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // txtUpDescription
             // 
-            this.txtUpDescription.Location = new System.Drawing.Point(276, 182);
+            this.txtUpDescription.Location = new System.Drawing.Point(372, 104);
             this.txtUpDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtUpDescription.Name = "txtUpDescription";
             this.txtUpDescription.Size = new System.Drawing.Size(100, 22);
@@ -293,7 +292,7 @@ namespace CSEDonationAndProjectTracker
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(26, 185);
+            this.label8.Location = new System.Drawing.Point(17, 110);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(75, 16);
             this.label8.TabIndex = 6;
@@ -303,7 +302,7 @@ namespace CSEDonationAndProjectTracker
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(26, 110);
+            this.label6.Location = new System.Drawing.Point(17, 31);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(223, 16);
             this.label6.TabIndex = 5;
@@ -312,7 +311,7 @@ namespace CSEDonationAndProjectTracker
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(26, 143);
+            this.label9.Location = new System.Drawing.Point(17, 67);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(105, 16);
             this.label9.TabIndex = 7;
@@ -320,16 +319,11 @@ namespace CSEDonationAndProjectTracker
             // 
             // tpgDelete
             // 
+            this.tpgDelete.Controls.Add(this.groupBox2);
             this.tpgDelete.Controls.Add(this.label2);
             this.tpgDelete.Controls.Add(this.txtDelSearch);
-            this.tpgDelete.Controls.Add(this.nudDelQuantity);
-            this.tpgDelete.Controls.Add(this.cbxDelType);
             this.tpgDelete.Controls.Add(this.btnDelete);
-            this.tpgDelete.Controls.Add(this.txtDelDescription);
             this.tpgDelete.Controls.Add(this.dgvDelete);
-            this.tpgDelete.Controls.Add(this.label5);
-            this.tpgDelete.Controls.Add(this.label4);
-            this.tpgDelete.Controls.Add(this.label3);
             this.tpgDelete.Location = new System.Drawing.Point(4, 25);
             this.tpgDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tpgDelete.Name = "tpgDelete";
@@ -341,7 +335,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // nudDelQuantity
             // 
-            this.nudDelQuantity.Location = new System.Drawing.Point(303, 94);
+            this.nudDelQuantity.Location = new System.Drawing.Point(295, 71);
             this.nudDelQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudDelQuantity.Maximum = new decimal(new int[] {
             100000,
@@ -355,7 +349,7 @@ namespace CSEDonationAndProjectTracker
             // cbxDelType
             // 
             this.cbxDelType.FormattingEnabled = true;
-            this.cbxDelType.Location = new System.Drawing.Point(302, 54);
+            this.cbxDelType.Location = new System.Drawing.Point(294, 20);
             this.cbxDelType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxDelType.Name = "cbxDelType";
             this.cbxDelType.Size = new System.Drawing.Size(121, 24);
@@ -364,7 +358,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(348, 203);
+            this.btnDelete.Location = new System.Drawing.Point(865, 196);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(75, 23);
@@ -375,7 +369,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // txtDelDescription
             // 
-            this.txtDelDescription.Location = new System.Drawing.Point(323, 130);
+            this.txtDelDescription.Location = new System.Drawing.Point(315, 120);
             this.txtDelDescription.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDelDescription.Name = "txtDelDescription";
             this.txtDelDescription.Size = new System.Drawing.Size(100, 22);
@@ -398,7 +392,7 @@ namespace CSEDonationAndProjectTracker
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(84, 57);
+            this.label5.Location = new System.Drawing.Point(6, 28);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(202, 16);
             this.label5.TabIndex = 7;
@@ -407,7 +401,7 @@ namespace CSEDonationAndProjectTracker
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(84, 100);
+            this.label4.Location = new System.Drawing.Point(6, 71);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(55, 16);
             this.label4.TabIndex = 6;
@@ -416,7 +410,7 @@ namespace CSEDonationAndProjectTracker
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(84, 133);
+            this.label3.Location = new System.Drawing.Point(6, 120);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(75, 16);
             this.label3.TabIndex = 5;
@@ -456,6 +450,36 @@ namespace CSEDonationAndProjectTracker
             this.label7.TabIndex = 19;
             this.label7.Text = "Search for update";
             // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.cbxUpType);
+            this.groupBox1.Controls.Add(this.nudUpQuantity);
+            this.groupBox1.Controls.Add(this.txtUpDescription);
+            this.groupBox1.Controls.Add(this.label6);
+            this.groupBox1.Controls.Add(this.label9);
+            this.groupBox1.Controls.Add(this.label8);
+            this.groupBox1.Location = new System.Drawing.Point(74, 99);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(488, 160);
+            this.groupBox1.TabIndex = 20;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Update";
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.cbxDelType);
+            this.groupBox2.Controls.Add(this.nudDelQuantity);
+            this.groupBox2.Controls.Add(this.txtDelDescription);
+            this.groupBox2.Controls.Add(this.label5);
+            this.groupBox2.Controls.Add(this.label4);
+            this.groupBox2.Controls.Add(this.label3);
+            this.groupBox2.Location = new System.Drawing.Point(74, 33);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(453, 186);
+            this.groupBox2.TabIndex = 19;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Delete";
+            // 
             // frmMaintainDonationTypes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -481,6 +505,10 @@ namespace CSEDonationAndProjectTracker
             this.tpgDelete.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDelQuantity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -521,5 +549,7 @@ namespace CSEDonationAndProjectTracker
         private Label label2;
         private TextBox txtDelSearch;
         private Label label7;
+        private GroupBox groupBox1;
+        private GroupBox groupBox2;
     }
 }
