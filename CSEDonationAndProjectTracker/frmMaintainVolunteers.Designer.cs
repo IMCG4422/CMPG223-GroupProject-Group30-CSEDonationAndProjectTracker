@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tpgCurrentVol = new System.Windows.Forms.TabPage();
             this.panelCurrentVolunteers = new System.Windows.Forms.Panel();
@@ -74,6 +75,10 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.btnMaximise = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
+            this.gbxAdd = new System.Windows.Forms.GroupBox();
+            this.gbxDelete = new System.Windows.Forms.GroupBox();
+            this.gbxUpdate = new System.Windows.Forms.GroupBox();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.tabControl1.SuspendLayout();
             this.tpgCurrentVol.SuspendLayout();
             this.panelCurrentVolunteers.SuspendLayout();
@@ -97,6 +102,7 @@
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.panelContainsMinimiseControls.SuspendLayout();
+            this.gbxDelete.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -174,6 +180,7 @@
             this.cbxSearchVolunteers.Name = "cbxSearchVolunteers";
             this.cbxSearchVolunteers.Size = new System.Drawing.Size(249, 36);
             this.cbxSearchVolunteers.TabIndex = 2;
+            this.toolTip1.SetToolTip(this.cbxSearchVolunteers, "Enter volunteer name to search");
             // 
             // pictureBox1
             // 
@@ -210,6 +217,7 @@
             this.panelAddNewVolunteer.Controls.Add(this.txtSurnameAdd);
             this.panelAddNewVolunteer.Controls.Add(this.dgvAddV);
             this.panelAddNewVolunteer.Controls.Add(this.pictureBox3);
+            this.panelAddNewVolunteer.Controls.Add(this.gbxAdd);
             this.panelAddNewVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAddNewVolunteer.Location = new System.Drawing.Point(3, 2);
             this.panelAddNewVolunteer.Name = "panelAddNewVolunteer";
@@ -237,6 +245,7 @@
             this.txtNameAdd.Name = "txtNameAdd";
             this.txtNameAdd.Size = new System.Drawing.Size(220, 34);
             this.txtNameAdd.TabIndex = 4;
+            this.toolTip1.SetToolTip(this.txtNameAdd, "Please enter your name");
             // 
             // lblName
             // 
@@ -279,6 +288,7 @@
             this.txtEmailAdd.Name = "txtEmailAdd";
             this.txtEmailAdd.Size = new System.Drawing.Size(220, 34);
             this.txtEmailAdd.TabIndex = 6;
+            this.toolTip1.SetToolTip(this.txtEmailAdd, "Fill in your email");
             // 
             // lblEmail
             // 
@@ -299,6 +309,7 @@
             this.txtSurnameAdd.Name = "txtSurnameAdd";
             this.txtSurnameAdd.Size = new System.Drawing.Size(220, 34);
             this.txtSurnameAdd.TabIndex = 5;
+            this.toolTip1.SetToolTip(this.txtSurnameAdd, "Please enter your surname");
             // 
             // dgvAddV
             // 
@@ -347,6 +358,7 @@
             this.panelUpdateVolunteer.Controls.Add(this.cbxVSurname);
             this.panelUpdateVolunteer.Controls.Add(this.cbxVName);
             this.panelUpdateVolunteer.Controls.Add(this.pictureBox4);
+            this.panelUpdateVolunteer.Controls.Add(this.gbxUpdate);
             this.panelUpdateVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelUpdateVolunteer.ForeColor = System.Drawing.SystemColors.ControlText;
             this.panelUpdateVolunteer.Location = new System.Drawing.Point(0, 0);
@@ -423,6 +435,7 @@
             this.cbxVEmail.Name = "cbxVEmail";
             this.cbxVEmail.Size = new System.Drawing.Size(227, 36);
             this.cbxVEmail.TabIndex = 12;
+            this.toolTip1.SetToolTip(this.cbxVEmail, "Enter volunteer email to update");
             // 
             // lblEmailS
             // 
@@ -444,6 +457,7 @@
             this.cbxVSurname.Name = "cbxVSurname";
             this.cbxVSurname.Size = new System.Drawing.Size(227, 36);
             this.cbxVSurname.TabIndex = 11;
+            this.toolTip1.SetToolTip(this.cbxVSurname, "Enter volunteer surname to update");
             // 
             // cbxVName
             // 
@@ -454,6 +468,7 @@
             this.cbxVName.Name = "cbxVName";
             this.cbxVName.Size = new System.Drawing.Size(227, 36);
             this.cbxVName.TabIndex = 10;
+            this.toolTip1.SetToolTip(this.cbxVName, "Enter volunteer name to update");
             this.cbxVName.SelectedIndexChanged += new System.EventHandler(this.cbxVName_SelectedIndexChanged);
             this.cbxVName.TextChanged += new System.EventHandler(this.cbxVName_TextChanged);
             // 
@@ -496,11 +511,11 @@
             // panelDeleteVolunteer
             // 
             this.panelDeleteVolunteer.BackColor = System.Drawing.Color.Transparent;
-            this.panelDeleteVolunteer.Controls.Add(this.cbxVDelete);
             this.panelDeleteVolunteer.Controls.Add(this.btnDelete);
-            this.panelDeleteVolunteer.Controls.Add(this.pictureBox5);
             this.panelDeleteVolunteer.Controls.Add(this.lblOutputD);
             this.panelDeleteVolunteer.Controls.Add(this.lblNameD);
+            this.panelDeleteVolunteer.Controls.Add(this.gbxDelete);
+            this.panelDeleteVolunteer.Controls.Add(this.pictureBox5);
             this.panelDeleteVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDeleteVolunteer.Location = new System.Drawing.Point(0, 0);
             this.panelDeleteVolunteer.Name = "panelDeleteVolunteer";
@@ -512,11 +527,12 @@
             // 
             this.cbxVDelete.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVDelete.FormattingEnabled = true;
-            this.cbxVDelete.Location = new System.Drawing.Point(452, 89);
+            this.cbxVDelete.Location = new System.Drawing.Point(428, 73);
             this.cbxVDelete.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVDelete.Name = "cbxVDelete";
             this.cbxVDelete.Size = new System.Drawing.Size(252, 36);
             this.cbxVDelete.TabIndex = 3;
+            this.toolTip1.SetToolTip(this.cbxVDelete, "Enter volunteer name to delete");
             this.cbxVDelete.SelectedIndexChanged += new System.EventHandler(this.cbxVDelete_SelectedIndexChanged);
             this.cbxVDelete.TextChanged += new System.EventHandler(this.cbxVDelete_TextChanged);
             // 
@@ -646,6 +662,34 @@
             this.btnMinimise.UseVisualStyleBackColor = true;
             this.btnMinimise.Click += new System.EventHandler(this.btnMinimise_Click);
             // 
+            // gbxAdd
+            // 
+            this.gbxAdd.Location = new System.Drawing.Point(6, 4);
+            this.gbxAdd.Name = "gbxAdd";
+            this.gbxAdd.Size = new System.Drawing.Size(643, 305);
+            this.gbxAdd.TabIndex = 18;
+            this.gbxAdd.TabStop = false;
+            this.gbxAdd.Text = "groupBox1";
+            // 
+            // gbxDelete
+            // 
+            this.gbxDelete.Controls.Add(this.cbxVDelete);
+            this.gbxDelete.Location = new System.Drawing.Point(3, 15);
+            this.gbxDelete.Name = "gbxDelete";
+            this.gbxDelete.Size = new System.Drawing.Size(641, 271);
+            this.gbxDelete.TabIndex = 8;
+            this.gbxDelete.TabStop = false;
+            this.gbxDelete.Text = "groupBox1";
+            // 
+            // gbxUpdate
+            // 
+            this.gbxUpdate.Location = new System.Drawing.Point(12, 9);
+            this.gbxUpdate.Name = "gbxUpdate";
+            this.gbxUpdate.Size = new System.Drawing.Size(684, 293);
+            this.gbxUpdate.TabIndex = 17;
+            this.gbxUpdate.TabStop = false;
+            this.gbxUpdate.Text = "groupBox1";
+            // 
             // frmMaintainVolunteers
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
@@ -686,6 +730,7 @@
             this.panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.panelContainsMinimiseControls.ResumeLayout(false);
+            this.gbxDelete.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -738,5 +783,9 @@
         private System.Windows.Forms.PictureBox btnDelete;
         private System.Windows.Forms.PictureBox btnUpdate;
         private System.Windows.Forms.PictureBox btnAdd;
+        private System.Windows.Forms.GroupBox gbxAdd;
+        private System.Windows.Forms.GroupBox gbxUpdate;
+        private System.Windows.Forms.GroupBox gbxDelete;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }
