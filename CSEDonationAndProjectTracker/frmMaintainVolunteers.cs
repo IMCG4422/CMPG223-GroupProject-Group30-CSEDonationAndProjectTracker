@@ -266,7 +266,7 @@ namespace CSEDonationAndProjectTracker
                     int rowsAffected = cmd.ExecuteNonQuery();
                     if (rowsAffected > 0)
                     {
-                        lblOutputD.Text = "Volunteer deleted successfully.";
+                        MessageBox.Show( "Volunteer deleted successfully.");
                         cbxVDelete.Items.Clear();
                
                         LoadTable(); // Refresh the DataGridView
@@ -274,7 +274,7 @@ namespace CSEDonationAndProjectTracker
                     }
                     else
                     {
-                        lblOutputD.Text = "Failed to delete volunteer.";
+                       MessageBox.Show( "Failed to delete volunteer.");
                     }
                     if( cbxVDelete.Text==firstName )
                     {
@@ -446,7 +446,7 @@ namespace CSEDonationAndProjectTracker
                     int rowsAffected = cmd.ExecuteNonQuery();
                     if (rowsAffected > 0)
                     {
-                        lblOutputD.Text = "Volunteer deleted successfully.";
+                        MessageBox.Show( "Volunteer deleted successfully.");
                         cbxVDelete.Items.Clear();
 
                         LoadTable(); // Refresh the DataGridView
@@ -455,7 +455,7 @@ namespace CSEDonationAndProjectTracker
                     }
                     else
                     {
-                        lblOutputD.Text = "Failed to delete volunteer.";
+                        MessageBox.Show( "Failed to delete volunteer.");
                     }
                     if (cbxVDelete.Text == firstName)
                     {
@@ -502,7 +502,7 @@ namespace CSEDonationAndProjectTracker
                     int rowsAffected = cmd.ExecuteNonQuery();
                     if (rowsAffected > 0)
                     {
-                        label1.Text = "Volunteer updated successfully.";
+                        MessageBox.Show( "Volunteer updated successfully.");
                         cbxVName.Items.Clear();
                         cbxVSurname.Items.Clear();
                         cbxVEmail.Items.Clear();
@@ -511,7 +511,7 @@ namespace CSEDonationAndProjectTracker
                     }
                     else
                     {
-                        label1.Text = "Failed to update volunteer.";
+                        MessageBox.Show( "Failed to update volunteer.");
                     }
                 }
                 catch (Exception ex)
@@ -550,7 +550,7 @@ namespace CSEDonationAndProjectTracker
                         int rowsAffected = cmd.ExecuteNonQuery();
                         if (rowsAffected > 0)
                         {
-                            label2.Text = "Volunteer added successfully.";
+                           MessageBox.Show("Volunteer added successfully.");
                             // Optionally clear the text boxes OR YOU CAN SAY refreshes the form
                             txtNameAdd.Clear();
                             txtSurnameAdd.Clear();
@@ -560,7 +560,7 @@ namespace CSEDonationAndProjectTracker
                         }
                         else
                         {
-                            label2.Text = "Failed to add volunteer.";
+                            MessageBox.Show( "Failed to add volunteer.");
                         }
                     }
                     catch (Exception ex)
