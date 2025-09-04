@@ -30,19 +30,51 @@ namespace CSEDonationAndProjectTracker
             
             loadTable();          
             PopulateComboBox("");
-            populateRecordCombo();          
-            PopulateDeleteComboBox("");
-            PopulateUpdateComboBox("");
-            PopulateDonationCombos();   
-            PopulateVolunteerCombos();
-            loadDonationTable();
-            loadVolunteerTable();
+            
 
 
             //cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
             cbxViewSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             
             
+
+        }
+
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (tabControl1.SelectedTab.Name)
+            {
+                case "tabCurrent":
+                    //loadTable();
+                    //PopulateComboBox("");
+                    break;
+
+                case "tbcAdd":
+                    
+                    break;
+
+                case "tbcUpdate":
+                    PopulateUpdateComboBox("");
+                    break;
+
+                case "tbcDelete":
+                    PopulateDeleteComboBox("");
+                    break;
+
+                case "tbcAllocateVol":
+                    PopulateVolunteerCombos();
+                    loadVolunteerTable();
+                    break;
+
+                case "tbcAllocateDon":
+                    PopulateDonationCombos();
+                    loadDonationTable();
+                    break;
+
+                case "tbcRecordAtt":
+                    populateRecordCombo();
+                    break;
+            }
 
         }
 

@@ -71,7 +71,7 @@
               "RelativeDocumentMoniker": "frmMaintainEvents.cs",
               "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs",
               "RelativeToolTip": "frmMaintainEvents.cs",
-              "ViewState": "AgIAADMDAAAAAAAAAAAUwE4DAABPAAAAAAAAAA==",
+              "ViewState": "AgIAACUAAAAAAAAAAADwvyoAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-31T17:15:44.237Z",
               "EditorCaption": ""
@@ -82,12 +82,11 @@
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
-              "RelativeToolTip": "Form1.cs",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs*",
+              "RelativeToolTip": "Form1.cs*",
               "ViewState": "AgIAAMIAAAAAAAAAAAAewOcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:14:52.325Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-27T13:14:52.325Z"
             },
             {
               "$type": "Document",
@@ -95,11 +94,10 @@
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]",
-              "RelativeToolTip": "Form1.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]*",
+              "RelativeToolTip": "Form1.cs [Design]*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:12:24.858Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-08-27T13:12:24.858Z"
             }
           ]
         }
