@@ -36,7 +36,6 @@ namespace CSEDonationAndProjectTracker
             this.label1 = new System.Windows.Forms.Label();
             this.dgvView = new System.Windows.Forms.DataGridView();
             this.tpgAdd = new System.Windows.Forms.TabPage();
-            this.lblConfirmation = new System.Windows.Forms.Label();
             this.txtAddDescription = new System.Windows.Forms.TextBox();
             this.btnAdd = new System.Windows.Forms.Button();
             this.cbxAddType = new System.Windows.Forms.ComboBox();
@@ -61,6 +60,10 @@ namespace CSEDonationAndProjectTracker
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.txtDelSearch = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtUpSearch = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.tpgView.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvView)).BeginInit();
@@ -121,19 +124,20 @@ namespace CSEDonationAndProjectTracker
             // 
             // dgvView
             // 
+            this.dgvView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvView.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvView.Location = new System.Drawing.Point(259, 254);
+            this.dgvView.Location = new System.Drawing.Point(53, 254);
             this.dgvView.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvView.Name = "dgvView";
             this.dgvView.RowHeadersWidth = 51;
             this.dgvView.RowTemplate.Height = 24;
-            this.dgvView.Size = new System.Drawing.Size(525, 150);
+            this.dgvView.Size = new System.Drawing.Size(947, 193);
             this.dgvView.TabIndex = 0;
             this.dgvView.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvView_CellContentClick);
             // 
             // tpgAdd
             // 
-            this.tpgAdd.Controls.Add(this.lblConfirmation);
             this.tpgAdd.Controls.Add(this.txtAddDescription);
             this.tpgAdd.Controls.Add(this.btnAdd);
             this.tpgAdd.Controls.Add(this.cbxAddType);
@@ -149,17 +153,6 @@ namespace CSEDonationAndProjectTracker
             this.tpgAdd.Text = "Add New Donation Type";
             this.tpgAdd.UseVisualStyleBackColor = true;
             this.tpgAdd.Click += new System.EventHandler(this.tpgAdd_Click);
-            // 
-            // lblConfirmation
-            // 
-            this.lblConfirmation.AutoSize = true;
-            this.lblConfirmation.Location = new System.Drawing.Point(376, 240);
-            this.lblConfirmation.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblConfirmation.Name = "lblConfirmation";
-            this.lblConfirmation.Size = new System.Drawing.Size(163, 16);
-            this.lblConfirmation.TabIndex = 11;
-            this.lblConfirmation.Text = "New Donation type added";
-            this.lblConfirmation.Visible = false;
             // 
             // txtAddDescription
             // 
@@ -201,12 +194,12 @@ namespace CSEDonationAndProjectTracker
             // dgvAdd
             // 
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAdd.Location = new System.Drawing.Point(229, 273);
+            this.dgvAdd.Location = new System.Drawing.Point(29, 273);
             this.dgvAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAdd.Name = "dgvAdd";
             this.dgvAdd.RowHeadersWidth = 51;
             this.dgvAdd.RowTemplate.Height = 24;
-            this.dgvAdd.Size = new System.Drawing.Size(525, 150);
+            this.dgvAdd.Size = new System.Drawing.Size(984, 196);
             this.dgvAdd.TabIndex = 1;
             // 
             // label10
@@ -220,6 +213,8 @@ namespace CSEDonationAndProjectTracker
             // 
             // tpgUpdate
             // 
+            this.tpgUpdate.Controls.Add(this.label7);
+            this.tpgUpdate.Controls.Add(this.txtUpSearch);
             this.tpgUpdate.Controls.Add(this.nudUpQuantity);
             this.tpgUpdate.Controls.Add(this.cbxUpType);
             this.tpgUpdate.Controls.Add(this.btnUpdate);
@@ -263,7 +258,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // btnUpdate
             // 
-            this.btnUpdate.Location = new System.Drawing.Point(666, 137);
+            this.btnUpdate.Location = new System.Drawing.Point(301, 246);
             this.btnUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(75, 23);
@@ -282,13 +277,15 @@ namespace CSEDonationAndProjectTracker
             // 
             // dgvUpdate
             // 
+            this.dgvUpdate.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvUpdate.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvUpdate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvUpdate.Location = new System.Drawing.Point(216, 286);
+            this.dgvUpdate.Location = new System.Drawing.Point(48, 286);
             this.dgvUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvUpdate.Name = "dgvUpdate";
             this.dgvUpdate.RowHeadersWidth = 51;
             this.dgvUpdate.RowTemplate.Height = 24;
-            this.dgvUpdate.Size = new System.Drawing.Size(525, 150);
+            this.dgvUpdate.Size = new System.Drawing.Size(963, 175);
             this.dgvUpdate.TabIndex = 1;
             this.dgvUpdate.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellClick);
             this.dgvUpdate.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellContentClick);
@@ -323,6 +320,8 @@ namespace CSEDonationAndProjectTracker
             // 
             // tpgDelete
             // 
+            this.tpgDelete.Controls.Add(this.label2);
+            this.tpgDelete.Controls.Add(this.txtDelSearch);
             this.tpgDelete.Controls.Add(this.nudDelQuantity);
             this.tpgDelete.Controls.Add(this.cbxDelType);
             this.tpgDelete.Controls.Add(this.btnDelete);
@@ -365,7 +364,7 @@ namespace CSEDonationAndProjectTracker
             // 
             // btnDelete
             // 
-            this.btnDelete.Location = new System.Drawing.Point(709, 96);
+            this.btnDelete.Location = new System.Drawing.Point(348, 203);
             this.btnDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(75, 23);
@@ -384,13 +383,14 @@ namespace CSEDonationAndProjectTracker
             // 
             // dgvDelete
             // 
+            this.dgvDelete.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDelete.Location = new System.Drawing.Point(115, 249);
+            this.dgvDelete.Location = new System.Drawing.Point(42, 249);
             this.dgvDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvDelete.Name = "dgvDelete";
             this.dgvDelete.RowHeadersWidth = 51;
             this.dgvDelete.RowTemplate.Height = 24;
-            this.dgvDelete.Size = new System.Drawing.Size(641, 150);
+            this.dgvDelete.Size = new System.Drawing.Size(969, 186);
             this.dgvDelete.TabIndex = 1;
             this.dgvDelete.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellClick);
             this.dgvDelete.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellContentClick);
@@ -421,6 +421,40 @@ namespace CSEDonationAndProjectTracker
             this.label3.Size = new System.Drawing.Size(75, 16);
             this.label3.TabIndex = 5;
             this.label3.Text = "Description";
+            // 
+            // txtDelSearch
+            // 
+            this.txtDelSearch.Location = new System.Drawing.Point(840, 57);
+            this.txtDelSearch.Name = "txtDelSearch";
+            this.txtDelSearch.Size = new System.Drawing.Size(100, 22);
+            this.txtDelSearch.TabIndex = 17;
+            this.txtDelSearch.TextChanged += new System.EventHandler(this.txtDelSearch_TextChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(621, 60);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(109, 16);
+            this.label2.TabIndex = 18;
+            this.label2.Text = "Search for delete";
+            // 
+            // txtUpSearch
+            // 
+            this.txtUpSearch.Location = new System.Drawing.Point(876, 110);
+            this.txtUpSearch.Name = "txtUpSearch";
+            this.txtUpSearch.Size = new System.Drawing.Size(100, 22);
+            this.txtUpSearch.TabIndex = 18;
+            this.txtUpSearch.TextChanged += new System.EventHandler(this.txtUpSearch_TextChanged);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(611, 116);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(113, 16);
+            this.label7.TabIndex = 19;
+            this.label7.Text = "Search for update";
             // 
             // frmMaintainDonationTypes
             // 
@@ -483,6 +517,9 @@ namespace CSEDonationAndProjectTracker
         private System.Windows.Forms.ComboBox cbxUpType;
         private System.Windows.Forms.NumericUpDown nudDelQuantity;
         private System.Windows.Forms.ComboBox cbxDelType;
-        private System.Windows.Forms.Label lblConfirmation;
+        private TextBox txtUpSearch;
+        private Label label2;
+        private TextBox txtDelSearch;
+        private Label label7;
     }
 }

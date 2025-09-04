@@ -88,8 +88,8 @@ namespace CSEDonationAndProjectTracker
                     da.Fill(dt);
                     dgvAdd.DataSource = dt;
                 }
-                lblConfirmation.Text = "New Donation Type: " + cbxAddType.Text + " Added";
-                lblConfirmation.Visible = true;
+                MessageBox.Show("New donation type: "+ cbxAddType.Text+" added successfully.");
+                //MessageBoxIcon.Exclamation;
 
                 LoadGrid();//Ensures other grids have new type
             }
@@ -311,7 +311,7 @@ namespace CSEDonationAndProjectTracker
         private void dgvDelete_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;               // header row
-            DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
+            DataGridViewRow row = dgvDelete.Rows[e.RowIndex];
 
             int id = Convert.ToInt32(row.Cells["Type_ID"].Value);
             string type = row.Cells["Type_Name"].Value.ToString();
@@ -335,6 +335,26 @@ namespace CSEDonationAndProjectTracker
                 con.Open();
                 return (int)cmd.ExecuteScalar() > 0;
             }
+        }
+
+        private void txtDelSearch_TextChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtDelSearch.Text + "%' OR Type_Description LIKE '%" + txtDelSearch.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvDelete.DataSource = ds.Tables["DONATION_TYPE"];
+        }
+
+        private void txtUpSearch_TextChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtUpSearch.Text + "%' OR Type_Description LIKE '%" + txtUpSearch.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvUpdate.DataSource = ds.Tables["DONATION_TYPE"];
         }
     }
 }
