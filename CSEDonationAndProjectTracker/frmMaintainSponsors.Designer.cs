@@ -49,6 +49,10 @@
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.panelUpdateSponsors = new System.Windows.Forms.Panel();
+            this.txtUpdateEmailS = new System.Windows.Forms.TextBox();
+            this.txtUpdateSurnameS = new System.Windows.Forms.TextBox();
+            this.txtUpdateNameS = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.btnUpdate = new System.Windows.Forms.PictureBox();
             this.cbxSelectUpdate = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -72,10 +76,6 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
             this.btnMaximise = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtUpdateNameS = new System.Windows.Forms.TextBox();
-            this.txtUpdateSurnameS = new System.Windows.Forms.TextBox();
-            this.txtUpdateEmailS = new System.Windows.Forms.TextBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panelCurrentSponsors.SuspendLayout();
@@ -148,6 +148,7 @@
             // 
             // dgvSponsors1
             // 
+            this.dgvSponsors1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSponsors1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSponsors1.Location = new System.Drawing.Point(61, 353);
             this.dgvSponsors1.Name = "dgvSponsors1";
@@ -227,7 +228,7 @@
             this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
             this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnAdd.Location = new System.Drawing.Point(60, 259);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(75, 65);
             this.btnAdd.TabIndex = 26;
@@ -236,6 +237,7 @@
             // 
             // dgvAddSponsors
             // 
+            this.dgvAddSponsors.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAddSponsors.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAddSponsors.Location = new System.Drawing.Point(61, 353);
             this.dgvAddSponsors.Name = "dgvAddSponsors";
@@ -331,7 +333,7 @@
             this.tabPage2.Controls.Add(this.panelUpdateSponsors);
             this.tabPage2.Location = new System.Drawing.Point(4, 26);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(1160, 644);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Update Sponsors";
@@ -361,12 +363,42 @@
             this.panelUpdateSponsors.TabIndex = 24;
             this.panelUpdateSponsors.Paint += new System.Windows.Forms.PaintEventHandler(this.panelUpdateSponsors_Paint);
             // 
+            // txtUpdateEmailS
+            // 
+            this.txtUpdateEmailS.Location = new System.Drawing.Point(333, 189);
+            this.txtUpdateEmailS.Name = "txtUpdateEmailS";
+            this.txtUpdateEmailS.Size = new System.Drawing.Size(100, 25);
+            this.txtUpdateEmailS.TabIndex = 29;
+            // 
+            // txtUpdateSurnameS
+            // 
+            this.txtUpdateSurnameS.Location = new System.Drawing.Point(333, 141);
+            this.txtUpdateSurnameS.Name = "txtUpdateSurnameS";
+            this.txtUpdateSurnameS.Size = new System.Drawing.Size(100, 25);
+            this.txtUpdateSurnameS.TabIndex = 28;
+            // 
+            // txtUpdateNameS
+            // 
+            this.txtUpdateNameS.Location = new System.Drawing.Point(333, 95);
+            this.txtUpdateNameS.Name = "txtUpdateNameS";
+            this.txtUpdateNameS.Size = new System.Drawing.Size(100, 25);
+            this.txtUpdateNameS.TabIndex = 27;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(61, 50);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(98, 17);
+            this.label3.TabIndex = 26;
+            this.label3.Text = "Select Sponsor";
+            // 
             // btnUpdate
             // 
             this.btnUpdate.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
             this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnUpdate.Location = new System.Drawing.Point(60, 259);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(75, 65);
             this.btnUpdate.TabIndex = 25;
@@ -436,9 +468,10 @@
             // 
             // dgvUpdateV
             // 
+            this.dgvUpdateV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdateV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUpdateV.Location = new System.Drawing.Point(61, 353);
-            this.dgvUpdateV.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvUpdateV.Margin = new System.Windows.Forms.Padding(2);
             this.dgvUpdateV.Name = "dgvUpdateV";
             this.dgvUpdateV.RowHeadersWidth = 51;
             this.dgvUpdateV.RowTemplate.Height = 24;
@@ -489,7 +522,7 @@
             this.btnDelete.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnDelete.Location = new System.Drawing.Point(60, 259);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(75, 65);
             this.btnDelete.TabIndex = 11;
@@ -498,9 +531,10 @@
             // 
             // dgvDeleteV
             // 
+            this.dgvDeleteV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDeleteV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDeleteV.Location = new System.Drawing.Point(61, 353);
-            this.dgvDeleteV.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvDeleteV.Margin = new System.Windows.Forms.Padding(2);
             this.dgvDeleteV.Name = "dgvDeleteV";
             this.dgvDeleteV.RowHeadersWidth = 51;
             this.dgvDeleteV.RowTemplate.Height = 24;
@@ -630,36 +664,6 @@
             this.btnMaximise.TabIndex = 1;
             this.btnMaximise.UseVisualStyleBackColor = true;
             this.btnMaximise.Click += new System.EventHandler(this.btnMaximise_Click);
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(61, 50);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(98, 17);
-            this.label3.TabIndex = 26;
-            this.label3.Text = "Select Sponsor";
-            // 
-            // txtUpdateNameS
-            // 
-            this.txtUpdateNameS.Location = new System.Drawing.Point(333, 95);
-            this.txtUpdateNameS.Name = "txtUpdateNameS";
-            this.txtUpdateNameS.Size = new System.Drawing.Size(100, 25);
-            this.txtUpdateNameS.TabIndex = 27;
-            // 
-            // txtUpdateSurnameS
-            // 
-            this.txtUpdateSurnameS.Location = new System.Drawing.Point(333, 141);
-            this.txtUpdateSurnameS.Name = "txtUpdateSurnameS";
-            this.txtUpdateSurnameS.Size = new System.Drawing.Size(100, 25);
-            this.txtUpdateSurnameS.TabIndex = 28;
-            // 
-            // txtUpdateEmailS
-            // 
-            this.txtUpdateEmailS.Location = new System.Drawing.Point(333, 189);
-            this.txtUpdateEmailS.Name = "txtUpdateEmailS";
-            this.txtUpdateEmailS.Size = new System.Drawing.Size(100, 25);
-            this.txtUpdateEmailS.TabIndex = 29;
             // 
             // frmMaintainSponsors
             // 
