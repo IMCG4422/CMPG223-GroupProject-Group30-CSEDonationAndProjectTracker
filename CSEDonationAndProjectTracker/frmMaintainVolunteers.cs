@@ -17,9 +17,11 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainVolunteers : Form
     { // Connection string to the database.
-        private readonly string constr  = @"Data Source=KENPACHI;Initial Catalog=CSEDatabase;Integrated Security=True;";
-       //string constr = @"Data Source=KENPACHI;Initial Catalog = CSEDatabase; Integrated Security = True;Trust Server Certificate=False";
-       SqlConnection conn;
+        //private readonly string constr  = @"Data Source=KENPACHI;Initial Catalog=CSEDatabase;Integrated Security=True;";
+        private readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+
+
+        SqlConnection conn;
        SqlDataAdapter Adapter;
        DataSet ds;
   
@@ -52,7 +54,7 @@ namespace CSEDonationAndProjectTracker
         private void LoadTable()
         {
             
-            using (conn = new SqlConnection(constr))
+            using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 string query = @"SELECT * FROM dbo.VOLUNTEER";
@@ -74,7 +76,7 @@ namespace CSEDonationAndProjectTracker
         {
 
                      
-            using (SqlConnection conn = new SqlConnection(constr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 string query = "SELECT Volunteer_FirstName FROM dbo.VOLUNTEER WHERE Volunteer_FirstName LIKE @Search";
@@ -106,7 +108,7 @@ namespace CSEDonationAndProjectTracker
         private void FilterGrid()// Filter the DataGridView based on the selected ComboBox item.
         {
             
-            using ( conn = new SqlConnection(constr))
+            using ( conn = new SqlConnection(conStr))
             {
                 conn.Open();
                string  query =
@@ -132,7 +134,7 @@ namespace CSEDonationAndProjectTracker
         private void FilterUpdate()// for update section
         {
             
-            using (conn = new SqlConnection(constr))
+            using (conn = new SqlConnection(conStr))
             {
 
                 conn.Open();
@@ -179,7 +181,7 @@ namespace CSEDonationAndProjectTracker
         private void FilterDelete()// for delete section
         {
             
-            using (conn = new SqlConnection(constr))
+            using (conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 string query =
@@ -254,7 +256,7 @@ namespace CSEDonationAndProjectTracker
 
             string firstName = cbxVDelete.SelectedItem.ToString();
 
-            using (SqlConnection conn = new SqlConnection(constr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 try
                 {
@@ -434,7 +436,7 @@ namespace CSEDonationAndProjectTracker
 
             string firstName = cbxVDelete.SelectedItem.ToString();
 
-            using (SqlConnection conn = new SqlConnection(constr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 try
                 {
@@ -488,7 +490,7 @@ namespace CSEDonationAndProjectTracker
                 return;
             }
 
-            using (SqlConnection conn = new SqlConnection(constr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 try
                 {
@@ -536,7 +538,7 @@ namespace CSEDonationAndProjectTracker
                     return;
                 }
 
-                using (conn = new SqlConnection(constr))
+                using (conn = new SqlConnection(conStr))
                 {
                     try
                     {

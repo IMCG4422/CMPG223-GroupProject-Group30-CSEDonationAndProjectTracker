@@ -35,4 +35,3 @@ C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProje
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmDefault.resources
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmMaintainDonationTypes.resources
 C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmRecordAttendees.resources
-C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.exe.config

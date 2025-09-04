@@ -16,7 +16,7 @@ namespace CSEDonationAndProjectTracker
     public partial class frmMaintainDonationTypes : Form
     {
         //string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
-        string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+        private readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
         public frmMaintainDonationTypes()
         {
             InitializeComponent();
@@ -360,7 +360,7 @@ namespace CSEDonationAndProjectTracker
             Color topColor = ColorTranslator.FromHtml("#0B1624");
 
             // Bottom: pink
-            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+            Color bottomColor = ColorTranslator.FromHtml("#FF69B4");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
@@ -380,7 +380,7 @@ namespace CSEDonationAndProjectTracker
             Color topColor = ColorTranslator.FromHtml("#0B1624");
 
             // Bottom: pink
-            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+            Color bottomColor = ColorTranslator.FromHtml("#FF69B4");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
@@ -400,7 +400,7 @@ namespace CSEDonationAndProjectTracker
             Color topColor = ColorTranslator.FromHtml("#0B1624");
 
             // Bottom: pink
-            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+            Color bottomColor = ColorTranslator.FromHtml("#FF69B4");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,
@@ -420,7 +420,7 @@ namespace CSEDonationAndProjectTracker
             Color topColor = ColorTranslator.FromHtml("#0B1624");
 
             // Bottom: pink
-            Color bottomColor = ColorTranslator.FromHtml("##FF69B4");
+            Color bottomColor = ColorTranslator.FromHtml("#FF69B4");
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
                 rect,

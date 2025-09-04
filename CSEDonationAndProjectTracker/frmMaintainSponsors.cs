@@ -14,10 +14,8 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainSponsors : Form
     {
-
-
-        //string connectionString = @"Data Source=DESKTOP-T6A3DV8\\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
-        string connectionString = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
+        //string connectionString = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
+        private readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
 
         DataTable allSponsors = new DataTable();
         DataTable deleteSponsors = new DataTable();
@@ -38,7 +36,7 @@ namespace CSEDonationAndProjectTracker
         private void LoadSponsors()
         {
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
 
@@ -80,7 +78,7 @@ namespace CSEDonationAndProjectTracker
 
             if (cbxSearchS.SelectedValue != null && int.TryParse(cbxSearchS.SelectedValue.ToString(), out int sponsorID))
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = new SqlConnection(conStr))
                 {
                     conn.Open();
 
@@ -129,7 +127,7 @@ namespace CSEDonationAndProjectTracker
                 return;
             }
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 using (SqlCommand cmd = new SqlCommand("AddSponsor", conn))
@@ -166,7 +164,7 @@ namespace CSEDonationAndProjectTracker
 
         private void LoadSponsorsAddTab()
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 using (SqlCommand cmd = new SqlCommand("SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM dbo.SPONSOR", conn))
@@ -313,7 +311,7 @@ namespace CSEDonationAndProjectTracker
 
         private void LoadDeleteSponsorCombo()
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 using (SqlCommand cmd = new SqlCommand("SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName FROM dbo.SPONSOR", conn))
@@ -348,7 +346,7 @@ namespace CSEDonationAndProjectTracker
 
         private void LoadDeleteSponsorGrid()
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 using (SqlCommand cmd = new SqlCommand("SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM dbo.SPONSOR", conn))
@@ -392,7 +390,7 @@ namespace CSEDonationAndProjectTracker
 
             // Proceed with database update
             int sponsorId = Convert.ToInt32(cbxSelectUpdate.SelectedValue);
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 SqlCommand cmd = new SqlCommand("UpdateSponsor", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
@@ -434,7 +432,7 @@ namespace CSEDonationAndProjectTracker
 
             if (confirm == DialogResult.Yes)
             {
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = new SqlConnection(conStr))
                 {
                     conn.Open();
                     using (SqlCommand cmd = new SqlCommand("DeleteSponsor", conn))
@@ -478,7 +476,7 @@ namespace CSEDonationAndProjectTracker
 
         private void LoadUpdateTab()
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 string query = "SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName FROM SPONSOR";
@@ -517,7 +515,7 @@ namespace CSEDonationAndProjectTracker
 
         private void LoadUpdateGrid()
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 string query = "SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM SPONSOR";
                 SqlDataAdapter da = new SqlDataAdapter(query, conn);
@@ -536,7 +534,7 @@ namespace CSEDonationAndProjectTracker
                 if (!int.TryParse(cbxSelectUpdate.SelectedValue.ToString(), out sponsorId))
                     return;
 
-                using (SqlConnection conn = new SqlConnection(connectionString))
+                using (SqlConnection conn = new SqlConnection(conStr))
                 {
                     string query = "SELECT Sponsor_FirstName, Sponsor_LastName, Sponsor_Email FROM SPONSOR WHERE Sponsor_ID = @SponsorID";
                     SqlCommand cmd = new SqlCommand(query, conn);
