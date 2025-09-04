@@ -9,6 +9,7 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Runtime.Remoting.Contexts;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -482,6 +483,21 @@ namespace CSEDonationAndProjectTracker
             string lastName = cbxVSurname.Text.Trim();
             string email = cbxVEmail.Text.Trim();
             // Check if all fields are filled.
+
+            // Regular expressions for validation
+            string nameRegex = @"^[a-zA-Z]+(([' ']+[a-zA-Z]+)?)*$";
+            string emailRegex = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$";
+
+            // Check if the inputs match the expected formats
+            bool isValidName = Regex.IsMatch(firstName, nameRegex) && Regex.IsMatch(lastName, nameRegex);
+            bool isValidEmail = Regex.IsMatch(email, emailRegex);
+
+            // Error Handling
+            if (!isValidName || !isValidEmail)
+            {
+                MessageBox.Show("Please enter valid information.");
+                return;
+            }
             if (firstName == "" || lastName == "" || email == "")
             {
                 MessageBox.Show("Please fill in all fields.");
@@ -529,6 +545,20 @@ namespace CSEDonationAndProjectTracker
                 string lastName = txtSurnameAdd.Text.Trim();
                 string email = txtEmailAdd.Text.Trim();
 
+                // Regular expressions for validation
+                string nameRegex = @"^[a-zA-Z]+(([' ']+[a-zA-Z]+)?)*$";
+                string emailRegex = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$";
+
+                // Check if the inputs match the expected formats
+                bool isValidName = Regex.IsMatch(firstName, nameRegex) && Regex.IsMatch(lastName, nameRegex);
+                bool isValidEmail = Regex.IsMatch(email, emailRegex);
+
+                // Error Handling
+                if (!isValidName || !isValidEmail)
+                {
+                    MessageBox.Show("Please enter valid information.");
+                    return;
+                }
                 // Error Handling
                 if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(email))
                 {
