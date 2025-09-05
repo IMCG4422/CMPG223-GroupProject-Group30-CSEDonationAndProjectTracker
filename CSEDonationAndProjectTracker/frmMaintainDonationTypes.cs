@@ -59,6 +59,7 @@ namespace CSEDonationAndProjectTracker
                 da.Fill(dt);
 
                 dgvView.DataSource = dt;
+                dgvAdd.DataSource = dt;
                 dgvDelete.DataSource = dt;
                 dgvUpdate.DataSource = dt;
             }
@@ -66,8 +67,8 @@ namespace CSEDonationAndProjectTracker
 
         private void btnAdd_Click(object sender, EventArgs e)//Adds new donation type
         {
-            string newName = cbxAddType.Text.Trim();
-            if (cbxAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
+            string newName = txtAddType.Text.Trim();
+            if (txtAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
             { 
                 // With this corrected line:
                 MessageBox.Show("Please enter a new donation type and description", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -76,7 +77,7 @@ namespace CSEDonationAndProjectTracker
 
             if (TypeAlreadyExists(newName))//Implements check for existing type
             {
-                MessageBox.Show("This type already exists.");
+                MessageBox.Show("This type already exists", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
          
@@ -87,7 +88,7 @@ namespace CSEDonationAndProjectTracker
                 using (SqlCommand cmd = new SqlCommand("usp_AddDonationType", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@typeName", cbxAddType.Text.Trim());
+                    cmd.Parameters.AddWithValue("@typeName", txtAddType.Text.Trim());
                     cmd.Parameters.AddWithValue("@typeDescription", txtAddDescription.Text.Trim());
 
                     con.Open();
@@ -102,7 +103,7 @@ namespace CSEDonationAndProjectTracker
                     da.Fill(dt);
                     dgvAdd.DataSource = dt;
                 }
-                MessageBox.Show("New donation type: "+ cbxAddType.Text+" added successfully.","SUCCESSFUL",MessageBoxButtons.OK,MessageBoxIcon.Exclamation);
+                MessageBox.Show("New donation type: "+ txtAddType.Text+" added successfully.","SUCCESSFUL",MessageBoxButtons.OK,MessageBoxIcon.Asterisk);
                 //MessageBoxIcon.Exclamation;
 
                 LoadGrid();//Ensures other grids have new type
@@ -380,7 +381,7 @@ namespace CSEDonationAndProjectTracker
             toolTip.ShowAlways = true;
 
             // Add tooltips for controls
-            toolTip.SetToolTip(cbxAddType, "Enter or select the donation type to add.");
+            toolTip.SetToolTip(txtAddType, "Enter or select the donation type to add.");
             toolTip.SetToolTip(txtAddDescription, "Enter a description for the new donation type.");
             toolTip.SetToolTip(btnAdd, "Add a new donation type to the database.");
 
