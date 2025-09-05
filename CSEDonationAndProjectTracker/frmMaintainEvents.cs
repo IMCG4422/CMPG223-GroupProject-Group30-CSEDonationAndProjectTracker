@@ -81,11 +81,7 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
+        
 
         private void PopulateDonationCombos()
         {
@@ -268,6 +264,7 @@ namespace CSEDonationAndProjectTracker
             
         }
 
+
         private void FilterGrid(ComboBox searchBox, DataGridView targetGrid)
         {
             
@@ -297,33 +294,46 @@ namespace CSEDonationAndProjectTracker
             
         }
 
-
         private void filterDonationGrid(ComboBox searchBox, DataGridView targetGrid)
         {
-            
-            using (conn = new SqlConnection(conStr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 string query;
+
                 if (string.IsNullOrWhiteSpace(searchBox.Text))
                 {
-                    
-                    query = "SELECT e.Event_ID, e.Event_Name, dt.Type_Name, ed.Qty_Allocated " +
-                            "FROM EVENT_DONATION ed " +
-                            "JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID " +
-                            "JOIN EVENT e ON e.Event_ID = ed.Event_ID";
-                    cmd = new SqlCommand(query, conn);
+                    query = @"
+                SELECT 
+                    e.Event_ID,
+                    e.Event_Name,
+                    ISNULL(dt.Type_Name, 'No Donation') AS Type_Name,
+                    ISNULL(ed.Qty_Allocated, 0) AS Qty_Allocated
+                FROM dbo.EVENT e
+                LEFT JOIN EVENT_DONATION ed ON e.Event_ID = ed.Event_ID
+                LEFT JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID
+                ORDER BY e.Event_Name";
                 }
                 else
                 {
-                    query = "SELECT e.Event_ID, e.Event_Name, dt.Type_Name, ed.Qty_Allocated " +
-                            "FROM EVENT_DONATION ed " +
-                            "JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID " +
-                            "JOIN EVENT e ON e.Event_ID = ed.Event_ID " +
-                            "WHERE e.Event_Name LIKE @SearchTerm";
-                    cmd = new SqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+                    query = @"
+                SELECT 
+                    e.Event_ID,
+                    e.Event_Name,
+                    ISNULL(dt.Type_Name, 'No Donation') AS Type_Name,
+                    ISNULL(ed.Qty_Allocated, 0) AS Qty_Allocated
+                FROM dbo.EVENT e
+                LEFT JOIN EVENT_DONATION ed ON e.Event_ID = ed.Event_ID
+                LEFT JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID
+                WHERE e.Event_Name LIKE @SearchTerm
+                ORDER BY e.Event_Name";
+
                 }
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                if (!string.IsNullOrWhiteSpace(searchBox.Text))
+                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+
                 DataTable dt = new DataTable();
                 dt.Load(cmd.ExecuteReader());
                 targetGrid.DataSource = dt;
@@ -333,35 +343,51 @@ namespace CSEDonationAndProjectTracker
 
         private void filterVolunteerGrid(ComboBox searchBox, DataGridView targetGrid)
         {
-            
-            using (conn = new SqlConnection(conStr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
                 string query;
+
                 if (string.IsNullOrWhiteSpace(searchBox.Text))
                 {
-                    // Show all events if nothing is typed/selected
-                    query = "SELECT e.Event_ID, e.Event_Name, v.Volunteer_FirstName + ' ' + v.Volunteer_LastName AS VolunteerName, Hrs_Volunteered " +
-                            "FROM EVENT_VOLUNTEER ev " +
-                            "JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID " +
-                            "JOIN EVENT e ON e.Event_ID = ev.Event_ID";
-                    cmd = new SqlCommand(query, conn);
+                    query = @"
+                SELECT 
+                    e.Event_ID,
+                    e.Event_Name,
+                    ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS VolunteerName,
+                    ISNULL(ev.Hrs_Volunteered, 0) AS Hrs_Volunteered
+                FROM dbo.EVENT e
+                LEFT JOIN EVENT_VOLUNTEER ev ON e.Event_ID = ev.Event_ID
+                LEFT JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID
+                ORDER BY e.Event_Name";
                 }
                 else
                 {
-                    query = "SELECT e.Event_ID, e.Event_Name, v.Volunteer_FirstName + ' ' + v.Volunteer_LastName AS VolunteerName, Hrs_Volunteered " +
-                            "FROM EVENT_VOLUNTEER ev " +
-                            "JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID " +
-                            "JOIN EVENT e ON e.Event_ID = ev.Event_ID " +
-                            "WHERE e.Event_Name LIKE @SearchTerm";
-                    cmd = new SqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+                    query = @"
+                SELECT 
+                    e.Event_ID,
+                    e.Event_Name,
+                    ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS VolunteerName,
+                    ISNULL(ev.Hrs_Volunteered, 0) AS Hrs_Volunteered
+                FROM dbo.EVENT e
+                LEFT JOIN EVENT_VOLUNTEER ev ON e.Event_ID = ev.Event_ID
+                LEFT JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID
+                WHERE e.Event_Name LIKE @SearchTerm
+                ORDER BY e.Event_Name";
                 }
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                if (!string.IsNullOrWhiteSpace(searchBox.Text))
+                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+
                 DataTable dt = new DataTable();
                 dt.Load(cmd.ExecuteReader());
                 targetGrid.DataSource = dt;
             }
+            
         }
+
+
 
 
         private void loadTable()
@@ -386,39 +412,59 @@ namespace CSEDonationAndProjectTracker
 
         private void loadDonationTable()
         {
-            
+
+
             using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
-                string query = "SELECT e. Event_ID ,e.Event_Name, dt.Type_Name, ed.Qty_Allocated " +
-                               "FROM EVENT_DONATION ed " +
-                               "JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID " +
-                               "JOIN EVENT e ON e.Event_ID = ed.Event_ID";
-                cmd = new SqlCommand(query, conn);
-                dataAdapter = new SqlDataAdapter(cmd);
+                string query = @"
+            SELECT 
+                e.Event_ID,
+                e.Event_Name,
+                ISNULL(dt.Type_Name, 'No Donation') AS Type_Name,
+                ISNULL(ed.Qty_Allocated, 0) AS Qty_Allocated
+            FROM dbo.EVENT e
+            LEFT JOIN EVENT_DONATION ed ON e.Event_ID = ed.Event_ID
+            LEFT JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID
+            ORDER BY e.Event_Name";
+
+                SqlDataAdapter dataAdapter = new SqlDataAdapter(query, conn);
                 DataTable dt = new DataTable();
                 dataAdapter.Fill(dt);
                 dgvAllocateDon.DataSource = dt;
             }
+            
 
         }
 
         private void loadVolunteerTable()
         {
+
+
             using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
-                string query = "SELECT e.Event_ID, e.Event_Name, v.Volunteer_FirstName + ' ' + v.Volunteer_LastName AS VolunteerName, Hrs_Volunteered " +
-                               "FROM EVENT_VOLUNTEER ev " +
-                               "JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID " +
-                               "JOIN EVENT e ON e.Event_ID = ev.Event_ID";
-                cmd = new SqlCommand(query, conn);
-                dataAdapter = new SqlDataAdapter(cmd);
+                string query = @"
+            SELECT 
+                e.Event_ID,
+                e.Event_Name,
+                ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS VolunteerName,
+                ISNULL(ev.Hrs_Volunteered, 0) AS Hrs_Volunteered
+            FROM dbo.EVENT e
+            LEFT JOIN EVENT_VOLUNTEER ev ON e.Event_ID = ev.Event_ID
+            LEFT JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID
+            ORDER BY e.Event_Name";
+
+                SqlDataAdapter dataAdapter = new SqlDataAdapter(query, conn);
                 DataTable dt = new DataTable();
                 dataAdapter.Fill(dt);
                 dgvAllocateVol.DataSource = dt;
             }
+          
         }
+
+
+
 
         private void cbxViewSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -434,109 +480,6 @@ namespace CSEDonationAndProjectTracker
             FilterGrid(cbxViewSearch, dgvShowCurrent);
             
         }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-            
-            string name = txtAddName.Text.Trim();
-            DateTime date = dtpAddDate.Value.Date;
-            string description = txtAddDesc.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                MessageBox.Show("Event Name is required.");
-                return;
-            }
-
-            using (conn = new SqlConnection(conStr))
-            {
-                conn.Open();
-                cmd = new SqlCommand("AddEvent", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@EventName", name);
-                cmd.Parameters.AddWithValue("@EventDate", date);
-                cmd.Parameters.AddWithValue("@EventDescription", description);
-
-                int rows = cmd.ExecuteNonQuery();
-                if (rows > 0)
-                {
-                    MessageBox.Show("Event added successfully.");
-                    txtAddName.Clear();
-                    txtAddDesc.Clear();
-                    dtpAddDate.Value = DateTime.Today;
-
-
-                    PopulateComboBox("");
-                    populateRecordCombo();
-                    PopulateDeleteComboBox("");
-                    PopulateUpdateComboBox("");
-                }
-                else
-                {
-                    MessageBox.Show("Failed to add event.");
-                }
-                loadTable();
-            }
-            
-        }
-
-
-        
-
-        private void pictureBox1_Click_1(object sender, EventArgs e)
-        {
-            
-            if (cbxUpdateSearch.SelectedItem == null)
-            {
-                MessageBox.Show("Select an event to update.");
-                return;
-            }
-
-            DataRowView drv = cbxUpdateSearch.SelectedItem as DataRowView;
-            if (drv == null) return;
-
-            int eventId = Convert.ToInt32(drv["Event_ID"]);
-            string name = txtUpdateName.Text.Trim();
-            DateTime date = dtpUpdateDate.Value.Date;
-            string description = txtUpdateDesc.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                MessageBox.Show("Event Name cannot be empty.");
-                return;
-            }
-
-            using (conn = new SqlConnection(conStr))
-            {
-                conn.Open();
-                cmd = new SqlCommand("UpdateEvent", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@EventID", eventId);
-                cmd.Parameters.AddWithValue("@EventName", name);
-                cmd.Parameters.AddWithValue("@EventDate", date);
-                cmd.Parameters.AddWithValue("@EventDescription", description);
-
-                int rows = cmd.ExecuteNonQuery();
-                if (rows > 0)
-                {
-                    MessageBox.Show("Event updated successfully.");
-                    loadTable();                 // refresh all grids
-                                                 // refresh combo
-                    PopulateComboBox("");
-                    populateRecordCombo();
-                    PopulateDeleteComboBox("");
-                    PopulateUpdateComboBox("");
-                }
-                else
-                {
-                    MessageBox.Show("Failed to update event.");
-                }
-            }
-            
-        }
-
-
 
         private void cbxUpdateSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -582,39 +525,6 @@ namespace CSEDonationAndProjectTracker
             
         }
 
-        private void pictureBox9_Click_1(object sender, EventArgs e)
-        {
-            if (cbxRecordAtt.SelectedItem == null) { MessageBox.Show("Select an event."); return; }
-
-            int eventId = (int)cbxRecordAtt.SelectedValue;
-            int attendees = (int)nudRecordAtt.Value;
-
-            using (conn = new SqlConnection(conStr))
-            {
-                conn.Open();
-                string sql = "UPDATE dbo.EVENT SET Event_Attendance = @Att WHERE Event_ID = @ID";
-                cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@Att", attendees);
-                cmd.Parameters.AddWithValue("@ID", eventId);
-                int rows = cmd.ExecuteNonQuery();
-                if (rows > 0)
-                {
-                    MessageBox.Show("Attendance recorded.");
-                    nudRecordAtt.Value = 0;
-                    loadTable();
-
-                }
-                else
-                {
-                    MessageBox.Show("Failed to record.");
-                }
-            }
-            
-        }
-
-
-        
-
         private void cbxRecordAtt_SelectedIndexChanged(object sender, EventArgs e)
         {
             
@@ -628,57 +538,6 @@ namespace CSEDonationAndProjectTracker
             FilterGrid(cbxRecordAtt, dgvRecordAtt);
             
         }
-
-        private void pictureBox3_Click(object sender, EventArgs e)
-        {
-            
-            if (cbxDeleteSearch.SelectedItem == null)
-            {
-                MessageBox.Show("Please select a volunteer to delete.");
-                return;
-            }
-
-            string firstName = cbxDeleteSearch.SelectedItem.ToString();
-            int eventId = Convert.ToInt32(cbxDeleteSearch.SelectedValue);
-
-
-            using (SqlConnection conn = new SqlConnection(conStr))
-            {
-                try
-                {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand("DeleteEvent", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@EventID", eventId);
-
-                    int rowsAffected = cmd.ExecuteNonQuery();
-                    if (rowsAffected > 0)
-                    {
-                        MessageBox.Show("Event deleted successfully.");
-                        PopulateDeleteComboBox("");
-                        PopulateComboBox("");
-                        populateRecordCombo();
-                        PopulateDeleteComboBox("");
-                        PopulateUpdateComboBox("");
-                        txtDeleteName.Clear();
-                        txtDeleteDesc.Clear();
-                        dtpDeleteDate.Value = DateTime.Today;
-                        loadTable();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Failed to delete Event.");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message);
-                }
-            }
-            
-        }
-
-       
 
         private void cbxDeleteSearch_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -729,6 +588,9 @@ namespace CSEDonationAndProjectTracker
             FilterGrid(cbxDeleteSearch, dgvDelete);
             
         }
+
+
+
 
         private void dgvUpdate_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
@@ -787,16 +649,7 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        private void btnMinimise_Click(object sender, EventArgs e)
-        {
-            this.WindowState = FormWindowState.Minimized;
-
-        }
-
-        private void btnClose_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
+        
 
         private void label22_Click(object sender, EventArgs e)
         {
@@ -948,6 +801,183 @@ namespace CSEDonationAndProjectTracker
 
         }
 
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+            string name = txtAddName.Text.Trim();
+            DateTime date = dtpAddDate.Value.Date;
+            string description = txtAddDesc.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                MessageBox.Show("Event Name is required.");
+                return;
+            }
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                cmd = new SqlCommand("AddEvent", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@EventName", name);
+                cmd.Parameters.AddWithValue("@EventDate", date);
+                cmd.Parameters.AddWithValue("@EventDescription", description);
+
+                int rows = cmd.ExecuteNonQuery();
+                if (rows > 0)
+                {
+                    MessageBox.Show("Event added successfully.");
+                    txtAddName.Clear();
+                    txtAddDesc.Clear();
+                    dtpAddDate.Value = DateTime.Today;
+
+
+                    PopulateComboBox("");
+                    populateRecordCombo();
+                    PopulateDeleteComboBox("");
+                    PopulateUpdateComboBox("");
+                }
+                else
+                {
+                    MessageBox.Show("Failed to add event.");
+                }
+                loadTable();
+            }
+
+        }
+
+        private void pictureBox1_Click_1(object sender, EventArgs e)
+        {
+
+            if (cbxUpdateSearch.SelectedItem == null)
+            {
+                MessageBox.Show("Select an event to update.");
+                return;
+            }
+
+            DataRowView drv = cbxUpdateSearch.SelectedItem as DataRowView;
+            if (drv == null) return;
+
+            int eventId = Convert.ToInt32(drv["Event_ID"]);
+            string name = txtUpdateName.Text.Trim();
+            DateTime date = dtpUpdateDate.Value.Date;
+            string description = txtUpdateDesc.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                MessageBox.Show("Event Name cannot be empty.");
+                return;
+            }
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                cmd = new SqlCommand("UpdateEvent", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+                cmd.Parameters.AddWithValue("@EventName", name);
+                cmd.Parameters.AddWithValue("@EventDate", date);
+                cmd.Parameters.AddWithValue("@EventDescription", description);
+
+                int rows = cmd.ExecuteNonQuery();
+                if (rows > 0)
+                {
+                    MessageBox.Show("Event updated successfully.");
+                    loadTable();                 // refresh all grids
+                                                 // refresh combo
+                    PopulateComboBox("");
+                    populateRecordCombo();
+                    PopulateDeleteComboBox("");
+                    PopulateUpdateComboBox("");
+                }
+                else
+                {
+                    MessageBox.Show("Failed to update event.");
+                }
+            }
+
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+
+            if (cbxDeleteSearch.SelectedItem == null)
+            {
+                MessageBox.Show("Please select a volunteer to delete.");
+                return;
+            }
+
+            string firstName = cbxDeleteSearch.SelectedItem.ToString();
+            int eventId = Convert.ToInt32(cbxDeleteSearch.SelectedValue);
+
+
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                try
+                {
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand("DeleteEvent", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@EventID", eventId);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    if (rowsAffected > 0)
+                    {
+                        MessageBox.Show("Event deleted successfully.");
+                        PopulateDeleteComboBox("");
+                        PopulateComboBox("");
+                        populateRecordCombo();
+                        PopulateDeleteComboBox("");
+                        PopulateUpdateComboBox("");
+                        txtDeleteName.Clear();
+                        txtDeleteDesc.Clear();
+                        dtpDeleteDate.Value = DateTime.Today;
+                        loadTable();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to delete Event.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
+
+        }
+
+        private void pictureBox9_Click_1(object sender, EventArgs e)
+        {
+            if (cbxRecordAtt.SelectedItem == null) { MessageBox.Show("Select an event."); return; }
+
+            int eventId = (int)cbxRecordAtt.SelectedValue;
+            int attendees = (int)nudRecordAtt.Value;
+
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string sql = "UPDATE dbo.EVENT SET Event_Attendance = @Att WHERE Event_ID = @ID";
+                cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@Att", attendees);
+                cmd.Parameters.AddWithValue("@ID", eventId);
+                int rows = cmd.ExecuteNonQuery();
+                if (rows > 0)
+                {
+                    MessageBox.Show("Attendance recorded.");
+                    nudRecordAtt.Value = 0;
+                    loadTable();
+
+                }
+                else
+                {
+                    MessageBox.Show("Failed to record.");
+                }
+            }
+
+        }
+
         private void pictureBox9_Click(object sender, EventArgs e)
         {
             if (cbxVolEvent.SelectedItem == null || cbxVolFName.SelectedItem == null)
@@ -958,8 +988,15 @@ namespace CSEDonationAndProjectTracker
 
             int eventId = (int)cbxVolEvent.SelectedValue;
             int volunteer = (int)cbxVolFName.SelectedValue;
+            
             string text = txtHoursVol.Text.Trim();
-            float hrsVolunteered = float.TryParse(text, out float val) ? val : 0f;
+
+            if (!float.TryParse(text, out float hrsVolunteered) || hrsVolunteered < 0)
+            {
+                MessageBox.Show("Please enter a valid, non-negative number for Hours Volunteered.", "Invalid Input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtHoursVol.Focus();
+                return;
+            }
 
             using (conn = new SqlConnection(conStr))
             {
@@ -1017,6 +1054,22 @@ namespace CSEDonationAndProjectTracker
         private void cbxVolEvent_TextChanged(object sender, EventArgs e)
         {
             filterVolunteerGrid(cbxVolEvent, dgvAllocateVol);
+        }
+
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
