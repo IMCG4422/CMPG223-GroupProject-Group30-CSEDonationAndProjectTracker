@@ -231,5 +231,10 @@ namespace CSEDonationAndProjectTracker
         {
 
         }
+
+        private void pictureBigLogo_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
