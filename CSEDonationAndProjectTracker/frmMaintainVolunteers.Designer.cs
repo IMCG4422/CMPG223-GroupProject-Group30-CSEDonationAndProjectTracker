@@ -91,6 +91,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
+            this.gbxUpdate.SuspendLayout();
             this.tpgDeleteVol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeleteV)).BeginInit();
             this.panelDeleteVolunteer.SuspendLayout();
@@ -157,6 +158,10 @@
             // 
             // dgvShowCurrentV
             // 
+            this.dgvShowCurrentV.AllowUserToAddRows = false;
+            this.dgvShowCurrentV.AllowUserToDeleteRows = false;
+            this.dgvShowCurrentV.AllowUserToResizeColumns = false;
+            this.dgvShowCurrentV.AllowUserToResizeRows = false;
             this.dgvShowCurrentV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrentV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvShowCurrentV.Location = new System.Drawing.Point(61, 307);
@@ -172,10 +177,10 @@
             // 
             this.cbxSearchVolunteers.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxSearchVolunteers.FormattingEnabled = true;
-            this.cbxSearchVolunteers.Location = new System.Drawing.Point(376, 89);
+            this.cbxSearchVolunteers.Location = new System.Drawing.Point(369, 88);
             this.cbxSearchVolunteers.Margin = new System.Windows.Forms.Padding(4);
             this.cbxSearchVolunteers.Name = "cbxSearchVolunteers";
-            this.cbxSearchVolunteers.Size = new System.Drawing.Size(249, 36);
+            this.cbxSearchVolunteers.Size = new System.Drawing.Size(208, 36);
             this.cbxSearchVolunteers.TabIndex = 2;
             this.toolTip1.SetToolTip(this.cbxSearchVolunteers, "Enter volunteer name to search");
             // 
@@ -241,7 +246,7 @@
             this.txtNameAdd.Name = "txtNameAdd";
             this.txtNameAdd.Size = new System.Drawing.Size(220, 34);
             this.txtNameAdd.TabIndex = 4;
-            this.toolTip1.SetToolTip(this.txtNameAdd, "Please enter your name");
+            this.toolTip1.SetToolTip(this.txtNameAdd, "Please enter name to add");
             // 
             // lblName
             // 
@@ -273,7 +278,7 @@
             this.txtEmailAdd.Name = "txtEmailAdd";
             this.txtEmailAdd.Size = new System.Drawing.Size(220, 34);
             this.txtEmailAdd.TabIndex = 6;
-            this.toolTip1.SetToolTip(this.txtEmailAdd, "Fill in your email");
+            this.toolTip1.SetToolTip(this.txtEmailAdd, "Fill in email to add");
             // 
             // lblEmail
             // 
@@ -294,10 +299,14 @@
             this.txtSurnameAdd.Name = "txtSurnameAdd";
             this.txtSurnameAdd.Size = new System.Drawing.Size(220, 34);
             this.txtSurnameAdd.TabIndex = 5;
-            this.toolTip1.SetToolTip(this.txtSurnameAdd, "Please enter your surname");
+            this.toolTip1.SetToolTip(this.txtSurnameAdd, "Please enter surname to add");
             // 
             // dgvAddV
             // 
+            this.dgvAddV.AllowUserToAddRows = false;
+            this.dgvAddV.AllowUserToDeleteRows = false;
+            this.dgvAddV.AllowUserToResizeColumns = false;
+            this.dgvAddV.AllowUserToResizeRows = false;
             this.dgvAddV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAddV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAddV.Location = new System.Drawing.Point(62, 314);
@@ -346,10 +355,7 @@
             this.panelUpdateVolunteer.Controls.Add(this.dgvUpdateV);
             this.panelUpdateVolunteer.Controls.Add(this.lblNameSearch);
             this.panelUpdateVolunteer.Controls.Add(this.lblSurnameS);
-            this.panelUpdateVolunteer.Controls.Add(this.cbxVEmail);
             this.panelUpdateVolunteer.Controls.Add(this.lblEmailS);
-            this.panelUpdateVolunteer.Controls.Add(this.cbxVSurname);
-            this.panelUpdateVolunteer.Controls.Add(this.cbxVName);
             this.panelUpdateVolunteer.Controls.Add(this.pictureBox4);
             this.panelUpdateVolunteer.Controls.Add(this.gbxUpdate);
             this.panelUpdateVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -374,6 +380,10 @@
             // 
             // dgvUpdateV
             // 
+            this.dgvUpdateV.AllowUserToAddRows = false;
+            this.dgvUpdateV.AllowUserToDeleteRows = false;
+            this.dgvUpdateV.AllowUserToResizeColumns = false;
+            this.dgvUpdateV.AllowUserToResizeRows = false;
             this.dgvUpdateV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdateV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUpdateV.Location = new System.Drawing.Point(61, 307);
@@ -412,7 +422,7 @@
             // 
             this.cbxVEmail.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVEmail.FormattingEnabled = true;
-            this.cbxVEmail.Location = new System.Drawing.Point(444, 144);
+            this.cbxVEmail.Location = new System.Drawing.Point(376, 134);
             this.cbxVEmail.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVEmail.Name = "cbxVEmail";
             this.cbxVEmail.Size = new System.Drawing.Size(227, 36);
@@ -434,7 +444,7 @@
             // 
             this.cbxVSurname.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVSurname.FormattingEnabled = true;
-            this.cbxVSurname.Location = new System.Drawing.Point(444, 89);
+            this.cbxVSurname.Location = new System.Drawing.Point(376, 80);
             this.cbxVSurname.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVSurname.Name = "cbxVSurname";
             this.cbxVSurname.Size = new System.Drawing.Size(227, 36);
@@ -445,7 +455,7 @@
             // 
             this.cbxVName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVName.FormattingEnabled = true;
-            this.cbxVName.Location = new System.Drawing.Point(444, 35);
+            this.cbxVName.Location = new System.Drawing.Point(376, 26);
             this.cbxVName.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVName.Name = "cbxVName";
             this.cbxVName.Size = new System.Drawing.Size(227, 36);
@@ -466,9 +476,12 @@
             // 
             // gbxUpdate
             // 
+            this.gbxUpdate.Controls.Add(this.cbxVName);
+            this.gbxUpdate.Controls.Add(this.cbxVSurname);
+            this.gbxUpdate.Controls.Add(this.cbxVEmail);
             this.gbxUpdate.Location = new System.Drawing.Point(12, 9);
             this.gbxUpdate.Name = "gbxUpdate";
-            this.gbxUpdate.Size = new System.Drawing.Size(684, 293);
+            this.gbxUpdate.Size = new System.Drawing.Size(637, 293);
             this.gbxUpdate.TabIndex = 17;
             this.gbxUpdate.TabStop = false;
             this.gbxUpdate.Text = "groupBox1";
@@ -488,6 +501,10 @@
             // 
             // dgvDeleteV
             // 
+            this.dgvDeleteV.AllowUserToAddRows = false;
+            this.dgvDeleteV.AllowUserToDeleteRows = false;
+            this.dgvDeleteV.AllowUserToResizeColumns = false;
+            this.dgvDeleteV.AllowUserToResizeRows = false;
             this.dgvDeleteV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDeleteV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDeleteV.Location = new System.Drawing.Point(61, 307);
@@ -541,7 +558,7 @@
             this.gbxDelete.Controls.Add(this.cbxVDelete);
             this.gbxDelete.Location = new System.Drawing.Point(3, 15);
             this.gbxDelete.Name = "gbxDelete";
-            this.gbxDelete.Size = new System.Drawing.Size(641, 271);
+            this.gbxDelete.Size = new System.Drawing.Size(695, 271);
             this.gbxDelete.TabIndex = 8;
             this.gbxDelete.TabStop = false;
             this.gbxDelete.Text = "groupBox1";
@@ -550,10 +567,10 @@
             // 
             this.cbxVDelete.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVDelete.FormattingEnabled = true;
-            this.cbxVDelete.Location = new System.Drawing.Point(428, 73);
+            this.cbxVDelete.Location = new System.Drawing.Point(443, 73);
             this.cbxVDelete.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVDelete.Name = "cbxVDelete";
-            this.cbxVDelete.Size = new System.Drawing.Size(252, 36);
+            this.cbxVDelete.Size = new System.Drawing.Size(237, 36);
             this.cbxVDelete.TabIndex = 3;
             this.toolTip1.SetToolTip(this.cbxVDelete, "Enter volunteer name to delete");
             this.cbxVDelete.SelectedIndexChanged += new System.EventHandler(this.cbxVDelete_SelectedIndexChanged);
@@ -681,6 +698,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
+            this.gbxUpdate.ResumeLayout(false);
             this.tpgDeleteVol.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeleteV)).EndInit();
             this.panelDeleteVolunteer.ResumeLayout(false);
