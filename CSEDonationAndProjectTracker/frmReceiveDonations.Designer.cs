@@ -29,123 +29,125 @@
         private void InitializeComponent()
         {
             this.lblDonationT = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.cbxDonType = new System.Windows.Forms.ComboBox();
-            this.cbxSpons = new System.Windows.Forms.ComboBox();
+            this.dgvRecieve = new System.Windows.Forms.DataGridView();
             this.lblSponsorsR = new System.Windows.Forms.Label();
             this.lblQtyDon = new System.Windows.Forms.Label();
             this.nudQtyDon = new System.Windows.Forms.NumericUpDown();
             this.btnReceivedD = new System.Windows.Forms.Button();
+            this.txtType = new System.Windows.Forms.TextBox();
+            this.txtSponsor = new System.Windows.Forms.TextBox();
+            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
             this.label1 = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecieve)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudQtyDon)).BeginInit();
             this.SuspendLayout();
             // 
             // lblDonationT
             // 
             this.lblDonationT.AutoSize = true;
-            this.lblDonationT.Location = new System.Drawing.Point(248, 50);
-            this.lblDonationT.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblDonationT.Location = new System.Drawing.Point(81, 37);
             this.lblDonationT.Name = "lblDonationT";
-            this.lblDonationT.Size = new System.Drawing.Size(80, 13);
+            this.lblDonationT.Size = new System.Drawing.Size(99, 16);
             this.lblDonationT.TabIndex = 0;
             this.lblDonationT.Text = "Donation Type:";
             // 
-            // dataGridView1
+            // dgvRecieve
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(161, 189);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(633, 216);
-            this.dataGridView1.TabIndex = 1;
-            // 
-            // cbxDonType
-            // 
-            this.cbxDonType.FormattingEnabled = true;
-            this.cbxDonType.Location = new System.Drawing.Point(325, 47);
-            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbxDonType.Name = "cbxDonType";
-            this.cbxDonType.Size = new System.Drawing.Size(92, 21);
-            this.cbxDonType.TabIndex = 2;
-            // 
-            // cbxSpons
-            // 
-            this.cbxSpons.FormattingEnabled = true;
-            this.cbxSpons.Location = new System.Drawing.Point(325, 112);
-            this.cbxSpons.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbxSpons.Name = "cbxSpons";
-            this.cbxSpons.Size = new System.Drawing.Size(92, 21);
-            this.cbxSpons.TabIndex = 3;
+            this.dgvRecieve.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvRecieve.Location = new System.Drawing.Point(84, 280);
+            this.dgvRecieve.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvRecieve.Name = "dgvRecieve";
+            this.dgvRecieve.RowHeadersWidth = 51;
+            this.dgvRecieve.RowTemplate.Height = 24;
+            this.dgvRecieve.Size = new System.Drawing.Size(975, 219);
+            this.dgvRecieve.TabIndex = 1;
             // 
             // lblSponsorsR
             // 
             this.lblSponsorsR.AutoSize = true;
-            this.lblSponsorsR.Location = new System.Drawing.Point(258, 112);
-            this.lblSponsorsR.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblSponsorsR.Location = new System.Drawing.Point(91, 99);
             this.lblSponsorsR.Name = "lblSponsorsR";
-            this.lblSponsorsR.Size = new System.Drawing.Size(49, 13);
+            this.lblSponsorsR.Size = new System.Drawing.Size(61, 16);
             this.lblSponsorsR.TabIndex = 4;
             this.lblSponsorsR.Text = "Sponsor:";
             // 
             // lblQtyDon
             // 
             this.lblQtyDon.AutoSize = true;
-            this.lblQtyDon.Location = new System.Drawing.Point(454, 51);
-            this.lblQtyDon.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblQtyDon.Location = new System.Drawing.Point(91, 151);
             this.lblQtyDon.Name = "lblQtyDon";
-            this.lblQtyDon.Size = new System.Drawing.Size(98, 13);
+            this.lblQtyDon.Size = new System.Drawing.Size(120, 16);
             this.lblQtyDon.TabIndex = 5;
             this.lblQtyDon.Text = "Quantity Received:";
             // 
             // nudQtyDon
             // 
-            this.nudQtyDon.Location = new System.Drawing.Point(556, 49);
-            this.nudQtyDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudQtyDon.Location = new System.Drawing.Point(243, 149);
+            this.nudQtyDon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudQtyDon.Name = "nudQtyDon";
-            this.nudQtyDon.Size = new System.Drawing.Size(90, 20);
+            this.nudQtyDon.Size = new System.Drawing.Size(120, 22);
             this.nudQtyDon.TabIndex = 7;
             // 
             // btnReceivedD
             // 
-            this.btnReceivedD.Location = new System.Drawing.Point(543, 123);
-            this.btnReceivedD.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReceivedD.Location = new System.Drawing.Point(686, 215);
+            this.btnReceivedD.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnReceivedD.Name = "btnReceivedD";
-            this.btnReceivedD.Size = new System.Drawing.Size(103, 28);
+            this.btnReceivedD.Size = new System.Drawing.Size(137, 34);
             this.btnReceivedD.TabIndex = 8;
             this.btnReceivedD.Text = "Update Donations";
             this.btnReceivedD.UseVisualStyleBackColor = true;
+            this.btnReceivedD.Click += new System.EventHandler(this.btnReceivedD_Click);
+            // 
+            // txtType
+            // 
+            this.txtType.Location = new System.Drawing.Point(243, 37);
+            this.txtType.Name = "txtType";
+            this.txtType.Size = new System.Drawing.Size(100, 22);
+            this.txtType.TabIndex = 10;
+            // 
+            // txtSponsor
+            // 
+            this.txtSponsor.Location = new System.Drawing.Point(243, 93);
+            this.txtSponsor.Name = "txtSponsor";
+            this.txtSponsor.Size = new System.Drawing.Size(100, 22);
+            this.txtSponsor.TabIndex = 11;
+            // 
+            // dateTimePicker1
+            // 
+            this.dateTimePicker1.Location = new System.Drawing.Point(243, 209);
+            this.dateTimePicker1.Name = "dateTimePicker1";
+            this.dateTimePicker1.Size = new System.Drawing.Size(200, 22);
+            this.dateTimePicker1.TabIndex = 12;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(375, 163);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(81, 215);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(239, 13);
-            this.label1.TabIndex = 9;
-            this.label1.Text = "[Confirmation that donations have been received]";
+            this.label1.Size = new System.Drawing.Size(120, 16);
+            this.label1.TabIndex = 13;
+            this.label1.Text = "Quantity Received:";
             // 
             // frmReceiveDonations
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(901, 422);
+            this.ClientSize = new System.Drawing.Size(1201, 519);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.dateTimePicker1);
+            this.Controls.Add(this.txtSponsor);
+            this.Controls.Add(this.txtType);
             this.Controls.Add(this.btnReceivedD);
             this.Controls.Add(this.nudQtyDon);
             this.Controls.Add(this.lblQtyDon);
             this.Controls.Add(this.lblSponsorsR);
-            this.Controls.Add(this.cbxSpons);
-            this.Controls.Add(this.cbxDonType);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dgvRecieve);
             this.Controls.Add(this.lblDonationT);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "frmReceiveDonations";
             this.Text = "Receive Donations";
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecieve)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudQtyDon)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -155,13 +157,14 @@
         #endregion
 
         private System.Windows.Forms.Label lblDonationT;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.ComboBox cbxDonType;
-        private System.Windows.Forms.ComboBox cbxSpons;
+        private System.Windows.Forms.DataGridView dgvRecieve;
         private System.Windows.Forms.Label lblSponsorsR;
         private System.Windows.Forms.Label lblQtyDon;
         private System.Windows.Forms.NumericUpDown nudQtyDon;
         private System.Windows.Forms.Button btnReceivedD;
+        private System.Windows.Forms.TextBox txtType;
+        private System.Windows.Forms.TextBox txtSponsor;
+        private System.Windows.Forms.DateTimePicker dateTimePicker1;
         private System.Windows.Forms.Label label1;
     }
 }
