@@ -184,7 +184,7 @@
             this.lblReceiveDonationsLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblReceiveDonationsLabel.Location = new System.Drawing.Point(4, 554);
             this.lblReceiveDonationsLabel.Name = "lblReceiveDonationsLabel";
-            this.lblReceiveDonationsLabel.Size = new System.Drawing.Size(175, 25);
+            this.lblReceiveDonationsLabel.Size = new System.Drawing.Size(138, 20);
             this.lblReceiveDonationsLabel.TabIndex = 9;
             this.lblReceiveDonationsLabel.Text = "Receive Donations";
             // 
@@ -340,7 +340,6 @@
             this.pictureBigLogo.Size = new System.Drawing.Size(986, 689);
             this.pictureBigLogo.TabIndex = 5;
             this.pictureBigLogo.TabStop = false;
-            this.pictureBigLogo.Click += new System.EventHandler(this.pictureBigLogo_Click);
             // 
             // lblQuote
             // 

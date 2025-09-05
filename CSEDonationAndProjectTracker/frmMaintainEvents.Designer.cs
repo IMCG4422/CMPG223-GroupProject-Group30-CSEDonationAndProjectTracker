@@ -173,7 +173,7 @@
             this.tabControl1.Controls.Add(this.tbcAllocateVol);
             this.tabControl1.Controls.Add(this.tbcAllocateDon);
             this.tabControl1.Controls.Add(this.tbcRecordAtt);
-            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabControl1.Location = new System.Drawing.Point(0, 68);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabControl1.Name = "tabControl1";
@@ -184,11 +184,11 @@
             // tbcPage1
             // 
             this.tbcPage1.Controls.Add(this.panelCurrentEvents);
-            this.tbcPage1.Location = new System.Drawing.Point(4, 32);
+            this.tbcPage1.Location = new System.Drawing.Point(4, 30);
             this.tbcPage1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcPage1.Name = "tbcPage1";
             this.tbcPage1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbcPage1.Size = new System.Drawing.Size(1549, 785);
+            this.tbcPage1.Size = new System.Drawing.Size(1549, 787);
             this.tbcPage1.TabIndex = 0;
             this.tbcPage1.Text = "Current Events";
             this.tbcPage1.UseVisualStyleBackColor = true;
@@ -203,7 +203,7 @@
             this.panelCurrentEvents.Location = new System.Drawing.Point(3, 2);
             this.panelCurrentEvents.Margin = new System.Windows.Forms.Padding(4);
             this.panelCurrentEvents.Name = "panelCurrentEvents";
-            this.panelCurrentEvents.Size = new System.Drawing.Size(1543, 781);
+            this.panelCurrentEvents.Size = new System.Drawing.Size(1543, 783);
             this.panelCurrentEvents.TabIndex = 4;
             this.panelCurrentEvents.Paint += new System.Windows.Forms.PaintEventHandler(this.panelCurrentEvents_Paint);
             // 
@@ -259,11 +259,11 @@
             // 
             this.tbcPage2.Controls.Add(this.dgvAdd);
             this.tbcPage2.Controls.Add(this.panelAddNewEvent);
-            this.tbcPage2.Location = new System.Drawing.Point(4, 32);
+            this.tbcPage2.Location = new System.Drawing.Point(4, 30);
             this.tbcPage2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcPage2.Name = "tbcPage2";
             this.tbcPage2.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tbcPage2.Size = new System.Drawing.Size(1549, 785);
+            this.tbcPage2.Size = new System.Drawing.Size(1549, 787);
             this.tbcPage2.TabIndex = 1;
             this.tbcPage2.Text = "Add New Event";
             this.tbcPage2.UseVisualStyleBackColor = true;
@@ -288,7 +288,7 @@
             this.panelAddNewEvent.Location = new System.Drawing.Point(3, 2);
             this.panelAddNewEvent.Margin = new System.Windows.Forms.Padding(4);
             this.panelAddNewEvent.Name = "panelAddNewEvent";
-            this.panelAddNewEvent.Size = new System.Drawing.Size(1543, 781);
+            this.panelAddNewEvent.Size = new System.Drawing.Size(1543, 783);
             this.panelAddNewEvent.TabIndex = 9;
             this.panelAddNewEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAddNewEvent_Paint);
             // 
