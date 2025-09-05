@@ -17,6 +17,7 @@ namespace CSEDonationAndProjectTracker
     {
         //string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
         private readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+
         public frmMaintainDonationTypes()
         {
             InitializeComponent();

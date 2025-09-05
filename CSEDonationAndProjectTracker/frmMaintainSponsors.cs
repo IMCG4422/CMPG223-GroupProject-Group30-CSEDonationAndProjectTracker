@@ -111,7 +111,7 @@ namespace CSEDonationAndProjectTracker
                 //dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%'";
                 //dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' OR Sponsor_LastName LIKE '%{filterText}%'";
                 dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' OR FullName LIKE '%{filterText}%'";
-                dgvSponsors1.DataSource = dv;
+                dgvSponsors1.DataSource = dv; 
             }
 
 
