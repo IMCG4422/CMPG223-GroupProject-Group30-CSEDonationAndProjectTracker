@@ -28,75 +28,79 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tpgCurrentVol = new System.Windows.Forms.TabPage();
             this.panelCurrentVolunteers = new System.Windows.Forms.Panel();
             this.lblSearchVol = new System.Windows.Forms.Label();
             this.dgvShowCurrentV = new System.Windows.Forms.DataGridView();
             this.cbxSearchVolunteers = new System.Windows.Forms.ComboBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tpgAddVol = new System.Windows.Forms.TabPage();
             this.panelAddNewVolunteer = new System.Windows.Forms.Panel();
+            this.btnAdd = new System.Windows.Forms.PictureBox();
             this.txtNameAdd = new System.Windows.Forms.TextBox();
             this.lblName = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.lblSurname = new System.Windows.Forms.Label();
             this.txtEmailAdd = new System.Windows.Forms.TextBox();
             this.lblEmail = new System.Windows.Forms.Label();
             this.txtSurnameAdd = new System.Windows.Forms.TextBox();
             this.dgvAddV = new System.Windows.Forms.DataGridView();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.gbxAdd = new System.Windows.Forms.GroupBox();
             this.tpgUpdateVol = new System.Windows.Forms.TabPage();
             this.panelUpdateVolunteer = new System.Windows.Forms.Panel();
+            this.btnUpdate = new System.Windows.Forms.PictureBox();
             this.dgvUpdateV = new System.Windows.Forms.DataGridView();
             this.lblNameSearch = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.lblSurnameS = new System.Windows.Forms.Label();
             this.cbxVEmail = new System.Windows.Forms.ComboBox();
             this.lblEmailS = new System.Windows.Forms.Label();
             this.cbxVSurname = new System.Windows.Forms.ComboBox();
             this.cbxVName = new System.Windows.Forms.ComboBox();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
+            this.gbxUpdate = new System.Windows.Forms.GroupBox();
             this.tpgDeleteVol = new System.Windows.Forms.TabPage();
             this.dgvDeleteV = new System.Windows.Forms.DataGridView();
             this.panelDeleteVolunteer = new System.Windows.Forms.Panel();
-            this.cbxVDelete = new System.Windows.Forms.ComboBox();
-            this.lblOutputD = new System.Windows.Forms.Label();
+            this.btnDelete = new System.Windows.Forms.PictureBox();
             this.lblNameD = new System.Windows.Forms.Label();
+            this.gbxDelete = new System.Windows.Forms.GroupBox();
+            this.cbxVDelete = new System.Windows.Forms.ComboBox();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panelTop = new System.Windows.Forms.Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.lblHeading = new System.Windows.Forms.Label();
             this.panelContainsMinimiseControls = new System.Windows.Forms.Panel();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnMaximise = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnAdd = new System.Windows.Forms.PictureBox();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.btnUpdate = new System.Windows.Forms.PictureBox();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.btnDelete = new System.Windows.Forms.PictureBox();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.tabControl1.SuspendLayout();
             this.tpgCurrentVol.SuspendLayout();
             this.panelCurrentVolunteers.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvShowCurrentV)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tpgAddVol.SuspendLayout();
             this.panelAddNewVolunteer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnAdd)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAddV)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.tpgUpdateVol.SuspendLayout();
             this.panelUpdateVolunteer.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
+            this.gbxUpdate.SuspendLayout();
             this.tpgDeleteVol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeleteV)).BeginInit();
             this.panelDeleteVolunteer.SuspendLayout();
-            this.panelTop.SuspendLayout();
-            this.panelContainsMinimiseControls.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnAdd)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).BeginInit();
+            this.gbxDelete.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
+            this.panelTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.panelContainsMinimiseControls.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -117,11 +121,11 @@
             // tpgCurrentVol
             // 
             this.tpgCurrentVol.Controls.Add(this.panelCurrentVolunteers);
-            this.tpgCurrentVol.Location = new System.Drawing.Point(4, 28);
+            this.tpgCurrentVol.Location = new System.Drawing.Point(4, 32);
             this.tpgCurrentVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tpgCurrentVol.Name = "tpgCurrentVol";
             this.tpgCurrentVol.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tpgCurrentVol.Size = new System.Drawing.Size(1176, 682);
+            this.tpgCurrentVol.Size = new System.Drawing.Size(1176, 678);
             this.tpgCurrentVol.TabIndex = 0;
             this.tpgCurrentVol.Text = "Current Volunteers";
             this.tpgCurrentVol.UseVisualStyleBackColor = true;
@@ -136,7 +140,7 @@
             this.panelCurrentVolunteers.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCurrentVolunteers.Location = new System.Drawing.Point(3, 2);
             this.panelCurrentVolunteers.Name = "panelCurrentVolunteers";
-            this.panelCurrentVolunteers.Size = new System.Drawing.Size(1170, 678);
+            this.panelCurrentVolunteers.Size = new System.Drawing.Size(1170, 674);
             this.panelCurrentVolunteers.TabIndex = 3;
             this.panelCurrentVolunteers.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
@@ -148,12 +152,17 @@
             this.lblSearchVol.ForeColor = System.Drawing.Color.White;
             this.lblSearchVol.Location = new System.Drawing.Point(54, 79);
             this.lblSearchVol.Name = "lblSearchVol";
-            this.lblSearchVol.Size = new System.Drawing.Size(253, 37);
+            this.lblSearchVol.Size = new System.Drawing.Size(308, 45);
             this.lblSearchVol.TabIndex = 1;
             this.lblSearchVol.Text = "Search Volunteers:";
             // 
             // dgvShowCurrentV
             // 
+            this.dgvShowCurrentV.AllowUserToAddRows = false;
+            this.dgvShowCurrentV.AllowUserToDeleteRows = false;
+            this.dgvShowCurrentV.AllowUserToResizeColumns = false;
+            this.dgvShowCurrentV.AllowUserToResizeRows = false;
+            this.dgvShowCurrentV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrentV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvShowCurrentV.Location = new System.Drawing.Point(61, 307);
             this.dgvShowCurrentV.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -168,20 +177,31 @@
             // 
             this.cbxSearchVolunteers.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxSearchVolunteers.FormattingEnabled = true;
-            this.cbxSearchVolunteers.Location = new System.Drawing.Point(376, 89);
+            this.cbxSearchVolunteers.Location = new System.Drawing.Point(369, 88);
             this.cbxSearchVolunteers.Margin = new System.Windows.Forms.Padding(4);
             this.cbxSearchVolunteers.Name = "cbxSearchVolunteers";
-            this.cbxSearchVolunteers.Size = new System.Drawing.Size(249, 29);
+            this.cbxSearchVolunteers.Size = new System.Drawing.Size(208, 36);
             this.cbxSearchVolunteers.TabIndex = 2;
+            this.toolTip1.SetToolTip(this.cbxSearchVolunteers, "Enter volunteer name to search");
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox1.Location = new System.Drawing.Point(655, -34);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(613, 449);
+            this.pictureBox1.TabIndex = 3;
+            this.pictureBox1.TabStop = false;
             // 
             // tpgAddVol
             // 
             this.tpgAddVol.Controls.Add(this.panelAddNewVolunteer);
-            this.tpgAddVol.Location = new System.Drawing.Point(4, 28);
+            this.tpgAddVol.Location = new System.Drawing.Point(4, 32);
             this.tpgAddVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tpgAddVol.Name = "tpgAddVol";
             this.tpgAddVol.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.tpgAddVol.Size = new System.Drawing.Size(1176, 682);
+            this.tpgAddVol.Size = new System.Drawing.Size(1176, 678);
             this.tpgAddVol.TabIndex = 1;
             this.tpgAddVol.Text = "Add New Volunteer";
             this.tpgAddVol.UseVisualStyleBackColor = true;
@@ -192,19 +212,31 @@
             this.panelAddNewVolunteer.Controls.Add(this.btnAdd);
             this.panelAddNewVolunteer.Controls.Add(this.txtNameAdd);
             this.panelAddNewVolunteer.Controls.Add(this.lblName);
-            this.panelAddNewVolunteer.Controls.Add(this.label2);
             this.panelAddNewVolunteer.Controls.Add(this.lblSurname);
             this.panelAddNewVolunteer.Controls.Add(this.txtEmailAdd);
             this.panelAddNewVolunteer.Controls.Add(this.lblEmail);
             this.panelAddNewVolunteer.Controls.Add(this.txtSurnameAdd);
             this.panelAddNewVolunteer.Controls.Add(this.dgvAddV);
             this.panelAddNewVolunteer.Controls.Add(this.pictureBox3);
+            this.panelAddNewVolunteer.Controls.Add(this.gbxAdd);
             this.panelAddNewVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAddNewVolunteer.Location = new System.Drawing.Point(3, 2);
             this.panelAddNewVolunteer.Name = "panelAddNewVolunteer";
-            this.panelAddNewVolunteer.Size = new System.Drawing.Size(1170, 678);
+            this.panelAddNewVolunteer.Size = new System.Drawing.Size(1170, 674);
             this.panelAddNewVolunteer.TabIndex = 9;
             this.panelAddNewVolunteer.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAddNewVolunteer_Paint);
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
+            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAdd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.btnAdd.Location = new System.Drawing.Point(65, 186);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(156, 100);
+            this.btnAdd.TabIndex = 17;
+            this.btnAdd.TabStop = false;
+            this.btnAdd.Click += new System.EventHandler(this.pictureBox6_Click_2);
             // 
             // txtNameAdd
             // 
@@ -212,8 +244,9 @@
             this.txtNameAdd.Location = new System.Drawing.Point(308, 37);
             this.txtNameAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtNameAdd.Name = "txtNameAdd";
-            this.txtNameAdd.Size = new System.Drawing.Size(220, 29);
+            this.txtNameAdd.Size = new System.Drawing.Size(220, 34);
             this.txtNameAdd.TabIndex = 4;
+            this.toolTip1.SetToolTip(this.txtNameAdd, "Please enter name to add");
             // 
             // lblName
             // 
@@ -222,20 +255,9 @@
             this.lblName.ForeColor = System.Drawing.Color.White;
             this.lblName.Location = new System.Drawing.Point(54, 25);
             this.lblName.Name = "lblName";
-            this.lblName.Size = new System.Drawing.Size(100, 37);
+            this.lblName.Size = new System.Drawing.Size(121, 45);
             this.lblName.TabIndex = 0;
             this.lblName.Text = "Name:";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(59, 289);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(254, 19);
-            this.label2.TabIndex = 7;
-            this.label2.Text = "[Confirm that name has been added]";
             // 
             // lblSurname
             // 
@@ -244,7 +266,7 @@
             this.lblSurname.ForeColor = System.Drawing.Color.White;
             this.lblSurname.Location = new System.Drawing.Point(54, 79);
             this.lblSurname.Name = "lblSurname";
-            this.lblSurname.Size = new System.Drawing.Size(137, 37);
+            this.lblSurname.Size = new System.Drawing.Size(167, 45);
             this.lblSurname.TabIndex = 1;
             this.lblSurname.Text = "Surname:";
             // 
@@ -254,8 +276,9 @@
             this.txtEmailAdd.Location = new System.Drawing.Point(308, 144);
             this.txtEmailAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtEmailAdd.Name = "txtEmailAdd";
-            this.txtEmailAdd.Size = new System.Drawing.Size(220, 29);
+            this.txtEmailAdd.Size = new System.Drawing.Size(220, 34);
             this.txtEmailAdd.TabIndex = 6;
+            this.toolTip1.SetToolTip(this.txtEmailAdd, "Fill in email to add");
             // 
             // lblEmail
             // 
@@ -264,7 +287,7 @@
             this.lblEmail.ForeColor = System.Drawing.Color.White;
             this.lblEmail.Location = new System.Drawing.Point(54, 134);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(94, 37);
+            this.lblEmail.Size = new System.Drawing.Size(113, 45);
             this.lblEmail.TabIndex = 2;
             this.lblEmail.Text = "Email:";
             // 
@@ -274,11 +297,17 @@
             this.txtSurnameAdd.Location = new System.Drawing.Point(308, 89);
             this.txtSurnameAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtSurnameAdd.Name = "txtSurnameAdd";
-            this.txtSurnameAdd.Size = new System.Drawing.Size(220, 29);
+            this.txtSurnameAdd.Size = new System.Drawing.Size(220, 34);
             this.txtSurnameAdd.TabIndex = 5;
+            this.toolTip1.SetToolTip(this.txtSurnameAdd, "Please enter surname to add");
             // 
             // dgvAddV
             // 
+            this.dgvAddV.AllowUserToAddRows = false;
+            this.dgvAddV.AllowUserToDeleteRows = false;
+            this.dgvAddV.AllowUserToResizeColumns = false;
+            this.dgvAddV.AllowUserToResizeRows = false;
+            this.dgvAddV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAddV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAddV.Location = new System.Drawing.Point(62, 314);
             this.dgvAddV.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -288,13 +317,32 @@
             this.dgvAddV.Size = new System.Drawing.Size(1021, 242);
             this.dgvAddV.TabIndex = 3;
             // 
+            // pictureBox3
+            // 
+            this.pictureBox3.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
+            this.pictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox3.Location = new System.Drawing.Point(655, -34);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(613, 449);
+            this.pictureBox3.TabIndex = 9;
+            this.pictureBox3.TabStop = false;
+            // 
+            // gbxAdd
+            // 
+            this.gbxAdd.Location = new System.Drawing.Point(6, 4);
+            this.gbxAdd.Name = "gbxAdd";
+            this.gbxAdd.Size = new System.Drawing.Size(643, 305);
+            this.gbxAdd.TabIndex = 18;
+            this.gbxAdd.TabStop = false;
+            this.gbxAdd.Text = "groupBox1";
+            // 
             // tpgUpdateVol
             // 
             this.tpgUpdateVol.Controls.Add(this.panelUpdateVolunteer);
-            this.tpgUpdateVol.Location = new System.Drawing.Point(4, 28);
+            this.tpgUpdateVol.Location = new System.Drawing.Point(4, 32);
             this.tpgUpdateVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tpgUpdateVol.Name = "tpgUpdateVol";
-            this.tpgUpdateVol.Size = new System.Drawing.Size(1176, 682);
+            this.tpgUpdateVol.Size = new System.Drawing.Size(1176, 678);
             this.tpgUpdateVol.TabIndex = 2;
             this.tpgUpdateVol.Text = "Update Volunteers";
             this.tpgUpdateVol.UseVisualStyleBackColor = true;
@@ -306,23 +354,37 @@
             this.panelUpdateVolunteer.Controls.Add(this.btnUpdate);
             this.panelUpdateVolunteer.Controls.Add(this.dgvUpdateV);
             this.panelUpdateVolunteer.Controls.Add(this.lblNameSearch);
-            this.panelUpdateVolunteer.Controls.Add(this.label1);
             this.panelUpdateVolunteer.Controls.Add(this.lblSurnameS);
-            this.panelUpdateVolunteer.Controls.Add(this.cbxVEmail);
             this.panelUpdateVolunteer.Controls.Add(this.lblEmailS);
-            this.panelUpdateVolunteer.Controls.Add(this.cbxVSurname);
-            this.panelUpdateVolunteer.Controls.Add(this.cbxVName);
             this.panelUpdateVolunteer.Controls.Add(this.pictureBox4);
+            this.panelUpdateVolunteer.Controls.Add(this.gbxUpdate);
             this.panelUpdateVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelUpdateVolunteer.ForeColor = System.Drawing.SystemColors.ControlText;
             this.panelUpdateVolunteer.Location = new System.Drawing.Point(0, 0);
             this.panelUpdateVolunteer.Name = "panelUpdateVolunteer";
-            this.panelUpdateVolunteer.Size = new System.Drawing.Size(1176, 682);
+            this.panelUpdateVolunteer.Size = new System.Drawing.Size(1176, 678);
             this.panelUpdateVolunteer.TabIndex = 15;
             this.panelUpdateVolunteer.Paint += new System.Windows.Forms.PaintEventHandler(this.panelUpdateVolunteer_Paint);
             // 
+            // btnUpdate
+            // 
+            this.btnUpdate.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.UpdateGreyScale;
+            this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnUpdate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.btnUpdate.Location = new System.Drawing.Point(62, 182);
+            this.btnUpdate.Name = "btnUpdate";
+            this.btnUpdate.Size = new System.Drawing.Size(156, 100);
+            this.btnUpdate.TabIndex = 16;
+            this.btnUpdate.TabStop = false;
+            this.btnUpdate.Click += new System.EventHandler(this.pictureBox6_Click_1);
+            // 
             // dgvUpdateV
             // 
+            this.dgvUpdateV.AllowUserToAddRows = false;
+            this.dgvUpdateV.AllowUserToDeleteRows = false;
+            this.dgvUpdateV.AllowUserToResizeColumns = false;
+            this.dgvUpdateV.AllowUserToResizeRows = false;
+            this.dgvUpdateV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdateV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUpdateV.Location = new System.Drawing.Point(61, 307);
             this.dgvUpdateV.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -341,20 +403,9 @@
             this.lblNameSearch.ForeColor = System.Drawing.Color.White;
             this.lblNameSearch.Location = new System.Drawing.Point(54, 25);
             this.lblNameSearch.Name = "lblNameSearch";
-            this.lblNameSearch.Size = new System.Drawing.Size(232, 37);
+            this.lblNameSearch.Size = new System.Drawing.Size(281, 45);
             this.lblNameSearch.TabIndex = 4;
             this.lblNameSearch.Text = "Volunteer Name:";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(62, 289);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(267, 19);
-            this.label1.TabIndex = 13;
-            this.label1.Text = "[Confirm that name has been updated]";
             // 
             // lblSurnameS
             // 
@@ -363,7 +414,7 @@
             this.lblSurnameS.ForeColor = System.Drawing.Color.White;
             this.lblSurnameS.Location = new System.Drawing.Point(54, 79);
             this.lblSurnameS.Name = "lblSurnameS";
-            this.lblSurnameS.Size = new System.Drawing.Size(269, 37);
+            this.lblSurnameS.Size = new System.Drawing.Size(327, 45);
             this.lblSurnameS.TabIndex = 5;
             this.lblSurnameS.Text = "Volunteer Surname:";
             // 
@@ -371,11 +422,12 @@
             // 
             this.cbxVEmail.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVEmail.FormattingEnabled = true;
-            this.cbxVEmail.Location = new System.Drawing.Point(444, 144);
+            this.cbxVEmail.Location = new System.Drawing.Point(376, 134);
             this.cbxVEmail.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVEmail.Name = "cbxVEmail";
-            this.cbxVEmail.Size = new System.Drawing.Size(227, 29);
+            this.cbxVEmail.Size = new System.Drawing.Size(227, 36);
             this.cbxVEmail.TabIndex = 12;
+            this.toolTip1.SetToolTip(this.cbxVEmail, "Enter volunteer email to update");
             // 
             // lblEmailS
             // 
@@ -384,7 +436,7 @@
             this.lblEmailS.ForeColor = System.Drawing.Color.White;
             this.lblEmailS.Location = new System.Drawing.Point(54, 134);
             this.lblEmailS.Name = "lblEmailS";
-            this.lblEmailS.Size = new System.Drawing.Size(94, 37);
+            this.lblEmailS.Size = new System.Drawing.Size(113, 45);
             this.lblEmailS.TabIndex = 7;
             this.lblEmailS.Text = "Email:";
             // 
@@ -392,39 +444,68 @@
             // 
             this.cbxVSurname.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVSurname.FormattingEnabled = true;
-            this.cbxVSurname.Location = new System.Drawing.Point(444, 89);
+            this.cbxVSurname.Location = new System.Drawing.Point(376, 80);
             this.cbxVSurname.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVSurname.Name = "cbxVSurname";
-            this.cbxVSurname.Size = new System.Drawing.Size(227, 29);
+            this.cbxVSurname.Size = new System.Drawing.Size(227, 36);
             this.cbxVSurname.TabIndex = 11;
+            this.toolTip1.SetToolTip(this.cbxVSurname, "Enter volunteer surname to update");
             // 
             // cbxVName
             // 
             this.cbxVName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVName.FormattingEnabled = true;
-            this.cbxVName.Location = new System.Drawing.Point(444, 35);
+            this.cbxVName.Location = new System.Drawing.Point(376, 26);
             this.cbxVName.Margin = new System.Windows.Forms.Padding(4);
             this.cbxVName.Name = "cbxVName";
-            this.cbxVName.Size = new System.Drawing.Size(227, 29);
+            this.cbxVName.Size = new System.Drawing.Size(227, 36);
             this.cbxVName.TabIndex = 10;
+            this.toolTip1.SetToolTip(this.cbxVName, "Enter volunteer name to update");
             this.cbxVName.SelectedIndexChanged += new System.EventHandler(this.cbxVName_SelectedIndexChanged);
             this.cbxVName.TextChanged += new System.EventHandler(this.cbxVName_TextChanged);
+            // 
+            // pictureBox4
+            // 
+            this.pictureBox4.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
+            this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox4.Location = new System.Drawing.Point(655, -34);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(613, 449);
+            this.pictureBox4.TabIndex = 15;
+            this.pictureBox4.TabStop = false;
+            // 
+            // gbxUpdate
+            // 
+            this.gbxUpdate.Controls.Add(this.cbxVName);
+            this.gbxUpdate.Controls.Add(this.cbxVSurname);
+            this.gbxUpdate.Controls.Add(this.cbxVEmail);
+            this.gbxUpdate.Location = new System.Drawing.Point(12, 9);
+            this.gbxUpdate.Name = "gbxUpdate";
+            this.gbxUpdate.Size = new System.Drawing.Size(637, 293);
+            this.gbxUpdate.TabIndex = 17;
+            this.gbxUpdate.TabStop = false;
+            this.gbxUpdate.Text = "groupBox1";
             // 
             // tpgDeleteVol
             // 
             this.tpgDeleteVol.BackColor = System.Drawing.Color.Transparent;
             this.tpgDeleteVol.Controls.Add(this.dgvDeleteV);
             this.tpgDeleteVol.Controls.Add(this.panelDeleteVolunteer);
-            this.tpgDeleteVol.Location = new System.Drawing.Point(4, 28);
+            this.tpgDeleteVol.Location = new System.Drawing.Point(4, 32);
             this.tpgDeleteVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tpgDeleteVol.Name = "tpgDeleteVol";
-            this.tpgDeleteVol.Size = new System.Drawing.Size(1176, 682);
+            this.tpgDeleteVol.Size = new System.Drawing.Size(1176, 678);
             this.tpgDeleteVol.TabIndex = 3;
             this.tpgDeleteVol.Text = "Delete Volunteers";
             this.tpgDeleteVol.Click += new System.EventHandler(this.tpgDeleteVol_Click);
             // 
             // dgvDeleteV
             // 
+            this.dgvDeleteV.AllowUserToAddRows = false;
+            this.dgvDeleteV.AllowUserToDeleteRows = false;
+            this.dgvDeleteV.AllowUserToResizeColumns = false;
+            this.dgvDeleteV.AllowUserToResizeRows = false;
+            this.dgvDeleteV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDeleteV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDeleteV.Location = new System.Drawing.Point(61, 307);
             this.dgvDeleteV.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -438,40 +519,28 @@
             // panelDeleteVolunteer
             // 
             this.panelDeleteVolunteer.BackColor = System.Drawing.Color.Transparent;
-            this.panelDeleteVolunteer.Controls.Add(this.cbxVDelete);
             this.panelDeleteVolunteer.Controls.Add(this.btnDelete);
-            this.panelDeleteVolunteer.Controls.Add(this.pictureBox5);
-            this.panelDeleteVolunteer.Controls.Add(this.lblOutputD);
             this.panelDeleteVolunteer.Controls.Add(this.lblNameD);
+            this.panelDeleteVolunteer.Controls.Add(this.gbxDelete);
+            this.panelDeleteVolunteer.Controls.Add(this.pictureBox5);
             this.panelDeleteVolunteer.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDeleteVolunteer.Location = new System.Drawing.Point(0, 0);
             this.panelDeleteVolunteer.Name = "panelDeleteVolunteer";
-            this.panelDeleteVolunteer.Size = new System.Drawing.Size(1176, 682);
+            this.panelDeleteVolunteer.Size = new System.Drawing.Size(1176, 678);
             this.panelDeleteVolunteer.TabIndex = 6;
             this.panelDeleteVolunteer.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDeleteVolunteer_Paint);
             // 
-            // cbxVDelete
+            // btnDelete
             // 
-            this.cbxVDelete.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxVDelete.FormattingEnabled = true;
-            this.cbxVDelete.Location = new System.Drawing.Point(452, 89);
-            this.cbxVDelete.Margin = new System.Windows.Forms.Padding(4);
-            this.cbxVDelete.Name = "cbxVDelete";
-            this.cbxVDelete.Size = new System.Drawing.Size(252, 29);
-            this.cbxVDelete.TabIndex = 3;
-            this.cbxVDelete.SelectedIndexChanged += new System.EventHandler(this.cbxVDelete_SelectedIndexChanged);
-            this.cbxVDelete.TextChanged += new System.EventHandler(this.cbxVDelete_TextChanged);
-            // 
-            // lblOutputD
-            // 
-            this.lblOutputD.AutoSize = true;
-            this.lblOutputD.ForeColor = System.Drawing.Color.White;
-            this.lblOutputD.Location = new System.Drawing.Point(62, 289);
-            this.lblOutputD.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblOutputD.Name = "lblOutputD";
-            this.lblOutputD.Size = new System.Drawing.Size(262, 19);
-            this.lblOutputD.TabIndex = 4;
-            this.lblOutputD.Text = "[Confirm that name has been deleted]";
+            this.btnDelete.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.btnDelete.Location = new System.Drawing.Point(61, 186);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(156, 100);
+            this.btnDelete.TabIndex = 7;
+            this.btnDelete.TabStop = false;
+            this.btnDelete.Click += new System.EventHandler(this.pictureBox6_Click);
             // 
             // lblNameD
             // 
@@ -480,9 +549,42 @@
             this.lblNameD.ForeColor = System.Drawing.Color.White;
             this.lblNameD.Location = new System.Drawing.Point(54, 79);
             this.lblNameD.Name = "lblNameD";
-            this.lblNameD.Size = new System.Drawing.Size(318, 37);
+            this.lblNameD.Size = new System.Drawing.Size(385, 45);
             this.lblNameD.TabIndex = 2;
             this.lblNameD.Text = "Search Name to Delete:";
+            // 
+            // gbxDelete
+            // 
+            this.gbxDelete.Controls.Add(this.cbxVDelete);
+            this.gbxDelete.Location = new System.Drawing.Point(3, 15);
+            this.gbxDelete.Name = "gbxDelete";
+            this.gbxDelete.Size = new System.Drawing.Size(695, 271);
+            this.gbxDelete.TabIndex = 8;
+            this.gbxDelete.TabStop = false;
+            this.gbxDelete.Text = "groupBox1";
+            // 
+            // cbxVDelete
+            // 
+            this.cbxVDelete.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxVDelete.FormattingEnabled = true;
+            this.cbxVDelete.Location = new System.Drawing.Point(443, 73);
+            this.cbxVDelete.Margin = new System.Windows.Forms.Padding(4);
+            this.cbxVDelete.Name = "cbxVDelete";
+            this.cbxVDelete.Size = new System.Drawing.Size(237, 36);
+            this.cbxVDelete.TabIndex = 3;
+            this.toolTip1.SetToolTip(this.cbxVDelete, "Enter volunteer name to delete");
+            this.cbxVDelete.SelectedIndexChanged += new System.EventHandler(this.cbxVDelete_SelectedIndexChanged);
+            this.cbxVDelete.TextChanged += new System.EventHandler(this.cbxVDelete_TextChanged);
+            // 
+            // pictureBox5
+            // 
+            this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
+            this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox5.Location = new System.Drawing.Point(655, -34);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(613, 449);
+            this.pictureBox5.TabIndex = 6;
+            this.pictureBox5.TabStop = false;
             // 
             // panelTop
             // 
@@ -498,6 +600,16 @@
             this.panelTop.Size = new System.Drawing.Size(1184, 51);
             this.panelTop.TabIndex = 1;
             // 
+            // pictureBox2
+            // 
+            this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
+            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox2.Location = new System.Drawing.Point(12, 3);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(42, 42);
+            this.pictureBox2.TabIndex = 2;
+            this.pictureBox2.TabStop = false;
+            // 
             // lblHeading
             // 
             this.lblHeading.AutoSize = true;
@@ -505,7 +617,7 @@
             this.lblHeading.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.lblHeading.Location = new System.Drawing.Point(60, -4);
             this.lblHeading.Name = "lblHeading";
-            this.lblHeading.Size = new System.Drawing.Size(179, 45);
+            this.lblHeading.Size = new System.Drawing.Size(224, 54);
             this.lblHeading.TabIndex = 1;
             this.lblHeading.Text = "Volunteers";
             // 
@@ -519,16 +631,6 @@
             this.panelContainsMinimiseControls.Name = "panelContainsMinimiseControls";
             this.panelContainsMinimiseControls.Size = new System.Drawing.Size(127, 49);
             this.panelContainsMinimiseControls.TabIndex = 0;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
-            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox2.Location = new System.Drawing.Point(12, 3);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(42, 42);
-            this.pictureBox2.TabIndex = 2;
-            this.pictureBox2.TabStop = false;
             // 
             // btnClose
             // 
@@ -566,82 +668,6 @@
             this.btnMinimise.UseVisualStyleBackColor = true;
             this.btnMinimise.Click += new System.EventHandler(this.btnMinimise_Click);
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Location = new System.Drawing.Point(655, -34);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(613, 449);
-            this.pictureBox1.TabIndex = 3;
-            this.pictureBox1.TabStop = false;
-            // 
-            // btnAdd
-            // 
-            this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
-            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAdd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.btnAdd.Location = new System.Drawing.Point(65, 186);
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(156, 100);
-            this.btnAdd.TabIndex = 17;
-            this.btnAdd.TabStop = false;
-            this.btnAdd.Click += new System.EventHandler(this.pictureBox6_Click_2);
-            // 
-            // pictureBox3
-            // 
-            this.pictureBox3.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
-            this.pictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox3.Location = new System.Drawing.Point(655, -34);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(613, 449);
-            this.pictureBox3.TabIndex = 9;
-            this.pictureBox3.TabStop = false;
-            // 
-            // btnUpdate
-            // 
-            this.btnUpdate.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.UpdateGreyScale;
-            this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnUpdate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.btnUpdate.Location = new System.Drawing.Point(62, 182);
-            this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(156, 100);
-            this.btnUpdate.TabIndex = 16;
-            this.btnUpdate.TabStop = false;
-            this.btnUpdate.Click += new System.EventHandler(this.pictureBox6_Click_1);
-            // 
-            // pictureBox4
-            // 
-            this.pictureBox4.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
-            this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox4.Location = new System.Drawing.Point(655, -34);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(613, 449);
-            this.pictureBox4.TabIndex = 15;
-            this.pictureBox4.TabStop = false;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.btnDelete.Location = new System.Drawing.Point(61, 186);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(156, 100);
-            this.btnDelete.TabIndex = 7;
-            this.btnDelete.TabStop = false;
-            this.btnDelete.Click += new System.EventHandler(this.pictureBox6_Click);
-            // 
-            // pictureBox5
-            // 
-            this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.VolunteersGreyScale;
-            this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox5.Location = new System.Drawing.Point(655, -34);
-            this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(613, 449);
-            this.pictureBox5.TabIndex = 6;
-            this.pictureBox5.TabStop = false;
-            // 
             // frmMaintainVolunteers
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
@@ -659,29 +685,31 @@
             this.panelCurrentVolunteers.ResumeLayout(false);
             this.panelCurrentVolunteers.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvShowCurrentV)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tpgAddVol.ResumeLayout(false);
             this.panelAddNewVolunteer.ResumeLayout(false);
             this.panelAddNewVolunteer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnAdd)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAddV)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.tpgUpdateVol.ResumeLayout(false);
             this.panelUpdateVolunteer.ResumeLayout(false);
             this.panelUpdateVolunteer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdateV)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
+            this.gbxUpdate.ResumeLayout(false);
             this.tpgDeleteVol.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvDeleteV)).EndInit();
             this.panelDeleteVolunteer.ResumeLayout(false);
             this.panelDeleteVolunteer.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).EndInit();
+            this.gbxDelete.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
-            this.panelContainsMinimiseControls.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnAdd)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
+            this.panelContainsMinimiseControls.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -711,10 +739,7 @@
         private System.Windows.Forms.ComboBox cbxSearchVolunteers;
         private System.Windows.Forms.ComboBox cbxVName;
         private System.Windows.Forms.ComboBox cbxVSurname;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbxVEmail;
-        private System.Windows.Forms.Label lblOutputD;
         private System.Windows.Forms.ComboBox cbxVDelete;
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.PictureBox pictureBox2;
@@ -734,5 +759,9 @@
         private System.Windows.Forms.PictureBox btnDelete;
         private System.Windows.Forms.PictureBox btnUpdate;
         private System.Windows.Forms.PictureBox btnAdd;
+        private System.Windows.Forms.GroupBox gbxAdd;
+        private System.Windows.Forms.GroupBox gbxUpdate;
+        private System.Windows.Forms.GroupBox gbxDelete;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }
