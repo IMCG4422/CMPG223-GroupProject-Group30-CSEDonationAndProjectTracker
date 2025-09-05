@@ -419,5 +419,20 @@ namespace CSEDonationAndProjectTracker
                 e.ToolTipText = string.Empty;
             }
         }
+
+        private void txtAddType_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtUpSearch_TextChanged_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtDelSearch_TextChanged_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }
