@@ -14,11 +14,23 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainDonationTypes : Form
     {
-        //string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
-        string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+        string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
+        private ToolTip toolTip = new ToolTip();
+
         public frmMaintainDonationTypes()
         {
             InitializeComponent();
+            implementToolTips();
+
+            // Enable tooltips for DataGridViews
+            dgvView.CellToolTipTextNeeded += dgv_CellToolTipTextNeeded;
+            dgvUpdate.CellToolTipTextNeeded += dgv_CellToolTipTextNeeded;
+            dgvDelete.CellToolTipTextNeeded += dgv_CellToolTipTextNeeded;
+
+            // Set the property to enable custom tooltips
+            dgvView.ShowCellToolTips = true;
+            dgvUpdate.ShowCellToolTips = true;
+            dgvDelete.ShowCellToolTips = true;
         }
 
         private void groupBox2_Enter(object sender, EventArgs e)
@@ -47,6 +59,7 @@ namespace CSEDonationAndProjectTracker
                 da.Fill(dt);
 
                 dgvView.DataSource = dt;
+                dgvAdd.DataSource = dt;
                 dgvDelete.DataSource = dt;
                 dgvUpdate.DataSource = dt;
             }
@@ -54,16 +67,17 @@ namespace CSEDonationAndProjectTracker
 
         private void btnAdd_Click(object sender, EventArgs e)//Adds new donation type
         {
-            string newName = cbxAddType.Text.Trim();
-            if (cbxAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
-            {
-                MessageBox.Show("Please enter a new donation type and description");
+            string newName = txtAddType.Text.Trim();
+            if (txtAddType.Text == "" || txtAddDescription.Text == "")//Ensures box fields are filled
+            { 
+                // With this corrected line:
+                MessageBox.Show("Please enter a new donation type and description", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (TypeAlreadyExists(newName))
+            if (TypeAlreadyExists(newName))//Implements check for existing type
             {
-                MessageBox.Show("This type already exists.");
+                MessageBox.Show("This type already exists", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
          
@@ -74,7 +88,7 @@ namespace CSEDonationAndProjectTracker
                 using (SqlCommand cmd = new SqlCommand("usp_AddDonationType", con))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@typeName", cbxAddType.Text.Trim());
+                    cmd.Parameters.AddWithValue("@typeName", txtAddType.Text.Trim());
                     cmd.Parameters.AddWithValue("@typeDescription", txtAddDescription.Text.Trim());
 
                     con.Open();
@@ -89,8 +103,8 @@ namespace CSEDonationAndProjectTracker
                     da.Fill(dt);
                     dgvAdd.DataSource = dt;
                 }
-                lblConfirmation.Text = "New Donation Type: " + cbxAddType.Text + " Added";
-                lblConfirmation.Visible = true;
+                MessageBox.Show("New donation type: "+ txtAddType.Text+" added successfully.","SUCCESSFUL",MessageBoxButtons.OK,MessageBoxIcon.Asterisk);
+                //MessageBoxIcon.Exclamation;
 
                 LoadGrid();//Ensures other grids have new type
             }
@@ -135,9 +149,6 @@ namespace CSEDonationAndProjectTracker
                     }
 
                     LoadGrid();//Ensures other grids have new type
-
-                    cbxDelType.Text = "";
-                    cbxDelType.Focus();
 
                 }
                 catch (SqlException ex)
@@ -315,7 +326,7 @@ namespace CSEDonationAndProjectTracker
         private void dgvDelete_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;               // header row
-            DataGridViewRow row = dgvUpdate.Rows[e.RowIndex];
+            DataGridViewRow row = dgvDelete.Rows[e.RowIndex];
 
             int id = Convert.ToInt32(row.Cells["Type_ID"].Value);
             string type = row.Cells["Type_Name"].Value.ToString();
@@ -329,15 +340,82 @@ namespace CSEDonationAndProjectTracker
             txtDelDescription.Text = desc;
         }
 
-        private bool TypeAlreadyExists(string name)
+        private bool TypeAlreadyExists(string name)//Checks if donation type already exists in db
         {
             using (SqlConnection con = new SqlConnection(conStr))
             using (SqlCommand cmd = new SqlCommand(
-                "SELECT COUNT(*) FROM DONATION_TYPE WHERE Type_Name = '@Type_Name'", con))
+                "SELECT COUNT(*) FROM DONATION_TYPE WHERE Type_name = @Type_name", con))
             {
                 cmd.Parameters.AddWithValue("@Type_name", name.Trim());
                 con.Open();
                 return (int)cmd.ExecuteScalar() > 0;
+            }
+        }
+
+        private void txtDelSearch_TextChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtDelSearch.Text + "%' OR Type_Description LIKE '%" + txtDelSearch.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvDelete.DataSource = ds.Tables["DONATION_TYPE"];
+        }
+
+        private void txtUpSearch_TextChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtUpSearch.Text + "%' OR Type_Description LIKE '%" + txtUpSearch.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvUpdate.DataSource = ds.Tables["DONATION_TYPE"];
+        }
+
+        private void implementToolTips()
+        {
+            // Set up ToolTip properties (optional)
+            toolTip.AutoPopDelay = 5000;
+            toolTip.InitialDelay = 500;
+            toolTip.ReshowDelay = 200;
+            toolTip.ShowAlways = true;
+
+            // Add tooltips for controls
+            toolTip.SetToolTip(txtAddType, "Enter or select the donation type to add.");
+            toolTip.SetToolTip(txtAddDescription, "Enter a description for the new donation type.");
+            toolTip.SetToolTip(btnAdd, "Add a new donation type to the database.");
+
+            toolTip.SetToolTip(cbxUpType, "Select a donation type to update.");
+            toolTip.SetToolTip(nudUpQuantity, "Set the quantity for the selected donation type.");
+            toolTip.SetToolTip(txtUpDescription, "Edit the description for the selected donation type.");
+            toolTip.SetToolTip(btnUpdate, "Update the selected donation type.");
+
+            toolTip.SetToolTip(cbxDelType, "Select a donation type to delete.");
+            toolTip.SetToolTip(nudDelQuantity, "View the quantity of the selected donation type.");
+            toolTip.SetToolTip(txtDelDescription, "View the description of the selected donation type.");
+            toolTip.SetToolTip(btnDelete, "Delete the selected donation type.");
+
+            toolTip.SetToolTip(txtRecord, "Type to filter donation types by name or description.");
+            toolTip.SetToolTip(txtDelSearch, "Type to search donation types for deletion.");
+            toolTip.SetToolTip(txtUpSearch, "Type to search donation types for updating.");
+            toolTip.SetToolTip(dgvUpdate, "Click a row to select a donation type for update.");
+            toolTip.SetToolTip(dgvDelete, "Click a row to select a donation type for deletion.");
+            toolTip.SetToolTip(dgvView, "View all donation types.");
+        }
+
+        // Add this event handler to your form:
+        private void dgv_CellToolTipTextNeeded(object sender, DataGridViewCellToolTipTextNeededEventArgs e)
+        {
+            var dgv = sender as DataGridView;
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            {
+                var cell = dgv.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                // Example: show the cell's value as tooltip
+                e.ToolTipText = cell.Value?.ToString();
+            }
+            else
+            {
+                e.ToolTipText = string.Empty;
             }
         }
     }
