@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tbcCurrent = new System.Windows.Forms.TabPage();
             this.panelCurrentEvents = new System.Windows.Forms.Panel();
@@ -119,6 +120,7 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.btnMaximise = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.tabControl1.SuspendLayout();
             this.tbcCurrent.SuspendLayout();
             this.panelCurrentEvents.SuspendLayout();
@@ -210,6 +212,7 @@
             // 
             // dgvShowCurrent
             // 
+            this.dgvShowCurrent.AllowUserToAddRows = false;
             this.dgvShowCurrent.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrent.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvShowCurrent.Location = new System.Drawing.Point(81, 378);
@@ -230,6 +233,7 @@
             this.cbxViewSearch.Name = "cbxViewSearch";
             this.cbxViewSearch.Size = new System.Drawing.Size(231, 36);
             this.cbxViewSearch.TabIndex = 3;
+            this.toolTip1.SetToolTip(this.cbxViewSearch, "Fill in evnt to search");
             this.cbxViewSearch.SelectedIndexChanged += new System.EventHandler(this.cbxViewSearch_SelectedIndexChanged);
             this.cbxViewSearch.TextChanged += new System.EventHandler(this.cbxViewSearch_TextChanged);
             // 
@@ -271,6 +275,7 @@
             // 
             // dgvAdd
             // 
+            this.dgvAdd.AllowUserToAddRows = false;
             this.dgvAdd.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAdd.Location = new System.Drawing.Point(81, 378);
@@ -321,6 +326,7 @@
             this.txtAddDesc.Name = "txtAddDesc";
             this.txtAddDesc.Size = new System.Drawing.Size(336, 84);
             this.txtAddDesc.TabIndex = 2;
+            this.toolTip1.SetToolTip(this.txtAddDesc, "Enter the description  of the event ");
             // 
             // label3
             // 
@@ -379,6 +385,7 @@
             this.txtAddName.Name = "txtAddName";
             this.txtAddName.Size = new System.Drawing.Size(200, 34);
             this.txtAddName.TabIndex = 1;
+            this.toolTip1.SetToolTip(this.txtAddName, "Enter name of event");
             // 
             // dtpAddDate
             // 
@@ -389,6 +396,7 @@
             this.dtpAddDate.Name = "dtpAddDate";
             this.dtpAddDate.Size = new System.Drawing.Size(200, 34);
             this.dtpAddDate.TabIndex = 0;
+            this.toolTip1.SetToolTip(this.dtpAddDate, "Select the date of the event to date");
             // 
             // pictureBox3
             // 
@@ -435,6 +443,7 @@
             this.cbxUpdateSearch.Name = "cbxUpdateSearch";
             this.cbxUpdateSearch.Size = new System.Drawing.Size(275, 36);
             this.cbxUpdateSearch.TabIndex = 0;
+            this.toolTip1.SetToolTip(this.cbxUpdateSearch, "Select event to update");
             this.cbxUpdateSearch.SelectedIndexChanged += new System.EventHandler(this.cbxUpdateSearch_SelectedIndexChanged);
             this.cbxUpdateSearch.TextChanged += new System.EventHandler(this.cbxUpdateSearch_TextChanged);
             // 
@@ -499,6 +508,7 @@
             this.txtUpdateName.Name = "txtUpdateName";
             this.txtUpdateName.Size = new System.Drawing.Size(191, 34);
             this.txtUpdateName.TabIndex = 13;
+            this.txtUpdateName.Text = "Fill in name of event to update";
             // 
             // label8
             // 
@@ -520,6 +530,7 @@
             this.dtpUpdateDate.Name = "dtpUpdateDate";
             this.dtpUpdateDate.Size = new System.Drawing.Size(200, 34);
             this.dtpUpdateDate.TabIndex = 4;
+            this.toolTip1.SetToolTip(this.dtpUpdateDate, "Change date to your choosing");
             // 
             // txtUpdateDesc
             // 
@@ -530,6 +541,7 @@
             this.txtUpdateDesc.Name = "txtUpdateDesc";
             this.txtUpdateDesc.Size = new System.Drawing.Size(277, 70);
             this.txtUpdateDesc.TabIndex = 2;
+            this.toolTip1.SetToolTip(this.txtUpdateDesc, "Change description to update");
             // 
             // label7
             // 
@@ -613,6 +625,7 @@
             this.cbxDeleteSearch.Name = "cbxDeleteSearch";
             this.cbxDeleteSearch.Size = new System.Drawing.Size(248, 36);
             this.cbxDeleteSearch.TabIndex = 8;
+            this.toolTip1.SetToolTip(this.cbxDeleteSearch, "Fill in the event to delete ");
             this.cbxDeleteSearch.SelectedIndexChanged += new System.EventHandler(this.cbxDeleteSearch_SelectedIndexChanged);
             this.cbxDeleteSearch.TextChanged += new System.EventHandler(this.cbxDeleteSearch_TextChanged);
             // 
@@ -863,6 +876,7 @@
             this.txtHoursVol.Name = "txtHoursVol";
             this.txtHoursVol.Size = new System.Drawing.Size(188, 34);
             this.txtHoursVol.TabIndex = 11;
+            this.toolTip1.SetToolTip(this.txtHoursVol, "Enter the number of hours vulunteered");
             // 
             // cbxVolEvent
             // 
@@ -873,6 +887,8 @@
             this.cbxVolEvent.Name = "cbxVolEvent";
             this.cbxVolEvent.Size = new System.Drawing.Size(188, 36);
             this.cbxVolEvent.TabIndex = 6;
+            this.toolTip1.SetToolTip(this.cbxVolEvent, "Fill in name of Event");
+            this.cbxVolEvent.TextChanged += new System.EventHandler(this.cbxVolEvent_TextChanged);
             // 
             // cbxVolFName
             // 
@@ -883,6 +899,7 @@
             this.cbxVolFName.Name = "cbxVolFName";
             this.cbxVolFName.Size = new System.Drawing.Size(188, 36);
             this.cbxVolFName.TabIndex = 4;
+            this.toolTip1.SetToolTip(this.cbxVolFName, "Select a Volunteer");
             // 
             // txtVolLName
             // 
@@ -1012,6 +1029,8 @@
             this.cbxDonEvent.Name = "cbxDonEvent";
             this.cbxDonEvent.Size = new System.Drawing.Size(240, 36);
             this.cbxDonEvent.TabIndex = 14;
+            this.toolTip1.SetToolTip(this.cbxDonEvent, "Select name of Event");
+            this.cbxDonEvent.TextChanged += new System.EventHandler(this.cbxDonEvent_TextChanged);
             // 
             // cbxDonType
             // 
@@ -1022,6 +1041,7 @@
             this.cbxDonType.Name = "cbxDonType";
             this.cbxDonType.Size = new System.Drawing.Size(240, 36);
             this.cbxDonType.TabIndex = 12;
+            this.toolTip1.SetToolTip(this.cbxDonType, "Select type of donation");
             // 
             // pictureBox7
             // 
@@ -1121,6 +1141,7 @@
             this.cbxRecordAtt.Name = "cbxRecordAtt";
             this.cbxRecordAtt.Size = new System.Drawing.Size(169, 36);
             this.cbxRecordAtt.TabIndex = 1;
+            this.toolTip1.SetToolTip(this.cbxRecordAtt, "Select name of Event");
             this.cbxRecordAtt.SelectedIndexChanged += new System.EventHandler(this.cbxRecordAtt_SelectedIndexChanged);
             this.cbxRecordAtt.TextChanged += new System.EventHandler(this.cbxRecordAtt_TextChanged);
             // 
@@ -1148,6 +1169,7 @@
             this.nudRecordAtt.Name = "nudRecordAtt";
             this.nudRecordAtt.Size = new System.Drawing.Size(171, 34);
             this.nudRecordAtt.TabIndex = 2;
+            this.toolTip1.SetToolTip(this.nudRecordAtt, "Enter number of attedees");
             // 
             // directorySearcher1
             // 
@@ -1402,5 +1424,6 @@
         private System.Windows.Forms.PictureBox btnAllocateVolunteer;
         private System.Windows.Forms.PictureBox btnAllocateDonations;
         private System.Windows.Forms.PictureBox btnRecordAttendance;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

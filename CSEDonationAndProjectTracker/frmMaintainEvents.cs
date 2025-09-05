@@ -15,10 +15,12 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainEvents : Form
     {
-        private readonly string conStr =
-    @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;";
+        //private readonly string conStr =
+        //@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;";
 
-        
+        private readonly string conStr =
+@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;MultipleActiveResultSets=True;";
+
 
         private SqlConnection conn;
         private SqlCommand cmd;
@@ -33,7 +35,8 @@ namespace CSEDonationAndProjectTracker
             
 
 
-            //cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
+
+            
             cbxViewSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             
             
@@ -86,56 +89,84 @@ namespace CSEDonationAndProjectTracker
 
         private void PopulateDonationCombos()
         {
-            using (conn = new SqlConnection(conStr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
-                string query =
-                    "SELECT Event_ID, Event_Name FROM dbo.EVENT ORDER BY Event_Name";
-                cmd = new SqlCommand(query, conn);
-                DataTable dt = new DataTable();
-                DataTable dtE = new DataTable();
-                dtE.Load(cmd.ExecuteReader());
-                cbxDonEvent.DataSource = dtE;
-                cbxDonEvent.DisplayMember = "Event_Name";
-                cbxDonEvent.ValueMember = "Event_ID";
-                cbxDonEvent.SelectedIndex = -1;
 
-                query =
-                    "SELECT Type_ID, Type_Description FROM DONATION_TYPE ORDER BY Type_Description";
-                SqlCommand cmdT = new SqlCommand(query, conn);
-                DataTable dtT = new DataTable();
-                dtT.Load(cmdT.ExecuteReader());
-                cbxDonType.DataSource = dtT;
-                cbxDonType.DisplayMember = "Type_Description";
-                cbxDonType.ValueMember = "Type_ID";
-                cbxDonType.SelectedIndex = -1;
+                
+                string queryE = "SELECT Event_ID, Event_Name FROM dbo.EVENT ORDER BY Event_Name";
+
+                using (SqlCommand cmdE = new SqlCommand(queryE, conn))
+                using (SqlDataReader readerE = cmdE.ExecuteReader())
+                {
+                    DataTable dtE = new DataTable();
+                    dtE.Load(readerE);
+
+                    cbxDonEvent.DataSource = dtE;
+                    cbxDonEvent.DisplayMember = "Event_Name";
+                    cbxDonEvent.ValueMember = "Event_ID";
+                    cbxDonEvent.SelectedIndex = -1;
+                } 
+
+                
+                string queryV = @"SELECT Type_ID, Type_Description FROM DONATION_TYPE ORDER BY Type_Description";
+
+                using (SqlCommand cmdV = new SqlCommand(queryV, conn))
+                using (SqlDataReader readerV = cmdV.ExecuteReader())
+                {
+                    DataTable dtV = new DataTable();
+                    dtV.Load(readerV);
+
+                    cbxDonType.DataSource = dtV;
+                    cbxDonType.DisplayMember = "Type_Description";
+                    cbxDonType.ValueMember = "Type_ID";
+                    cbxDonType.SelectedIndex = -1;
+                } 
             }
+            
+
+
         }
 
         private void PopulateVolunteerCombos()
         {
-            using (conn = new SqlConnection(conStr))
+            using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
-                string query =
-                    "SELECT Event_ID, Event_Name FROM dbo.EVENT ORDER BY Event_Name";
-                cmd = new SqlCommand(query, conn);
-                DataTable dt = new DataTable();
-                DataTable dtE = new DataTable();
-                dtE.Load(cmd.ExecuteReader());
-                cbxVolEvent.DataSource = dtE;
-                cbxVolEvent.DisplayMember = "Event_Name";
-                cbxVolEvent.ValueMember = "Event_ID";
-                cbxVolEvent.SelectedIndex = -1;
-                query =
-                    "SELECT Volunteer_ID, Volunteer_FirstName + ' ' + Volunteer_LastName AS FullName FROM VOLUNTEER ORDER BY Volunteer_LastName, Volunteer_FirstName";
-                SqlCommand cmdV = new SqlCommand(query, conn);
-                DataTable dtV = new DataTable();
-                dtV.Load(cmdV.ExecuteReader());
-                cbxVolFName.DataSource = dtV;
-                cbxVolFName.DisplayMember = "FullName";
-                cbxVolFName.ValueMember = "Volunteer_ID";
-                cbxVolFName.SelectedIndex = -1;
+
+                
+                string queryE = "SELECT Event_ID, Event_Name FROM dbo.EVENT ORDER BY Event_Name";
+
+                using (SqlCommand cmdE = new SqlCommand(queryE, conn))
+                using (SqlDataReader readerE = cmdE.ExecuteReader())
+                {
+                    DataTable dtE = new DataTable();
+                    dtE.Load(readerE);
+
+                    cbxVolEvent.DataSource = dtE;
+                    cbxVolEvent.DisplayMember = "Event_Name";
+                    cbxVolEvent.ValueMember = "Event_ID";
+                    cbxVolEvent.SelectedIndex = -1;
+                } // readerE is disposed here
+
+                
+                string queryV = @"
+            SELECT Volunteer_ID, 
+                   Volunteer_FirstName + ' ' + Volunteer_LastName AS FullName
+            FROM VOLUNTEER 
+            ORDER BY Volunteer_LastName, Volunteer_FirstName";
+
+                using (SqlCommand cmdV = new SqlCommand(queryV, conn))
+                using (SqlDataReader readerV = cmdV.ExecuteReader())
+                {
+                    DataTable dtV = new DataTable();
+                    dtV.Load(readerV);
+
+                    cbxVolFName.DataSource = dtV;
+                    cbxVolFName.DisplayMember = "FullName";
+                    cbxVolFName.ValueMember = "Volunteer_ID";
+                    cbxVolFName.SelectedIndex = -1;
+                } 
             }
         }
 
@@ -247,7 +278,7 @@ namespace CSEDonationAndProjectTracker
 
                 if (string.IsNullOrWhiteSpace(searchBox.Text))
                 {
-                    // Show all events if nothing is typed/selected
+                    
                     query = "SELECT Event_ID, Event_Name, Event_Date, Event_Description, Event_Attendance FROM dbo.EVENT";
                     cmd = new SqlCommand(query, conn);
                 }
@@ -265,7 +296,73 @@ namespace CSEDonationAndProjectTracker
             }
             
         }
+
+
+        private void filterDonationGrid(ComboBox searchBox, DataGridView targetGrid)
+        {
             
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query;
+                if (string.IsNullOrWhiteSpace(searchBox.Text))
+                {
+                    
+                    query = "SELECT e.Event_ID, e.Event_Name, dt.Type_Name, ed.Qty_Allocated " +
+                            "FROM EVENT_DONATION ed " +
+                            "JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID " +
+                            "JOIN EVENT e ON e.Event_ID = ed.Event_ID";
+                    cmd = new SqlCommand(query, conn);
+                }
+                else
+                {
+                    query = "SELECT e.Event_ID, e.Event_Name, dt.Type_Name, ed.Qty_Allocated " +
+                            "FROM EVENT_DONATION ed " +
+                            "JOIN DONATION_TYPE dt ON dt.Type_ID = ed.Type_ID " +
+                            "JOIN EVENT e ON e.Event_ID = ed.Event_ID " +
+                            "WHERE e.Event_Name LIKE @SearchTerm";
+                    cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+                }
+                DataTable dt = new DataTable();
+                dt.Load(cmd.ExecuteReader());
+                targetGrid.DataSource = dt;
+            }
+
+        }
+
+        private void filterVolunteerGrid(ComboBox searchBox, DataGridView targetGrid)
+        {
+            
+            using (conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string query;
+                if (string.IsNullOrWhiteSpace(searchBox.Text))
+                {
+                    // Show all events if nothing is typed/selected
+                    query = "SELECT e.Event_ID, e.Event_Name, v.Volunteer_FirstName + ' ' + v.Volunteer_LastName AS VolunteerName, Hrs_Volunteered " +
+                            "FROM EVENT_VOLUNTEER ev " +
+                            "JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID " +
+                            "JOIN EVENT e ON e.Event_ID = ev.Event_ID";
+                    cmd = new SqlCommand(query, conn);
+                }
+                else
+                {
+                    query = "SELECT e.Event_ID, e.Event_Name, v.Volunteer_FirstName + ' ' + v.Volunteer_LastName AS VolunteerName, Hrs_Volunteered " +
+                            "FROM EVENT_VOLUNTEER ev " +
+                            "JOIN VOLUNTEER v ON v.Volunteer_ID = ev.Volunteer_ID " +
+                            "JOIN EVENT e ON e.Event_ID = ev.Event_ID " +
+                            "WHERE e.Event_Name LIKE @SearchTerm";
+                    cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@SearchTerm", "%" + searchBox.Text.Trim() + "%");
+                }
+                DataTable dt = new DataTable();
+                dt.Load(cmd.ExecuteReader());
+                targetGrid.DataSource = dt;
+            }
+        }
+
 
         private void loadTable()
         {
@@ -912,6 +1009,14 @@ namespace CSEDonationAndProjectTracker
             loadDonationTable();
         }
 
-        
+        private void cbxDonEvent_TextChanged(object sender, EventArgs e)
+        {
+            filterDonationGrid(cbxDonEvent, dgvAllocateDon);
+        }
+
+        private void cbxVolEvent_TextChanged(object sender, EventArgs e)
+        {
+            filterVolunteerGrid(cbxVolEvent, dgvAllocateVol);
+        }
     }
 }
