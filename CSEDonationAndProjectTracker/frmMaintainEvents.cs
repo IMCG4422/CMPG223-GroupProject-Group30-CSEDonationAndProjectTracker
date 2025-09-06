@@ -18,8 +18,8 @@ namespace CSEDonationAndProjectTracker
         //private readonly string conStr =
         //@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;";
 
-        //private readonly string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;MultipleActiveResultSets=True;";
-        private readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+        private readonly string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=False;MultipleActiveResultSets=True;";
+        //private readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
 
 
         private SqlConnection conn;
@@ -57,11 +57,19 @@ namespace CSEDonationAndProjectTracker
                     break;
 
                 case "tbcUpdate":
+                    
                     PopulateUpdateComboBox("");
+                    txtUpdateName.Clear();
+                    txtUpdateDesc.Clear();
+                    dtpUpdateDate.Value = DateTime.Today;
                     break;
 
                 case "tbcDelete":
+                    
                     PopulateDeleteComboBox("");
+                    txtDeleteName.Clear();
+                    txtDeleteDesc.Clear();
+                    dtpDeleteDate.Value = DateTime.Today;
                     break;
 
                 case "tbcAllocateVol":
@@ -1066,7 +1074,49 @@ namespace CSEDonationAndProjectTracker
 
         private void pictureBox10_Click(object sender, EventArgs e)
         {
+
             if (cbxDonEvent.SelectedItem == null || cbxDonType.SelectedItem == null)
+            {
+                MessageBox.Show("Select event and donation type.");
+                return;
+            }
+
+            int eventId = (int)cbxDonEvent.SelectedValue;
+            int typeId = (int)cbxDonType.SelectedValue;
+            int qty = (int)nupAllocateDon.Value;          // <-- use the up-down
+
+            if (qty < 0)
+            {
+                MessageBox.Show("Quantity cannot be negative.", "Invalid Input",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (SqlConnection conn = new SqlConnection(conStr))
+            {
+                conn.Open();
+                string sql =
+                    "MERGE EVENT_DONATION AS T " +
+                    "USING (VALUES (@EventID, @TypeID, @Qty)) " +
+                    "AS S(Event_ID, Type_ID, Qty_Allocated) " +
+                    "ON (T.Event_ID = S.Event_ID AND T.Type_ID = S.Type_ID) " +
+                    "WHEN MATCHED THEN " +
+                    "    UPDATE SET Qty_Allocated = S.Qty_Allocated " +
+                    "WHEN NOT MATCHED THEN " +
+                    "    INSERT (Event_ID, Type_ID, Qty_Allocated) " +
+                    "    VALUES (S.Event_ID, S.Type_ID, S.Qty_Allocated);";
+
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@EventID", eventId);
+                cmd.Parameters.AddWithValue("@TypeID", typeId);
+                cmd.Parameters.AddWithValue("@Qty", qty);
+                cmd.ExecuteNonQuery();
+            }
+
+            MessageBox.Show("Donation assigned / updated.");
+            loadDonationTable();
+
+            /*if (cbxDonEvent.SelectedItem == null || cbxDonType.SelectedItem == null)
             {
                 MessageBox.Show("Select event and donation type.");
                 return;
@@ -1089,7 +1139,7 @@ namespace CSEDonationAndProjectTracker
             
 
     MessageBox.Show("Donation assigned.");
-            loadDonationTable();
+            loadDonationTable();*/
         }
 
         private void cbxDonEvent_TextChanged(object sender, EventArgs e)
@@ -1118,6 +1168,6 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        
+      
     }
 }

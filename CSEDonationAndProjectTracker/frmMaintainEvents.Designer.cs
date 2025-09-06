@@ -76,19 +76,26 @@
             this.dtpDeleteDate = new System.Windows.Forms.DateTimePicker();
             this.dgvDelete = new System.Windows.Forms.DataGridView();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
+            this.tbcRecordAtt = new System.Windows.Forms.TabPage();
+            this.dgvRecordAtt = new System.Windows.Forms.DataGridView();
+            this.panelRecordNumberOfAttendees = new System.Windows.Forms.Panel();
+            this.btnRecordAttendance = new System.Windows.Forms.PictureBox();
+            this.pictureBox8 = new System.Windows.Forms.PictureBox();
+            this.label18 = new System.Windows.Forms.Label();
+            this.cbxRecordAtt = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.nudRecordAtt = new System.Windows.Forms.NumericUpDown();
             this.tbcAllocateVol = new System.Windows.Forms.TabPage();
             this.dgvAllocateVol = new System.Windows.Forms.DataGridView();
             this.panelAllocateVolunteerToAnEvent = new System.Windows.Forms.Panel();
             this.btnAllocateVolunteer = new System.Windows.Forms.PictureBox();
             this.label20 = new System.Windows.Forms.Label();
-            this.label19 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
             this.label22 = new System.Windows.Forms.Label();
             this.txtHoursVol = new System.Windows.Forms.TextBox();
             this.cbxVolEvent = new System.Windows.Forms.ComboBox();
             this.cbxVolFName = new System.Windows.Forms.ComboBox();
-            this.txtVolLName = new System.Windows.Forms.TextBox();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.tbcAllocateDon = new System.Windows.Forms.TabPage();
             this.splitter1 = new System.Windows.Forms.Splitter();
@@ -101,15 +108,6 @@
             this.cbxDonEvent = new System.Windows.Forms.ComboBox();
             this.cbxDonType = new System.Windows.Forms.ComboBox();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
-            this.tbcRecordAtt = new System.Windows.Forms.TabPage();
-            this.dgvRecordAtt = new System.Windows.Forms.DataGridView();
-            this.panelRecordNumberOfAttendees = new System.Windows.Forms.Panel();
-            this.btnRecordAttendance = new System.Windows.Forms.PictureBox();
-            this.pictureBox8 = new System.Windows.Forms.PictureBox();
-            this.label18 = new System.Windows.Forms.Label();
-            this.cbxRecordAtt = new System.Windows.Forms.ComboBox();
-            this.label13 = new System.Windows.Forms.Label();
-            this.nudRecordAtt = new System.Windows.Forms.NumericUpDown();
             this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             this.directorySearcher1 = new System.DirectoryServices.DirectorySearcher();
             this.backgroundWorker2 = new System.ComponentModel.BackgroundWorker();
@@ -121,6 +119,8 @@
             this.btnMaximise = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.label14 = new System.Windows.Forms.Label();
+            this.nupAllocateDon = new System.Windows.Forms.NumericUpDown();
             this.tabControl1.SuspendLayout();
             this.tbcCurrent.SuspendLayout();
             this.panelCurrentEvents.SuspendLayout();
@@ -144,6 +144,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
+            this.tbcRecordAtt.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecordAtt)).BeginInit();
+            this.panelRecordNumberOfAttendees.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnRecordAttendance)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudRecordAtt)).BeginInit();
             this.tbcAllocateVol.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllocateVol)).BeginInit();
             this.panelAllocateVolunteerToAnEvent.SuspendLayout();
@@ -154,15 +160,10 @@
             this.panelAllocateDonationsToAnEvent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnAllocateDonations)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
-            this.tbcRecordAtt.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRecordAtt)).BeginInit();
-            this.panelRecordNumberOfAttendees.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.btnRecordAttendance)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudRecordAtt)).BeginInit();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.panelContainsMinimiseControls.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nupAllocateDon)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -176,22 +177,22 @@
             this.tabControl1.Controls.Add(this.tbcAllocateVol);
             this.tabControl1.Controls.Add(this.tbcAllocateDon);
             this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabControl1.Location = new System.Drawing.Point(0, 55);
-            this.tabControl1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabControl1.Location = new System.Drawing.Point(0, 68);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1168, 667);
+            this.tabControl1.Size = new System.Drawing.Size(1557, 821);
             this.tabControl1.TabIndex = 0;
             this.tabControl1.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
             // 
             // tbcCurrent
             // 
             this.tbcCurrent.Controls.Add(this.panelCurrentEvents);
-            this.tbcCurrent.Location = new System.Drawing.Point(4, 26);
-            this.tbcCurrent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcCurrent.Location = new System.Drawing.Point(4, 30);
+            this.tbcCurrent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcCurrent.Name = "tbcCurrent";
-            this.tbcCurrent.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tbcCurrent.Size = new System.Drawing.Size(1160, 637);
+            this.tbcCurrent.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.tbcCurrent.Size = new System.Drawing.Size(1549, 787);
             this.tbcCurrent.TabIndex = 0;
             this.tbcCurrent.Text = "Current Events";
             this.tbcCurrent.UseVisualStyleBackColor = true;
@@ -203,9 +204,10 @@
             this.panelCurrentEvents.Controls.Add(this.label1);
             this.panelCurrentEvents.Controls.Add(this.pictureBox1);
             this.panelCurrentEvents.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelCurrentEvents.Location = new System.Drawing.Point(2, 2);
+            this.panelCurrentEvents.Location = new System.Drawing.Point(3, 2);
+            this.panelCurrentEvents.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelCurrentEvents.Name = "panelCurrentEvents";
-            this.panelCurrentEvents.Size = new System.Drawing.Size(1156, 633);
+            this.panelCurrentEvents.Size = new System.Drawing.Size(1543, 783);
             this.panelCurrentEvents.TabIndex = 4;
             this.panelCurrentEvents.Paint += new System.Windows.Forms.PaintEventHandler(this.panelCurrentEvents_Paint);
             // 
@@ -214,13 +216,13 @@
             this.dgvShowCurrent.AllowUserToAddRows = false;
             this.dgvShowCurrent.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrent.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvShowCurrent.Location = new System.Drawing.Point(61, 307);
-            this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvShowCurrent.Location = new System.Drawing.Point(81, 378);
+            this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvShowCurrent.Name = "dgvShowCurrent";
             this.dgvShowCurrent.ReadOnly = true;
             this.dgvShowCurrent.RowHeadersWidth = 51;
             this.dgvShowCurrent.RowTemplate.Height = 24;
-            this.dgvShowCurrent.Size = new System.Drawing.Size(1021, 242);
+            this.dgvShowCurrent.Size = new System.Drawing.Size(1361, 298);
             this.dgvShowCurrent.TabIndex = 2;
             this.dgvShowCurrent.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvShowCurrent_CellContentClick);
             // 
@@ -228,9 +230,10 @@
             // 
             this.cbxViewSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxViewSearch.FormattingEnabled = true;
-            this.cbxViewSearch.Location = new System.Drawing.Point(289, 89);
+            this.cbxViewSearch.Location = new System.Drawing.Point(385, 110);
+            this.cbxViewSearch.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbxViewSearch.Name = "cbxViewSearch";
-            this.cbxViewSearch.Size = new System.Drawing.Size(174, 29);
+            this.cbxViewSearch.Size = new System.Drawing.Size(231, 36);
             this.cbxViewSearch.TabIndex = 3;
             this.toolTip1.SetToolTip(this.cbxViewSearch, "Fill in evnt to search");
             this.cbxViewSearch.SelectedIndexChanged += new System.EventHandler(this.cbxViewSearch_SelectedIndexChanged);
@@ -241,10 +244,9 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(54, 79);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(72, 97);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(192, 37);
+            this.label1.Size = new System.Drawing.Size(237, 46);
             this.label1.TabIndex = 1;
             this.label1.Text = "Search Events";
             // 
@@ -253,9 +255,10 @@
             this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureBox1.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Location = new System.Drawing.Point(619, -73);
+            this.pictureBox1.Location = new System.Drawing.Point(827, -90);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(612, 469);
+            this.pictureBox1.Size = new System.Drawing.Size(816, 577);
             this.pictureBox1.TabIndex = 4;
             this.pictureBox1.TabStop = false;
             // 
@@ -263,11 +266,11 @@
             // 
             this.tbcAdd.Controls.Add(this.dgvAdd);
             this.tbcAdd.Controls.Add(this.panelAddNewEvent);
-            this.tbcAdd.Location = new System.Drawing.Point(4, 26);
-            this.tbcAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcAdd.Location = new System.Drawing.Point(4, 30);
+            this.tbcAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcAdd.Name = "tbcAdd";
-            this.tbcAdd.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tbcAdd.Size = new System.Drawing.Size(1160, 637);
+            this.tbcAdd.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.tbcAdd.Size = new System.Drawing.Size(1549, 787);
             this.tbcAdd.TabIndex = 1;
             this.tbcAdd.Text = "Add New Event";
             this.tbcAdd.UseVisualStyleBackColor = true;
@@ -277,12 +280,12 @@
             this.dgvAdd.AllowUserToAddRows = false;
             this.dgvAdd.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAdd.Location = new System.Drawing.Point(61, 307);
-            this.dgvAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvAdd.Location = new System.Drawing.Point(81, 378);
+            this.dgvAdd.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAdd.Name = "dgvAdd";
             this.dgvAdd.RowHeadersWidth = 51;
             this.dgvAdd.RowTemplate.Height = 24;
-            this.dgvAdd.Size = new System.Drawing.Size(1021, 242);
+            this.dgvAdd.Size = new System.Drawing.Size(1361, 298);
             this.dgvAdd.TabIndex = 0;
             // 
             // panelAddNewEvent
@@ -290,9 +293,10 @@
             this.panelAddNewEvent.Controls.Add(this.groupBox3);
             this.panelAddNewEvent.Controls.Add(this.pictureBox3);
             this.panelAddNewEvent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelAddNewEvent.Location = new System.Drawing.Point(2, 2);
+            this.panelAddNewEvent.Location = new System.Drawing.Point(3, 2);
+            this.panelAddNewEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelAddNewEvent.Name = "panelAddNewEvent";
-            this.panelAddNewEvent.Size = new System.Drawing.Size(1156, 633);
+            this.panelAddNewEvent.Size = new System.Drawing.Size(1543, 783);
             this.panelAddNewEvent.TabIndex = 9;
             this.panelAddNewEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAddNewEvent_Paint);
             // 
@@ -307,8 +311,10 @@
             this.groupBox3.Controls.Add(this.dtpAddDate);
             this.groupBox3.ForeColor = System.Drawing.Color.White;
             this.groupBox3.Location = new System.Drawing.Point(0, 0);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(588, 303);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Size = new System.Drawing.Size(784, 373);
             this.groupBox3.TabIndex = 13;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Event Details";
@@ -316,11 +322,11 @@
             // txtAddDesc
             // 
             this.txtAddDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAddDesc.Location = new System.Drawing.Point(297, 158);
-            this.txtAddDesc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAddDesc.Location = new System.Drawing.Point(396, 194);
+            this.txtAddDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtAddDesc.Multiline = true;
             this.txtAddDesc.Name = "txtAddDesc";
-            this.txtAddDesc.Size = new System.Drawing.Size(253, 69);
+            this.txtAddDesc.Size = new System.Drawing.Size(336, 84);
             this.txtAddDesc.TabIndex = 2;
             this.toolTip1.SetToolTip(this.txtAddDesc, "Enter the description  of the event ");
             // 
@@ -330,10 +336,9 @@
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(59, 149);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Location = new System.Drawing.Point(79, 183);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(165, 37);
+            this.label3.Size = new System.Drawing.Size(204, 46);
             this.label3.TabIndex = 9;
             this.label3.Text = "Description";
             // 
@@ -343,9 +348,10 @@
             this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
             this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnAdd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.btnAdd.Location = new System.Drawing.Point(65, 210);
+            this.btnAdd.Location = new System.Drawing.Point(87, 258);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(86, 63);
+            this.btnAdd.Size = new System.Drawing.Size(114, 77);
             this.btnAdd.TabIndex = 11;
             this.btnAdd.TabStop = false;
             this.btnAdd.Click += new System.EventHandler(this.pictureBox1_Click);
@@ -355,10 +361,9 @@
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(52, 28);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label5.Location = new System.Drawing.Point(69, 34);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(208, 37);
+            this.label5.Size = new System.Drawing.Size(259, 46);
             this.label5.TabIndex = 10;
             this.label5.Text = "Name Of Event";
             // 
@@ -367,10 +372,9 @@
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.White;
-            this.label4.Location = new System.Drawing.Point(59, 92);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label4.Location = new System.Drawing.Point(79, 113);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(78, 37);
+            this.label4.Size = new System.Drawing.Size(94, 46);
             this.label4.TabIndex = 6;
             this.label4.Text = "Date";
             this.label4.Click += new System.EventHandler(this.label4_Click);
@@ -378,10 +382,10 @@
             // txtAddName
             // 
             this.txtAddName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAddName.Location = new System.Drawing.Point(297, 38);
-            this.txtAddName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAddName.Location = new System.Drawing.Point(396, 47);
+            this.txtAddName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtAddName.Name = "txtAddName";
-            this.txtAddName.Size = new System.Drawing.Size(151, 29);
+            this.txtAddName.Size = new System.Drawing.Size(200, 34);
             this.txtAddName.TabIndex = 1;
             this.toolTip1.SetToolTip(this.txtAddName, "Enter name of event");
             // 
@@ -389,10 +393,10 @@
             // 
             this.dtpAddDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpAddDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpAddDate.Location = new System.Drawing.Point(297, 102);
-            this.dtpAddDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpAddDate.Location = new System.Drawing.Point(396, 126);
+            this.dtpAddDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpAddDate.Name = "dtpAddDate";
-            this.dtpAddDate.Size = new System.Drawing.Size(151, 29);
+            this.dtpAddDate.Size = new System.Drawing.Size(200, 34);
             this.dtpAddDate.TabIndex = 0;
             this.toolTip1.SetToolTip(this.dtpAddDate, "Select the date of the event to date");
             // 
@@ -400,19 +404,20 @@
             // 
             this.pictureBox3.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox3.Location = new System.Drawing.Point(619, -73);
+            this.pictureBox3.Location = new System.Drawing.Point(825, -90);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(612, 469);
+            this.pictureBox3.Size = new System.Drawing.Size(816, 577);
             this.pictureBox3.TabIndex = 12;
             this.pictureBox3.TabStop = false;
             // 
             // tbcUpdate
             // 
             this.tbcUpdate.Controls.Add(this.panelUpdateEvent);
-            this.tbcUpdate.Location = new System.Drawing.Point(4, 26);
-            this.tbcUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcUpdate.Location = new System.Drawing.Point(4, 30);
+            this.tbcUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcUpdate.Name = "tbcUpdate";
-            this.tbcUpdate.Size = new System.Drawing.Size(1160, 637);
+            this.tbcUpdate.Size = new System.Drawing.Size(1549, 787);
             this.tbcUpdate.TabIndex = 2;
             this.tbcUpdate.Text = "Update Events";
             this.tbcUpdate.UseVisualStyleBackColor = true;
@@ -426,18 +431,19 @@
             this.panelUpdateEvent.Controls.Add(this.pictureBox4);
             this.panelUpdateEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelUpdateEvent.Location = new System.Drawing.Point(0, 0);
+            this.panelUpdateEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelUpdateEvent.Name = "panelUpdateEvent";
-            this.panelUpdateEvent.Size = new System.Drawing.Size(1160, 637);
+            this.panelUpdateEvent.Size = new System.Drawing.Size(1549, 787);
             this.panelUpdateEvent.TabIndex = 15;
             this.panelUpdateEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelUpdateEvent_Paint);
             // 
             // cbxUpdateSearch
             // 
             this.cbxUpdateSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxUpdateSearch.Location = new System.Drawing.Point(721, 32);
-            this.cbxUpdateSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxUpdateSearch.Location = new System.Drawing.Point(961, 39);
+            this.cbxUpdateSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxUpdateSearch.Name = "cbxUpdateSearch";
-            this.cbxUpdateSearch.Size = new System.Drawing.Size(207, 29);
+            this.cbxUpdateSearch.Size = new System.Drawing.Size(275, 36);
             this.cbxUpdateSearch.TabIndex = 0;
             this.toolTip1.SetToolTip(this.cbxUpdateSearch, "Select event to update");
             this.cbxUpdateSearch.SelectedIndexChanged += new System.EventHandler(this.cbxUpdateSearch_SelectedIndexChanged);
@@ -447,10 +453,9 @@
             // 
             this.label23.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label23.ForeColor = System.Drawing.Color.White;
-            this.label23.Location = new System.Drawing.Point(601, 22);
-            this.label23.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label23.Location = new System.Drawing.Point(801, 27);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(104, 39);
+            this.label23.Size = new System.Drawing.Size(139, 48);
             this.label23.TabIndex = 12;
             this.label23.Text = "Search Name of Event:";
             // 
@@ -465,10 +470,10 @@
             this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.ForeColor = System.Drawing.Color.White;
             this.groupBox2.Location = new System.Drawing.Point(0, 0);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox2.Size = new System.Drawing.Size(588, 303);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox2.Size = new System.Drawing.Size(784, 373);
             this.groupBox2.TabIndex = 14;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Event Details";
@@ -479,9 +484,10 @@
             this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnUpdate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnUpdate.Image = global::CSEDonationAndProjectTracker.Properties.Resources.UpdateGreyScale;
-            this.btnUpdate.Location = new System.Drawing.Point(65, 193);
+            this.btnUpdate.Location = new System.Drawing.Point(87, 238);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(100, 80);
+            this.btnUpdate.Size = new System.Drawing.Size(133, 98);
             this.btnUpdate.TabIndex = 14;
             this.btnUpdate.TabStop = false;
             this.btnUpdate.Click += new System.EventHandler(this.pictureBox1_Click_1);
@@ -490,20 +496,19 @@
             // 
             this.label10.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.White;
-            this.label10.Location = new System.Drawing.Point(54, 25);
-            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label10.Location = new System.Drawing.Point(72, 31);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(252, 36);
+            this.label10.Size = new System.Drawing.Size(336, 44);
             this.label10.TabIndex = 0;
             this.label10.Text = "Name of Event:";
             // 
             // txtUpdateName
             // 
             this.txtUpdateName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUpdateName.Location = new System.Drawing.Point(325, 35);
-            this.txtUpdateName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtUpdateName.Location = new System.Drawing.Point(433, 43);
+            this.txtUpdateName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtUpdateName.Name = "txtUpdateName";
-            this.txtUpdateName.Size = new System.Drawing.Size(163, 29);
+            this.txtUpdateName.Size = new System.Drawing.Size(216, 34);
             this.txtUpdateName.TabIndex = 13;
             this.toolTip1.SetToolTip(this.txtUpdateName, "Fill in Event name to be Updated");
             // 
@@ -512,10 +517,9 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.White;
-            this.label8.Location = new System.Drawing.Point(54, 79);
-            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label8.Location = new System.Drawing.Point(72, 97);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(163, 37);
+            this.label8.Size = new System.Drawing.Size(200, 46);
             this.label8.TabIndex = 7;
             this.label8.Text = "Event Date:";
             // 
@@ -523,21 +527,21 @@
             // 
             this.dtpUpdateDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpUpdateDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpUpdateDate.Location = new System.Drawing.Point(325, 86);
-            this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpUpdateDate.Location = new System.Drawing.Point(433, 106);
+            this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpUpdateDate.Name = "dtpUpdateDate";
-            this.dtpUpdateDate.Size = new System.Drawing.Size(163, 29);
+            this.dtpUpdateDate.Size = new System.Drawing.Size(216, 34);
             this.dtpUpdateDate.TabIndex = 4;
             this.toolTip1.SetToolTip(this.dtpUpdateDate, "Change date to your choosing");
             // 
             // txtUpdateDesc
             // 
             this.txtUpdateDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUpdateDesc.Location = new System.Drawing.Point(325, 144);
-            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtUpdateDesc.Location = new System.Drawing.Point(433, 177);
+            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtUpdateDesc.Multiline = true;
             this.txtUpdateDesc.Name = "txtUpdateDesc";
-            this.txtUpdateDesc.Size = new System.Drawing.Size(209, 58);
+            this.txtUpdateDesc.Size = new System.Drawing.Size(277, 70);
             this.txtUpdateDesc.TabIndex = 2;
             this.toolTip1.SetToolTip(this.txtUpdateDesc, "Change description to update");
             // 
@@ -546,10 +550,9 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.White;
-            this.label7.Location = new System.Drawing.Point(54, 134);
-            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label7.Location = new System.Drawing.Point(72, 165);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(250, 37);
+            this.label7.Size = new System.Drawing.Size(310, 46);
             this.label7.TabIndex = 6;
             this.label7.Text = "Event Description:";
             // 
@@ -558,13 +561,13 @@
             this.dgvUpdate.AllowUserToAddRows = false;
             this.dgvUpdate.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvUpdate.Location = new System.Drawing.Point(61, 307);
-            this.dgvUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvUpdate.Location = new System.Drawing.Point(81, 378);
+            this.dgvUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvUpdate.Name = "dgvUpdate";
             this.dgvUpdate.ReadOnly = true;
             this.dgvUpdate.RowHeadersWidth = 51;
             this.dgvUpdate.RowTemplate.Height = 24;
-            this.dgvUpdate.Size = new System.Drawing.Size(1021, 242);
+            this.dgvUpdate.Size = new System.Drawing.Size(1361, 298);
             this.dgvUpdate.TabIndex = 0;
             this.dgvUpdate.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellClick_1);
             // 
@@ -573,19 +576,20 @@
             this.pictureBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pictureBox4.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox4.Location = new System.Drawing.Point(612, 25);
+            this.pictureBox4.Location = new System.Drawing.Point(818, 31);
+            this.pictureBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(612, 469);
+            this.pictureBox4.Size = new System.Drawing.Size(816, 577);
             this.pictureBox4.TabIndex = 15;
             this.pictureBox4.TabStop = false;
             // 
             // tbcDelete
             // 
             this.tbcDelete.Controls.Add(this.panelDeleteEvent);
-            this.tbcDelete.Location = new System.Drawing.Point(4, 26);
-            this.tbcDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcDelete.Location = new System.Drawing.Point(4, 30);
+            this.tbcDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcDelete.Name = "tbcDelete";
-            this.tbcDelete.Size = new System.Drawing.Size(1160, 637);
+            this.tbcDelete.Size = new System.Drawing.Size(1549, 787);
             this.tbcDelete.TabIndex = 3;
             this.tbcDelete.Text = "Delete Events";
             this.tbcDelete.UseVisualStyleBackColor = true;
@@ -599,8 +603,9 @@
             this.panelDeleteEvent.Controls.Add(this.pictureBox5);
             this.panelDeleteEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDeleteEvent.Location = new System.Drawing.Point(0, 0);
+            this.panelDeleteEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelDeleteEvent.Name = "panelDeleteEvent";
-            this.panelDeleteEvent.Size = new System.Drawing.Size(1160, 637);
+            this.panelDeleteEvent.Size = new System.Drawing.Size(1549, 787);
             this.panelDeleteEvent.TabIndex = 15;
             this.panelDeleteEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDeleteEvent_Paint);
             // 
@@ -609,20 +614,19 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.Color.White;
-            this.label11.Location = new System.Drawing.Point(601, 22);
-            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label11.Location = new System.Drawing.Point(801, 27);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(263, 37);
+            this.label11.Size = new System.Drawing.Size(325, 46);
             this.label11.TabIndex = 16;
             this.label11.Text = "Search Event Name";
             // 
             // cbxDeleteSearch
             // 
             this.cbxDeleteSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxDeleteSearch.Location = new System.Drawing.Point(868, 32);
-            this.cbxDeleteSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxDeleteSearch.Location = new System.Drawing.Point(1157, 39);
+            this.cbxDeleteSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxDeleteSearch.Name = "cbxDeleteSearch";
-            this.cbxDeleteSearch.Size = new System.Drawing.Size(187, 29);
+            this.cbxDeleteSearch.Size = new System.Drawing.Size(248, 36);
             this.cbxDeleteSearch.TabIndex = 8;
             this.toolTip1.SetToolTip(this.cbxDeleteSearch, "Fill in the event to delete ");
             this.cbxDeleteSearch.SelectedIndexChanged += new System.EventHandler(this.cbxDeleteSearch_SelectedIndexChanged);
@@ -639,10 +643,10 @@
             this.groupBox1.Controls.Add(this.dtpDeleteDate);
             this.groupBox1.ForeColor = System.Drawing.Color.White;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox1.Size = new System.Drawing.Size(588, 303);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox1.Size = new System.Drawing.Size(784, 373);
             this.groupBox1.TabIndex = 14;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Event Details";
@@ -653,9 +657,10 @@
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnDelete.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnDelete.Image = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
-            this.btnDelete.Location = new System.Drawing.Point(65, 193);
+            this.btnDelete.Location = new System.Drawing.Point(87, 238);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(100, 80);
+            this.btnDelete.Size = new System.Drawing.Size(133, 98);
             this.btnDelete.TabIndex = 15;
             this.btnDelete.TabStop = false;
             this.btnDelete.Click += new System.EventHandler(this.pictureBox3_Click);
@@ -666,21 +671,20 @@
             this.txtDeleteName.Enabled = false;
             this.txtDeleteName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDeleteName.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtDeleteName.Location = new System.Drawing.Point(334, 35);
-            this.txtDeleteName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDeleteName.Location = new System.Drawing.Point(445, 43);
+            this.txtDeleteName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDeleteName.Name = "txtDeleteName";
             this.txtDeleteName.ReadOnly = true;
-            this.txtDeleteName.Size = new System.Drawing.Size(103, 29);
+            this.txtDeleteName.Size = new System.Drawing.Size(136, 34);
             this.txtDeleteName.TabIndex = 3;
             // 
             // label2
             // 
             this.label2.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(54, 25);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Location = new System.Drawing.Point(72, 31);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(217, 45);
+            this.label2.Size = new System.Drawing.Size(289, 55);
             this.label2.TabIndex = 9;
             this.label2.Text = "Name of Event:";
             // 
@@ -690,12 +694,12 @@
             this.txtDeleteDesc.Enabled = false;
             this.txtDeleteDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDeleteDesc.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtDeleteDesc.Location = new System.Drawing.Point(334, 144);
-            this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDeleteDesc.Location = new System.Drawing.Point(445, 177);
+            this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDeleteDesc.Multiline = true;
             this.txtDeleteDesc.Name = "txtDeleteDesc";
             this.txtDeleteDesc.ReadOnly = true;
-            this.txtDeleteDesc.Size = new System.Drawing.Size(182, 97);
+            this.txtDeleteDesc.Size = new System.Drawing.Size(241, 118);
             this.txtDeleteDesc.TabIndex = 10;
             // 
             // label9
@@ -703,10 +707,9 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.ForeColor = System.Drawing.Color.White;
-            this.label9.Location = new System.Drawing.Point(54, 134);
-            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label9.Location = new System.Drawing.Point(72, 165);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(250, 37);
+            this.label9.Size = new System.Drawing.Size(310, 46);
             this.label9.TabIndex = 12;
             this.label9.Text = "Event Description:";
             // 
@@ -715,10 +718,9 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.White;
-            this.label6.Location = new System.Drawing.Point(54, 79);
-            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label6.Location = new System.Drawing.Point(72, 97);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(163, 37);
+            this.label6.Size = new System.Drawing.Size(200, 46);
             this.label6.TabIndex = 13;
             this.label6.Text = "Event Date:";
             // 
@@ -727,10 +729,10 @@
             this.dtpDeleteDate.Enabled = false;
             this.dtpDeleteDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpDeleteDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDeleteDate.Location = new System.Drawing.Point(334, 87);
-            this.dtpDeleteDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpDeleteDate.Location = new System.Drawing.Point(445, 107);
+            this.dtpDeleteDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpDeleteDate.Name = "dtpDeleteDate";
-            this.dtpDeleteDate.Size = new System.Drawing.Size(132, 29);
+            this.dtpDeleteDate.Size = new System.Drawing.Size(175, 34);
             this.dtpDeleteDate.TabIndex = 11;
             // 
             // dgvDelete
@@ -738,13 +740,13 @@
             this.dgvDelete.AllowUserToAddRows = false;
             this.dgvDelete.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDelete.Location = new System.Drawing.Point(61, 307);
-            this.dgvDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvDelete.Location = new System.Drawing.Point(81, 378);
+            this.dgvDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvDelete.Name = "dgvDelete";
             this.dgvDelete.ReadOnly = true;
             this.dgvDelete.RowHeadersWidth = 51;
             this.dgvDelete.RowTemplate.Height = 24;
-            this.dgvDelete.Size = new System.Drawing.Size(1021, 242);
+            this.dgvDelete.Size = new System.Drawing.Size(1361, 298);
             this.dgvDelete.TabIndex = 0;
             this.dgvDelete.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellClick_1);
             // 
@@ -752,325 +754,21 @@
             // 
             this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox5.Location = new System.Drawing.Point(613, 25);
+            this.pictureBox5.Location = new System.Drawing.Point(817, 31);
+            this.pictureBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(612, 469);
+            this.pictureBox5.Size = new System.Drawing.Size(816, 577);
             this.pictureBox5.TabIndex = 15;
             this.pictureBox5.TabStop = false;
-            // 
-            // tbcAllocateVol
-            // 
-            this.tbcAllocateVol.Controls.Add(this.dgvAllocateVol);
-            this.tbcAllocateVol.Controls.Add(this.panelAllocateVolunteerToAnEvent);
-            this.tbcAllocateVol.Location = new System.Drawing.Point(4, 26);
-            this.tbcAllocateVol.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tbcAllocateVol.Name = "tbcAllocateVol";
-            this.tbcAllocateVol.Size = new System.Drawing.Size(1160, 637);
-            this.tbcAllocateVol.TabIndex = 4;
-            this.tbcAllocateVol.Text = "Allocate Volunteers to an Event";
-            this.tbcAllocateVol.UseVisualStyleBackColor = true;
-            // 
-            // dgvAllocateVol
-            // 
-            this.dgvAllocateVol.AllowUserToAddRows = false;
-            this.dgvAllocateVol.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvAllocateVol.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAllocateVol.Location = new System.Drawing.Point(61, 307);
-            this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.dgvAllocateVol.Name = "dgvAllocateVol";
-            this.dgvAllocateVol.ReadOnly = true;
-            this.dgvAllocateVol.RowHeadersWidth = 51;
-            this.dgvAllocateVol.RowTemplate.Height = 24;
-            this.dgvAllocateVol.Size = new System.Drawing.Size(1021, 242);
-            this.dgvAllocateVol.TabIndex = 0;
-            this.dgvAllocateVol.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllocateVol_CellClick);
-            // 
-            // panelAllocateVolunteerToAnEvent
-            // 
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.btnAllocateVolunteer);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label20);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label19);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label12);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label15);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label22);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.txtHoursVol);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.cbxVolEvent);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.cbxVolFName);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.txtVolLName);
-            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.pictureBox6);
-            this.panelAllocateVolunteerToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelAllocateVolunteerToAnEvent.Location = new System.Drawing.Point(0, 0);
-            this.panelAllocateVolunteerToAnEvent.Name = "panelAllocateVolunteerToAnEvent";
-            this.panelAllocateVolunteerToAnEvent.Size = new System.Drawing.Size(1160, 637);
-            this.panelAllocateVolunteerToAnEvent.TabIndex = 13;
-            this.panelAllocateVolunteerToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateVolunteerToAnEvent_Paint);
-            // 
-            // btnAllocateVolunteer
-            // 
-            this.btnAllocateVolunteer.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
-            this.btnAllocateVolunteer.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAllocateVolunteer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.btnAllocateVolunteer.Image = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
-            this.btnAllocateVolunteer.Location = new System.Drawing.Point(580, 33);
-            this.btnAllocateVolunteer.Name = "btnAllocateVolunteer";
-            this.btnAllocateVolunteer.Size = new System.Drawing.Size(100, 80);
-            this.btnAllocateVolunteer.TabIndex = 18;
-            this.btnAllocateVolunteer.TabStop = false;
-            this.btnAllocateVolunteer.Click += new System.EventHandler(this.pictureBox9_Click);
-            // 
-            // label20
-            // 
-            this.label20.AutoSize = true;
-            this.label20.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.ForeColor = System.Drawing.Color.White;
-            this.label20.Location = new System.Drawing.Point(54, 189);
-            this.label20.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(258, 37);
-            this.label20.TabIndex = 16;
-            this.label20.Text = "Hours Volunteered";
-            // 
-            // label19
-            // 
-            this.label19.AutoSize = true;
-            this.label19.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label19.ForeColor = System.Drawing.Color.White;
-            this.label19.Location = new System.Drawing.Point(54, 134);
-            this.label19.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(281, 37);
-            this.label19.TabIndex = 15;
-            this.label19.Text = "Volunters Last Name";
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.BackColor = System.Drawing.Color.Transparent;
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(54, 79);
-            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(302, 37);
-            this.label12.TabIndex = 14;
-            this.label12.Text = "Volunteer First Name: ";
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.ForeColor = System.Drawing.Color.White;
-            this.label15.Location = new System.Drawing.Point(54, 25);
-            this.label15.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(220, 37);
-            this.label15.TabIndex = 13;
-            this.label15.Text = "Name of event: ";
-            // 
-            // label22
-            // 
-            this.label22.AutoSize = true;
-            this.label22.ForeColor = System.Drawing.Color.White;
-            this.label22.Location = new System.Drawing.Point(62, 288);
-            this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(234, 17);
-            this.label22.TabIndex = 12;
-            this.label22.Text = "[Confirm that volunteer is allocated]";
-            this.label22.Click += new System.EventHandler(this.label22_Click);
-            // 
-            // txtHoursVol
-            // 
-            this.txtHoursVol.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtHoursVol.Location = new System.Drawing.Point(364, 197);
-            this.txtHoursVol.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.txtHoursVol.Name = "txtHoursVol";
-            this.txtHoursVol.Size = new System.Drawing.Size(142, 29);
-            this.txtHoursVol.TabIndex = 11;
-            this.toolTip1.SetToolTip(this.txtHoursVol, "Enter the number of hours vulunteered");
-            // 
-            // cbxVolEvent
-            // 
-            this.cbxVolEvent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxVolEvent.FormattingEnabled = true;
-            this.cbxVolEvent.Location = new System.Drawing.Point(364, 33);
-            this.cbxVolEvent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbxVolEvent.Name = "cbxVolEvent";
-            this.cbxVolEvent.Size = new System.Drawing.Size(142, 29);
-            this.cbxVolEvent.TabIndex = 6;
-            this.toolTip1.SetToolTip(this.cbxVolEvent, "Fill in name of Event");
-            this.cbxVolEvent.TextChanged += new System.EventHandler(this.cbxVolEvent_TextChanged);
-            // 
-            // cbxVolFName
-            // 
-            this.cbxVolFName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxVolFName.FormattingEnabled = true;
-            this.cbxVolFName.Location = new System.Drawing.Point(364, 89);
-            this.cbxVolFName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbxVolFName.Name = "cbxVolFName";
-            this.cbxVolFName.Size = new System.Drawing.Size(142, 29);
-            this.cbxVolFName.TabIndex = 4;
-            this.toolTip1.SetToolTip(this.cbxVolFName, "Select a Volunteer");
-            // 
-            // txtVolLName
-            // 
-            this.txtVolLName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtVolLName.Location = new System.Drawing.Point(364, 142);
-            this.txtVolLName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.txtVolLName.Name = "txtVolLName";
-            this.txtVolLName.Size = new System.Drawing.Size(142, 29);
-            this.txtVolLName.TabIndex = 8;
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
-            this.pictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox6.Location = new System.Drawing.Point(613, 25);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(612, 469);
-            this.pictureBox6.TabIndex = 17;
-            this.pictureBox6.TabStop = false;
-            // 
-            // tbcAllocateDon
-            // 
-            this.tbcAllocateDon.Controls.Add(this.splitter1);
-            this.tbcAllocateDon.Controls.Add(this.dgvAllocateDon);
-            this.tbcAllocateDon.Controls.Add(this.panelAllocateDonationsToAnEvent);
-            this.tbcAllocateDon.Location = new System.Drawing.Point(4, 26);
-            this.tbcAllocateDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.tbcAllocateDon.Name = "tbcAllocateDon";
-            this.tbcAllocateDon.Size = new System.Drawing.Size(1160, 637);
-            this.tbcAllocateDon.TabIndex = 5;
-            this.tbcAllocateDon.Text = "Allocate Donations to an Event";
-            this.tbcAllocateDon.UseVisualStyleBackColor = true;
-            // 
-            // splitter1
-            // 
-            this.splitter1.Location = new System.Drawing.Point(0, 0);
-            this.splitter1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(2, 637);
-            this.splitter1.TabIndex = 0;
-            this.splitter1.TabStop = false;
-            // 
-            // dgvAllocateDon
-            // 
-            this.dgvAllocateDon.AllowUserToAddRows = false;
-            this.dgvAllocateDon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvAllocateDon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAllocateDon.Location = new System.Drawing.Point(61, 307);
-            this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.dgvAllocateDon.Name = "dgvAllocateDon";
-            this.dgvAllocateDon.ReadOnly = true;
-            this.dgvAllocateDon.RowHeadersWidth = 51;
-            this.dgvAllocateDon.RowTemplate.Height = 24;
-            this.dgvAllocateDon.Size = new System.Drawing.Size(1021, 242);
-            this.dgvAllocateDon.TabIndex = 8;
-            this.dgvAllocateDon.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllocateDon_CellClick);
-            // 
-            // panelAllocateDonationsToAnEvent
-            // 
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.label17);
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.btnAllocateDonations);
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.label16);
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.lblDonConfirm);
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.cbxDonEvent);
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.cbxDonType);
-            this.panelAllocateDonationsToAnEvent.Controls.Add(this.pictureBox7);
-            this.panelAllocateDonationsToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelAllocateDonationsToAnEvent.Location = new System.Drawing.Point(0, 0);
-            this.panelAllocateDonationsToAnEvent.Name = "panelAllocateDonationsToAnEvent";
-            this.panelAllocateDonationsToAnEvent.Size = new System.Drawing.Size(1160, 637);
-            this.panelAllocateDonationsToAnEvent.TabIndex = 17;
-            this.panelAllocateDonationsToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateDonationsToAnEvent_Paint);
-            // 
-            // label17
-            // 
-            this.label17.AutoSize = true;
-            this.label17.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label17.ForeColor = System.Drawing.Color.White;
-            this.label17.Location = new System.Drawing.Point(58, 81);
-            this.label17.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(213, 37);
-            this.label17.TabIndex = 18;
-            this.label17.Text = "Donation Type ";
-            // 
-            // btnAllocateDonations
-            // 
-            this.btnAllocateDonations.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
-            this.btnAllocateDonations.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAllocateDonations.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.btnAllocateDonations.Image = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
-            this.btnAllocateDonations.Location = new System.Drawing.Point(580, 33);
-            this.btnAllocateDonations.Name = "btnAllocateDonations";
-            this.btnAllocateDonations.Size = new System.Drawing.Size(100, 80);
-            this.btnAllocateDonations.TabIndex = 19;
-            this.btnAllocateDonations.TabStop = false;
-            this.btnAllocateDonations.Click += new System.EventHandler(this.pictureBox10_Click);
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.ForeColor = System.Drawing.Color.White;
-            this.label16.Location = new System.Drawing.Point(54, 25);
-            this.label16.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(222, 37);
-            this.label16.TabIndex = 17;
-            this.label16.Text = "Name Of Event: ";
-            // 
-            // lblDonConfirm
-            // 
-            this.lblDonConfirm.AutoSize = true;
-            this.lblDonConfirm.ForeColor = System.Drawing.Color.White;
-            this.lblDonConfirm.Location = new System.Drawing.Point(62, 288);
-            this.lblDonConfirm.Name = "lblDonConfirm";
-            this.lblDonConfirm.Size = new System.Drawing.Size(246, 17);
-            this.lblDonConfirm.TabIndex = 16;
-            this.lblDonConfirm.Text = "[Confirm that donations are allocated]";
-            // 
-            // cbxDonEvent
-            // 
-            this.cbxDonEvent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxDonEvent.FormattingEnabled = true;
-            this.cbxDonEvent.Location = new System.Drawing.Point(305, 33);
-            this.cbxDonEvent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbxDonEvent.Name = "cbxDonEvent";
-            this.cbxDonEvent.Size = new System.Drawing.Size(181, 29);
-            this.cbxDonEvent.TabIndex = 14;
-            this.toolTip1.SetToolTip(this.cbxDonEvent, "Select name of Event");
-            this.cbxDonEvent.TextChanged += new System.EventHandler(this.cbxDonEvent_TextChanged);
-            // 
-            // cbxDonType
-            // 
-            this.cbxDonType.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxDonType.FormattingEnabled = true;
-            this.cbxDonType.Location = new System.Drawing.Point(305, 89);
-            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.cbxDonType.Name = "cbxDonType";
-            this.cbxDonType.Size = new System.Drawing.Size(181, 29);
-            this.cbxDonType.TabIndex = 12;
-            this.toolTip1.SetToolTip(this.cbxDonType, "Select type of donation");
-            // 
-            // pictureBox7
-            // 
-            this.pictureBox7.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
-            this.pictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox7.Location = new System.Drawing.Point(613, 25);
-            this.pictureBox7.Name = "pictureBox7";
-            this.pictureBox7.Size = new System.Drawing.Size(612, 469);
-            this.pictureBox7.TabIndex = 18;
-            this.pictureBox7.TabStop = false;
             // 
             // tbcRecordAtt
             // 
             this.tbcRecordAtt.Controls.Add(this.dgvRecordAtt);
             this.tbcRecordAtt.Controls.Add(this.panelRecordNumberOfAttendees);
-            this.tbcRecordAtt.Location = new System.Drawing.Point(4, 26);
-            this.tbcRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcRecordAtt.Location = new System.Drawing.Point(4, 30);
+            this.tbcRecordAtt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tbcRecordAtt.Name = "tbcRecordAtt";
-            this.tbcRecordAtt.Size = new System.Drawing.Size(1160, 637);
+            this.tbcRecordAtt.Size = new System.Drawing.Size(1549, 787);
             this.tbcRecordAtt.TabIndex = 6;
             this.tbcRecordAtt.Text = "Record Number of Atendees";
             this.tbcRecordAtt.UseVisualStyleBackColor = true;
@@ -1080,13 +778,13 @@
             this.dgvRecordAtt.AllowUserToAddRows = false;
             this.dgvRecordAtt.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvRecordAtt.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvRecordAtt.Location = new System.Drawing.Point(61, 307);
-            this.dgvRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvRecordAtt.Location = new System.Drawing.Point(81, 378);
+            this.dgvRecordAtt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvRecordAtt.Name = "dgvRecordAtt";
             this.dgvRecordAtt.ReadOnly = true;
             this.dgvRecordAtt.RowHeadersWidth = 51;
             this.dgvRecordAtt.RowTemplate.Height = 24;
-            this.dgvRecordAtt.Size = new System.Drawing.Size(1021, 242);
+            this.dgvRecordAtt.Size = new System.Drawing.Size(1361, 298);
             this.dgvRecordAtt.TabIndex = 4;
             this.dgvRecordAtt.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRecordAtt_CellClick);
             // 
@@ -1100,8 +798,9 @@
             this.panelRecordNumberOfAttendees.Controls.Add(this.nudRecordAtt);
             this.panelRecordNumberOfAttendees.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelRecordNumberOfAttendees.Location = new System.Drawing.Point(0, 0);
+            this.panelRecordNumberOfAttendees.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelRecordNumberOfAttendees.Name = "panelRecordNumberOfAttendees";
-            this.panelRecordNumberOfAttendees.Size = new System.Drawing.Size(1160, 637);
+            this.panelRecordNumberOfAttendees.Size = new System.Drawing.Size(1549, 787);
             this.panelRecordNumberOfAttendees.TabIndex = 6;
             this.panelRecordNumberOfAttendees.Paint += new System.Windows.Forms.PaintEventHandler(this.panelRecordNumberOfAttendees_Paint);
             // 
@@ -1111,9 +810,10 @@
             this.btnRecordAttendance.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnRecordAttendance.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.btnRecordAttendance.Image = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
-            this.btnRecordAttendance.Location = new System.Drawing.Point(65, 193);
+            this.btnRecordAttendance.Location = new System.Drawing.Point(87, 238);
+            this.btnRecordAttendance.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnRecordAttendance.Name = "btnRecordAttendance";
-            this.btnRecordAttendance.Size = new System.Drawing.Size(100, 80);
+            this.btnRecordAttendance.Size = new System.Drawing.Size(133, 98);
             this.btnRecordAttendance.TabIndex = 20;
             this.btnRecordAttendance.TabStop = false;
             this.btnRecordAttendance.Click += new System.EventHandler(this.pictureBox9_Click_1);
@@ -1122,9 +822,10 @@
             // 
             this.pictureBox8.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
             this.pictureBox8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox8.Location = new System.Drawing.Point(619, -73);
+            this.pictureBox8.Location = new System.Drawing.Point(825, -90);
+            this.pictureBox8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(612, 469);
+            this.pictureBox8.Size = new System.Drawing.Size(816, 577);
             this.pictureBox8.TabIndex = 7;
             this.pictureBox8.TabStop = false;
             // 
@@ -1133,10 +834,9 @@
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label18.ForeColor = System.Drawing.Color.White;
-            this.label18.Location = new System.Drawing.Point(54, 79);
-            this.label18.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label18.Location = new System.Drawing.Point(72, 97);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(293, 37);
+            this.label18.Size = new System.Drawing.Size(363, 46);
             this.label18.TabIndex = 6;
             this.label18.Text = "Number of Attendees";
             // 
@@ -1144,10 +844,10 @@
             // 
             this.cbxRecordAtt.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxRecordAtt.FormattingEnabled = true;
-            this.cbxRecordAtt.Location = new System.Drawing.Point(369, 33);
-            this.cbxRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxRecordAtt.Location = new System.Drawing.Point(492, 41);
+            this.cbxRecordAtt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbxRecordAtt.Name = "cbxRecordAtt";
-            this.cbxRecordAtt.Size = new System.Drawing.Size(128, 29);
+            this.cbxRecordAtt.Size = new System.Drawing.Size(169, 36);
             this.cbxRecordAtt.TabIndex = 1;
             this.toolTip1.SetToolTip(this.cbxRecordAtt, "Select name of Event");
             this.cbxRecordAtt.SelectedIndexChanged += new System.EventHandler(this.cbxRecordAtt_SelectedIndexChanged);
@@ -1158,27 +858,313 @@
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label13.ForeColor = System.Drawing.Color.White;
-            this.label13.Location = new System.Drawing.Point(54, 25);
-            this.label13.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label13.Location = new System.Drawing.Point(72, 31);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(205, 37);
+            this.label13.Size = new System.Drawing.Size(253, 46);
             this.label13.TabIndex = 0;
             this.label13.Text = "Name of Event";
             // 
             // nudRecordAtt
             // 
             this.nudRecordAtt.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudRecordAtt.Location = new System.Drawing.Point(369, 87);
-            this.nudRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudRecordAtt.Location = new System.Drawing.Point(492, 107);
+            this.nudRecordAtt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.nudRecordAtt.Maximum = new decimal(new int[] {
             10000,
             0,
             0,
             0});
             this.nudRecordAtt.Name = "nudRecordAtt";
-            this.nudRecordAtt.Size = new System.Drawing.Size(128, 29);
+            this.nudRecordAtt.Size = new System.Drawing.Size(171, 34);
             this.nudRecordAtt.TabIndex = 2;
             this.toolTip1.SetToolTip(this.nudRecordAtt, "Enter number of attedees");
+            // 
+            // tbcAllocateVol
+            // 
+            this.tbcAllocateVol.Controls.Add(this.dgvAllocateVol);
+            this.tbcAllocateVol.Controls.Add(this.panelAllocateVolunteerToAnEvent);
+            this.tbcAllocateVol.Location = new System.Drawing.Point(4, 30);
+            this.tbcAllocateVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.tbcAllocateVol.Name = "tbcAllocateVol";
+            this.tbcAllocateVol.Size = new System.Drawing.Size(1549, 787);
+            this.tbcAllocateVol.TabIndex = 4;
+            this.tbcAllocateVol.Text = "Allocate Volunteers to an Event";
+            this.tbcAllocateVol.UseVisualStyleBackColor = true;
+            // 
+            // dgvAllocateVol
+            // 
+            this.dgvAllocateVol.AllowUserToAddRows = false;
+            this.dgvAllocateVol.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAllocateVol.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAllocateVol.Location = new System.Drawing.Point(81, 378);
+            this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvAllocateVol.Name = "dgvAllocateVol";
+            this.dgvAllocateVol.ReadOnly = true;
+            this.dgvAllocateVol.RowHeadersWidth = 51;
+            this.dgvAllocateVol.RowTemplate.Height = 24;
+            this.dgvAllocateVol.Size = new System.Drawing.Size(1361, 298);
+            this.dgvAllocateVol.TabIndex = 0;
+            this.dgvAllocateVol.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllocateVol_CellClick);
+            // 
+            // panelAllocateVolunteerToAnEvent
+            // 
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.btnAllocateVolunteer);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label20);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label12);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label15);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.label22);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.txtHoursVol);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.cbxVolEvent);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.cbxVolFName);
+            this.panelAllocateVolunteerToAnEvent.Controls.Add(this.pictureBox6);
+            this.panelAllocateVolunteerToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelAllocateVolunteerToAnEvent.Location = new System.Drawing.Point(0, 0);
+            this.panelAllocateVolunteerToAnEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelAllocateVolunteerToAnEvent.Name = "panelAllocateVolunteerToAnEvent";
+            this.panelAllocateVolunteerToAnEvent.Size = new System.Drawing.Size(1549, 787);
+            this.panelAllocateVolunteerToAnEvent.TabIndex = 13;
+            this.panelAllocateVolunteerToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateVolunteerToAnEvent_Paint);
+            // 
+            // btnAllocateVolunteer
+            // 
+            this.btnAllocateVolunteer.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
+            this.btnAllocateVolunteer.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAllocateVolunteer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.btnAllocateVolunteer.Image = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
+            this.btnAllocateVolunteer.Location = new System.Drawing.Point(773, 41);
+            this.btnAllocateVolunteer.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAllocateVolunteer.Name = "btnAllocateVolunteer";
+            this.btnAllocateVolunteer.Size = new System.Drawing.Size(133, 98);
+            this.btnAllocateVolunteer.TabIndex = 18;
+            this.btnAllocateVolunteer.TabStop = false;
+            this.btnAllocateVolunteer.Click += new System.EventHandler(this.pictureBox9_Click);
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label20.ForeColor = System.Drawing.Color.White;
+            this.label20.Location = new System.Drawing.Point(78, 169);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(322, 46);
+            this.label20.TabIndex = 16;
+            this.label20.Text = "Hours Volunteered";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.BackColor = System.Drawing.Color.Transparent;
+            this.label12.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.ForeColor = System.Drawing.Color.White;
+            this.label12.Location = new System.Drawing.Point(72, 97);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(377, 46);
+            this.label12.TabIndex = 14;
+            this.label12.Text = "Volunteer First Name: ";
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.ForeColor = System.Drawing.Color.White;
+            this.label15.Location = new System.Drawing.Point(72, 31);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(271, 46);
+            this.label15.TabIndex = 13;
+            this.label15.Text = "Name of event: ";
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.ForeColor = System.Drawing.Color.White;
+            this.label22.Location = new System.Drawing.Point(83, 354);
+            this.label22.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(302, 23);
+            this.label22.TabIndex = 12;
+            this.label22.Text = "[Confirm that volunteer is allocated]";
+            this.label22.Click += new System.EventHandler(this.label22_Click);
+            // 
+            // txtHoursVol
+            // 
+            this.txtHoursVol.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtHoursVol.Location = new System.Drawing.Point(485, 180);
+            this.txtHoursVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtHoursVol.Name = "txtHoursVol";
+            this.txtHoursVol.Size = new System.Drawing.Size(188, 34);
+            this.txtHoursVol.TabIndex = 11;
+            this.toolTip1.SetToolTip(this.txtHoursVol, "Enter the number of hours vulunteered");
+            // 
+            // cbxVolEvent
+            // 
+            this.cbxVolEvent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxVolEvent.FormattingEnabled = true;
+            this.cbxVolEvent.Location = new System.Drawing.Point(485, 41);
+            this.cbxVolEvent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cbxVolEvent.Name = "cbxVolEvent";
+            this.cbxVolEvent.Size = new System.Drawing.Size(188, 36);
+            this.cbxVolEvent.TabIndex = 6;
+            this.toolTip1.SetToolTip(this.cbxVolEvent, "Fill in name of Event");
+            this.cbxVolEvent.TextChanged += new System.EventHandler(this.cbxVolEvent_TextChanged);
+            // 
+            // cbxVolFName
+            // 
+            this.cbxVolFName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxVolFName.FormattingEnabled = true;
+            this.cbxVolFName.Location = new System.Drawing.Point(485, 110);
+            this.cbxVolFName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cbxVolFName.Name = "cbxVolFName";
+            this.cbxVolFName.Size = new System.Drawing.Size(188, 36);
+            this.cbxVolFName.TabIndex = 4;
+            this.toolTip1.SetToolTip(this.cbxVolFName, "Select a Volunteer");
+            // 
+            // pictureBox6
+            // 
+            this.pictureBox6.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
+            this.pictureBox6.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox6.Location = new System.Drawing.Point(817, 31);
+            this.pictureBox6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox6.Name = "pictureBox6";
+            this.pictureBox6.Size = new System.Drawing.Size(816, 577);
+            this.pictureBox6.TabIndex = 17;
+            this.pictureBox6.TabStop = false;
+            // 
+            // tbcAllocateDon
+            // 
+            this.tbcAllocateDon.Controls.Add(this.splitter1);
+            this.tbcAllocateDon.Controls.Add(this.panelAllocateDonationsToAnEvent);
+            this.tbcAllocateDon.Location = new System.Drawing.Point(4, 30);
+            this.tbcAllocateDon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.tbcAllocateDon.Name = "tbcAllocateDon";
+            this.tbcAllocateDon.Size = new System.Drawing.Size(1549, 787);
+            this.tbcAllocateDon.TabIndex = 5;
+            this.tbcAllocateDon.Text = "Allocate Donations to an Event";
+            this.tbcAllocateDon.UseVisualStyleBackColor = true;
+            // 
+            // splitter1
+            // 
+            this.splitter1.Location = new System.Drawing.Point(0, 0);
+            this.splitter1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.splitter1.Name = "splitter1";
+            this.splitter1.Size = new System.Drawing.Size(3, 787);
+            this.splitter1.TabIndex = 0;
+            this.splitter1.TabStop = false;
+            // 
+            // dgvAllocateDon
+            // 
+            this.dgvAllocateDon.AllowUserToAddRows = false;
+            this.dgvAllocateDon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAllocateDon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAllocateDon.Location = new System.Drawing.Point(80, 418);
+            this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvAllocateDon.Name = "dgvAllocateDon";
+            this.dgvAllocateDon.ReadOnly = true;
+            this.dgvAllocateDon.RowHeadersWidth = 51;
+            this.dgvAllocateDon.RowTemplate.Height = 24;
+            this.dgvAllocateDon.Size = new System.Drawing.Size(1361, 298);
+            this.dgvAllocateDon.TabIndex = 8;
+            this.dgvAllocateDon.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllocateDon_CellClick);
+            // 
+            // panelAllocateDonationsToAnEvent
+            // 
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.nupAllocateDon);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.label14);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.dgvAllocateDon);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.label17);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.btnAllocateDonations);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.label16);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.lblDonConfirm);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.cbxDonEvent);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.cbxDonType);
+            this.panelAllocateDonationsToAnEvent.Controls.Add(this.pictureBox7);
+            this.panelAllocateDonationsToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelAllocateDonationsToAnEvent.Location = new System.Drawing.Point(0, 0);
+            this.panelAllocateDonationsToAnEvent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panelAllocateDonationsToAnEvent.Name = "panelAllocateDonationsToAnEvent";
+            this.panelAllocateDonationsToAnEvent.Size = new System.Drawing.Size(1549, 787);
+            this.panelAllocateDonationsToAnEvent.TabIndex = 17;
+            this.panelAllocateDonationsToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateDonationsToAnEvent_Paint);
+            // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.ForeColor = System.Drawing.Color.White;
+            this.label17.Location = new System.Drawing.Point(77, 100);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(263, 46);
+            this.label17.TabIndex = 18;
+            this.label17.Text = "Donation Type ";
+            // 
+            // btnAllocateDonations
+            // 
+            this.btnAllocateDonations.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
+            this.btnAllocateDonations.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAllocateDonations.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.btnAllocateDonations.Image = global::CSEDonationAndProjectTracker.Properties.Resources.AllocateGreyScale;
+            this.btnAllocateDonations.Location = new System.Drawing.Point(773, 41);
+            this.btnAllocateDonations.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAllocateDonations.Name = "btnAllocateDonations";
+            this.btnAllocateDonations.Size = new System.Drawing.Size(133, 98);
+            this.btnAllocateDonations.TabIndex = 19;
+            this.btnAllocateDonations.TabStop = false;
+            this.btnAllocateDonations.Click += new System.EventHandler(this.pictureBox10_Click);
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.ForeColor = System.Drawing.Color.White;
+            this.label16.Location = new System.Drawing.Point(72, 31);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(277, 46);
+            this.label16.TabIndex = 17;
+            this.label16.Text = "Name Of Event: ";
+            // 
+            // lblDonConfirm
+            // 
+            this.lblDonConfirm.AutoSize = true;
+            this.lblDonConfirm.ForeColor = System.Drawing.Color.White;
+            this.lblDonConfirm.Location = new System.Drawing.Point(83, 354);
+            this.lblDonConfirm.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblDonConfirm.Name = "lblDonConfirm";
+            this.lblDonConfirm.Size = new System.Drawing.Size(318, 23);
+            this.lblDonConfirm.TabIndex = 16;
+            this.lblDonConfirm.Text = "[Confirm that donations are allocated]";
+            // 
+            // cbxDonEvent
+            // 
+            this.cbxDonEvent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxDonEvent.FormattingEnabled = true;
+            this.cbxDonEvent.Location = new System.Drawing.Point(431, 31);
+            this.cbxDonEvent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cbxDonEvent.Name = "cbxDonEvent";
+            this.cbxDonEvent.Size = new System.Drawing.Size(240, 36);
+            this.cbxDonEvent.TabIndex = 14;
+            this.toolTip1.SetToolTip(this.cbxDonEvent, "Select name of Event");
+            this.cbxDonEvent.TextChanged += new System.EventHandler(this.cbxDonEvent_TextChanged);
+            // 
+            // cbxDonType
+            // 
+            this.cbxDonType.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxDonType.FormattingEnabled = true;
+            this.cbxDonType.Location = new System.Drawing.Point(431, 103);
+            this.cbxDonType.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cbxDonType.Name = "cbxDonType";
+            this.cbxDonType.Size = new System.Drawing.Size(240, 36);
+            this.cbxDonType.TabIndex = 12;
+            this.toolTip1.SetToolTip(this.cbxDonType, "Select type of donation");
+            // 
+            // pictureBox7
+            // 
+            this.pictureBox7.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.EventsGreyScale;
+            this.pictureBox7.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox7.Location = new System.Drawing.Point(817, 31);
+            this.pictureBox7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox7.Name = "pictureBox7";
+            this.pictureBox7.Size = new System.Drawing.Size(816, 577);
+            this.pictureBox7.TabIndex = 18;
+            this.pictureBox7.TabStop = false;
             // 
             // directorySearcher1
             // 
@@ -1195,17 +1181,19 @@
             this.panelTop.Controls.Add(this.panelContainsMinimiseControls);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1040, 51);
+            this.panelTop.Size = new System.Drawing.Size(1387, 62);
             this.panelTop.TabIndex = 1;
             // 
             // pictureBox2
             // 
             this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
             this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox2.Location = new System.Drawing.Point(12, 3);
+            this.pictureBox2.Location = new System.Drawing.Point(16, 4);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(42, 42);
+            this.pictureBox2.Size = new System.Drawing.Size(56, 52);
             this.pictureBox2.TabIndex = 2;
             this.pictureBox2.TabStop = false;
             // 
@@ -1214,9 +1202,10 @@
             this.lblHeading.AutoSize = true;
             this.lblHeading.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHeading.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.lblHeading.Location = new System.Drawing.Point(60, 0);
+            this.lblHeading.Location = new System.Drawing.Point(80, 0);
+            this.lblHeading.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHeading.Name = "lblHeading";
-            this.lblHeading.Size = new System.Drawing.Size(116, 45);
+            this.lblHeading.Size = new System.Drawing.Size(146, 54);
             this.lblHeading.TabIndex = 1;
             this.lblHeading.Text = "Events";
             // 
@@ -1226,9 +1215,10 @@
             this.panelContainsMinimiseControls.Controls.Add(this.btnMaximise);
             this.panelContainsMinimiseControls.Controls.Add(this.btnMinimise);
             this.panelContainsMinimiseControls.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panelContainsMinimiseControls.Location = new System.Drawing.Point(911, 0);
+            this.panelContainsMinimiseControls.Location = new System.Drawing.Point(1216, 0);
+            this.panelContainsMinimiseControls.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panelContainsMinimiseControls.Name = "panelContainsMinimiseControls";
-            this.panelContainsMinimiseControls.Size = new System.Drawing.Size(127, 49);
+            this.panelContainsMinimiseControls.Size = new System.Drawing.Size(169, 60);
             this.panelContainsMinimiseControls.TabIndex = 0;
             // 
             // btnClose
@@ -1236,9 +1226,10 @@
             this.btnClose.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Close;
             this.btnClose.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnClose.Location = new System.Drawing.Point(83, 9);
+            this.btnClose.Location = new System.Drawing.Point(111, 11);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(32, 32);
+            this.btnClose.Size = new System.Drawing.Size(43, 39);
             this.btnClose.TabIndex = 2;
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -1248,9 +1239,10 @@
             this.btnMaximise.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Maximise;
             this.btnMaximise.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnMaximise.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnMaximise.Location = new System.Drawing.Point(41, 9);
+            this.btnMaximise.Location = new System.Drawing.Point(55, 11);
+            this.btnMaximise.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMaximise.Name = "btnMaximise";
-            this.btnMaximise.Size = new System.Drawing.Size(32, 32);
+            this.btnMaximise.Size = new System.Drawing.Size(43, 39);
             this.btnMaximise.TabIndex = 1;
             this.btnMaximise.UseVisualStyleBackColor = true;
             // 
@@ -1259,23 +1251,47 @@
             this.btnMinimise.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_Minimise;
             this.btnMinimise.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnMinimise.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnMinimise.Location = new System.Drawing.Point(3, 9);
+            this.btnMinimise.Location = new System.Drawing.Point(4, 11);
+            this.btnMinimise.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMinimise.Name = "btnMinimise";
-            this.btnMinimise.Size = new System.Drawing.Size(32, 32);
+            this.btnMinimise.Size = new System.Drawing.Size(43, 39);
             this.btnMinimise.TabIndex = 0;
             this.btnMinimise.UseVisualStyleBackColor = true;
             this.btnMinimise.Click += new System.EventHandler(this.btnMinimise_Click);
             // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.ForeColor = System.Drawing.Color.White;
+            this.label14.Location = new System.Drawing.Point(72, 165);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(320, 46);
+            this.label14.TabIndex = 20;
+            this.label14.Text = "Quantity Allocated";
+            // 
+            // nupAllocateDon
+            // 
+            this.nupAllocateDon.Location = new System.Drawing.Point(431, 165);
+            this.nupAllocateDon.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nupAllocateDon.Name = "nupAllocateDon";
+            this.nupAllocateDon.Size = new System.Drawing.Size(120, 29);
+            this.nupAllocateDon.TabIndex = 21;
+            // 
             // frmMaintainEvents
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
-            this.ClientSize = new System.Drawing.Size(1040, 640);
+            this.ClientSize = new System.Drawing.Size(1387, 788);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.tabControl1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "frmMaintainEvents";
             this.Text = "Maintain Events";
             this.tabControl1.ResumeLayout(false);
@@ -1306,6 +1322,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.btnDelete)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
+            this.tbcRecordAtt.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvRecordAtt)).EndInit();
+            this.panelRecordNumberOfAttendees.ResumeLayout(false);
+            this.panelRecordNumberOfAttendees.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.btnRecordAttendance)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudRecordAtt)).EndInit();
             this.tbcAllocateVol.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllocateVol)).EndInit();
             this.panelAllocateVolunteerToAnEvent.ResumeLayout(false);
@@ -1318,17 +1341,11 @@
             this.panelAllocateDonationsToAnEvent.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnAllocateDonations)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).EndInit();
-            this.tbcRecordAtt.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRecordAtt)).EndInit();
-            this.panelRecordNumberOfAttendees.ResumeLayout(false);
-            this.panelRecordNumberOfAttendees.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.btnRecordAttendance)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudRecordAtt)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.panelContainsMinimiseControls.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.nupAllocateDon)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1425,7 +1442,7 @@
         private System.Windows.Forms.PictureBox btnAllocateDonations;
         private System.Windows.Forms.PictureBox btnRecordAttendance;
         private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.TextBox txtVolLName;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.NumericUpDown nupAllocateDon;
     }
 }
