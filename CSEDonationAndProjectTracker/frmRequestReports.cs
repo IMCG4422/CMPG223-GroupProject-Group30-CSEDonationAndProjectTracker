@@ -40,6 +40,7 @@ namespace CSEDonationAndProjectTracker
 
                 LoadAllEvents();
                 UpdateStatus();
+                FilterByDateRange();
             }
             catch (SqlException ex)
             {
@@ -51,17 +52,22 @@ namespace CSEDonationAndProjectTracker
         {
             if (eventsTable != null)
             {
-                int visibleRows = eventsTable.DefaultView.Count;
+                int visibleRows = eventsTable.DefaultView.Count;  // filtered rows
+                int totalRows = eventsTable.Rows.Count;           // total rows in table
 
-                // Show "No events found" if 0 rows
-                string rowText = visibleRows == 0 ? "No events found" : $"Events shown: {visibleRows}";
+                string rowText = visibleRows == 0
+                    ? "No events found"
+                    : $"{visibleRows} out of {totalRows} events";
 
-                // Determine sort order
+                //  sort order
                 string sortOrder = "None";
-                if (rbnAsc.Checked) sortOrder = "ASC";
-                else if (rbnDesc.Checked) sortOrder = "DESC";
+                if (rbnAsc.Checked) 
+                    sortOrder = "ASC";
+                else if (rbnDesc.Checked) 
+                    sortOrder = "DESC";
 
-                lblOutput.Text = $"{rowText} | Sort: {sortOrder}";
+                lblOutput.Text = rowText;
+                lblOrder.Text = $"Data is sorted in {sortOrder} order";
             }
         }
 
@@ -80,7 +86,6 @@ namespace CSEDonationAndProjectTracker
 
                 dgvReport.DataSource = eventsTable;
 
-                // Apply initial filter
                 FilterByDateRange();
 
                 UpdateStatus();
@@ -104,7 +109,6 @@ namespace CSEDonationAndProjectTracker
 
                 dgvReport.DataSource = eventsTable;
 
-                // Apply filter if checkbox is checked
                 FilterByDateRange();
             }
         }
@@ -150,7 +154,7 @@ namespace CSEDonationAndProjectTracker
                         string[] cells = new string[dgv.Columns.Count];
                         for (int i = 0; i < dgv.Columns.Count; i++)
                         {
-                            // Handle commas and quotes in cell text
+                  
                             string cellValue = row.Cells[i].Value?.ToString() ?? "";
                             if (cellValue.Contains(",") || cellValue.Contains("\""))
                             {
@@ -189,50 +193,37 @@ namespace CSEDonationAndProjectTracker
         {
             if (eventsTable != null)
             {
-                if (chkFilterByDate.Checked)
-                {
-                    DateTime startDate = dtpStartDate.Value.Date;
-                    DateTime endDate = dtpEndDate.Value.Date;
+                DateTime startDate = dtpStartDate.Value.Date;
+                DateTime endDate = dtpEndDate.Value.Date;
 
-                    string filter = string.Format("[Event_Date] >= #{0}# AND [Event_Date] <= #{1}#",
-                                                 startDate.ToString("MM/dd/yyyy"),
-                                                 endDate.ToString("MM/dd/yyyy"));
+                string filter = string.Format("[Event_Date] >= #{0}# AND [Event_Date] <= #{1}#",
+                                             startDate.ToString("MM/dd/yyyy"),
+                                             endDate.ToString("MM/dd/yyyy"));
 
-                    eventsTable.DefaultView.RowFilter = filter;
-                }
-                else
-                {
-                    // Show all events when checkbox is unchecked
-                    eventsTable.DefaultView.RowFilter = string.Empty;
-                }
+                eventsTable.DefaultView.RowFilter = filter;
             }
         }
 
+        /*
         private void chkFilterByDate_CheckedChanged(object sender, EventArgs e)
         {
             FilterByDateRange();
 
             UpdateStatus();
-        }
+        }*/
 
         private void dtpStartDate_ValueChanged(object sender, EventArgs e)
-        {
-            if (chkFilterByDate.Checked)
-            {
-                FilterByDateRange();
-                UpdateStatus();
-            }
-                
+        {        
+             FilterByDateRange();
+             UpdateStatus();               
         }
 
         private void dtpEndDate_ValueChanged(object sender, EventArgs e)
         {
-            if (chkFilterByDate.Checked)
-            {
-                FilterByDateRange();
-                UpdateStatus();
-            }
-               
+            
+            FilterByDateRange();
+            UpdateStatus();
+                           
         }
 
         private void btnClose_Click(object sender, EventArgs e)

@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.chkFilterByDate = new System.Windows.Forms.CheckBox();
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.label6 = new System.Windows.Forms.Label();
@@ -39,10 +38,11 @@
             this.label5 = new System.Windows.Forms.Label();
             this.dgvReport = new System.Windows.Forms.DataGridView();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.btnClose = new System.Windows.Forms.Button();
             this.lblOutput = new System.Windows.Forms.Label();
             this.btnCSV = new System.Windows.Forms.Button();
             this.btnGenerate = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
+            this.lblOrder = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).BeginInit();
@@ -51,7 +51,6 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Controls.Add(this.chkFilterByDate);
             this.groupBox1.Controls.Add(this.dtpEndDate);
             this.groupBox1.Controls.Add(this.dtpStartDate);
             this.groupBox1.Controls.Add(this.label6);
@@ -62,18 +61,7 @@
             this.groupBox1.Size = new System.Drawing.Size(480, 194);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
-            // 
-            // chkFilterByDate
-            // 
-            this.chkFilterByDate.AutoSize = true;
-            this.chkFilterByDate.Location = new System.Drawing.Point(351, 66);
-            this.chkFilterByDate.Name = "chkFilterByDate";
-            this.chkFilterByDate.Size = new System.Drawing.Size(89, 17);
-            this.chkFilterByDate.TabIndex = 11;
-            this.chkFilterByDate.Text = "Filter By Date";
-            this.chkFilterByDate.UseVisualStyleBackColor = true;
-            this.chkFilterByDate.CheckedChanged += new System.EventHandler(this.chkFilterByDate_CheckedChanged);
+            this.groupBox1.Text = "Filter By:";
             // 
             // dtpEndDate
             // 
@@ -170,10 +158,20 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Output";
             // 
+            // btnClose
+            // 
+            this.btnClose.Location = new System.Drawing.Point(332, 229);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(75, 23);
+            this.btnClose.TabIndex = 10;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
             // lblOutput
             // 
             this.lblOutput.AutoSize = true;
-            this.lblOutput.Location = new System.Drawing.Point(608, 234);
+            this.lblOutput.Location = new System.Drawing.Point(527, 234);
             this.lblOutput.Name = "lblOutput";
             this.lblOutput.Size = new System.Drawing.Size(13, 13);
             this.lblOutput.TabIndex = 9;
@@ -198,21 +196,21 @@
             this.btnGenerate.Text = "Generate Graph";
             this.btnGenerate.UseVisualStyleBackColor = true;
             // 
-            // btnClose
+            // lblOrder
             // 
-            this.btnClose.Location = new System.Drawing.Point(332, 229);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(75, 23);
-            this.btnClose.TabIndex = 10;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            this.lblOrder.AutoSize = true;
+            this.lblOrder.Location = new System.Drawing.Point(158, 232);
+            this.lblOrder.Name = "lblOrder";
+            this.lblOrder.Size = new System.Drawing.Size(13, 13);
+            this.lblOrder.TabIndex = 10;
+            this.lblOrder.Text = "[]";
             // 
             // frmRequestReports
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 525);
+            this.Controls.Add(this.lblOrder);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
             this.Name = "frmRequestReports";
@@ -226,6 +224,7 @@
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -244,7 +243,7 @@
         private System.Windows.Forms.DateTimePicker dtpEndDate;
         private System.Windows.Forms.DateTimePicker dtpStartDate;
         private System.Windows.Forms.Label lblOutput;
-        private System.Windows.Forms.CheckBox chkFilterByDate;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Label lblOrder;
     }
 }
