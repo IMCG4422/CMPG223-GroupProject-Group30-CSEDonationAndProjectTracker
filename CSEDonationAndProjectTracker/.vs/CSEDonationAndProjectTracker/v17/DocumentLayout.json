@@ -1,21 +1,21 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\",
+  "WorkspaceRootPath": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainsponsors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\users\\uko\\documents\\github\\csedonationandprojecttracker\\csedonationandprojecttracker\\frmmaintainsponsors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainsponsors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainsponsors.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainsponsors.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\cmpg223_project\\csedonationandprojecttracker\\csedonationandprojecttracker\\frmmaintainsponsors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainsponsors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainsponsors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainsponsors.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainsponsors.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -26,23 +26,15 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 3,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
+              "DocumentMoniker": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
+              "ToolTip": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeToolTip": "Form1.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAgwDQAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -51,11 +43,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "frmMaintainSponsors.Designer.cs",
-              "DocumentMoniker": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.Designer.cs",
               "RelativeDocumentMoniker": "frmMaintainSponsors.Designer.cs",
-              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.Designer.cs",
+              "ToolTip": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.Designer.cs",
               "RelativeToolTip": "frmMaintainSponsors.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -64,11 +56,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "frmMaintainSponsors.cs [Design]",
-              "DocumentMoniker": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
+              "DocumentMoniker": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
               "RelativeDocumentMoniker": "frmMaintainSponsors.cs",
-              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
+              "ToolTip": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
               "RelativeToolTip": "frmMaintainSponsors.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-29T16:41:15.225Z",
@@ -78,11 +70,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "frmMaintainSponsors.cs",
-              "DocumentMoniker": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
+              "DocumentMoniker": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
               "RelativeDocumentMoniker": "frmMaintainSponsors.cs",
-              "ToolTip": "C:\\CMPG223_Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
+              "ToolTip": "C:\\Users\\Uko\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
               "RelativeToolTip": "frmMaintainSponsors.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAqwDgAAABLAAAAAAAAAA==",
+              "ViewState": "AgIAAOkBAAAAAAAAAAAswAACAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-28T06:40:34.729Z",
               "EditorCaption": ""

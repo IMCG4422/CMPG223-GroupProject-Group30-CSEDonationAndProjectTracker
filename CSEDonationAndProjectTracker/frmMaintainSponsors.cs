@@ -15,7 +15,7 @@ namespace CSEDonationAndProjectTracker
     public partial class frmMaintainSponsors : Form
     {
         //private static readonly string conStr = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
-        private static readonly string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase1;Integrated Security=True";
+        private static readonly string conStr = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
 
         DataTable allSponsors = new DataTable();
         DataTable deleteSponsors = new DataTable();
@@ -42,6 +42,8 @@ namespace CSEDonationAndProjectTracker
 
         private void frmMaintainSponsors_Load(object sender, EventArgs e)
         {
+            cbxDeleteSponsor.TextChanged += cbxDeleteSponsor_TextChanged;
+
 
             LoadSponsors();
             LoadDeleteTab();
@@ -492,7 +494,23 @@ namespace CSEDonationAndProjectTracker
 
         private void cbxDeleteSponsor_TextChanged(object sender, EventArgs e)
         {
+           /* string filterText = cbxDeleteSponsor.Text.Trim();
 
+            if (string.IsNullOrEmpty(filterText))
+            {
+                // show all sponsors
+                dgvDeleteV.DataSource = deleteSponsors;
+            }
+            else
+            {
+                // filter using DataView
+                DataView dv = new DataView(deleteSponsors);
+                dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' " +
+                               $"OR Sponsor_LastName LIKE '%{filterText}%' " +
+                               $"OR FullName LIKE '%{filterText}%'";
+
+                dgvDeleteV.DataSource = dv;
+            }*/
         }
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
@@ -584,7 +602,55 @@ namespace CSEDonationAndProjectTracker
         {
             LoadDeleteTab();
             LoadSponsorsAddTab();
+            LoadUpdateGrid();
         }
+
+        private void dgvDeleteV_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = dgvDeleteV.Rows[e.RowIndex];
+
+            int sponsorID = Convert.ToInt32(row.Cells["Sponsor_ID"].Value);
+            string sponsorName = row.Cells["Sponsor_FirstName"].Value + " " + row.Cells["Sponsor_LastName"].Value;
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to delete sponsor '{sponsorName}'?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.Yes)
+            {
+                using (SqlConnection conn = new SqlConnection(conStr))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("DeleteSponsor", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@SponsorID", sponsorID);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Sponsor deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                            // Refresh all tabs
+                            LoadDeleteTab();
+                            LoadSponsorsAddTab();
+                            LoadSponsors();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Failed to delete sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+        }
+
+
     }
 }
     
