@@ -507,9 +507,9 @@
             this.txtUpdateName.Location = new System.Drawing.Point(433, 43);
             this.txtUpdateName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtUpdateName.Name = "txtUpdateName";
-            this.txtUpdateName.Size = new System.Drawing.Size(191, 34);
+            this.txtUpdateName.Size = new System.Drawing.Size(216, 34);
             this.txtUpdateName.TabIndex = 13;
-            this.txtUpdateName.Text = "Fill in name of event to update";
+            this.toolTip1.SetToolTip(this.txtUpdateName, "Fill in Event name to be Updated");
             // 
             // label8
             // 
@@ -529,7 +529,7 @@
             this.dtpUpdateDate.Location = new System.Drawing.Point(433, 106);
             this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dtpUpdateDate.Name = "dtpUpdateDate";
-            this.dtpUpdateDate.Size = new System.Drawing.Size(200, 34);
+            this.dtpUpdateDate.Size = new System.Drawing.Size(216, 34);
             this.dtpUpdateDate.TabIndex = 4;
             this.toolTip1.SetToolTip(this.dtpUpdateDate, "Change date to your choosing");
             // 
@@ -666,7 +666,10 @@
             // 
             // txtDeleteName
             // 
+            this.txtDeleteName.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.txtDeleteName.Enabled = false;
             this.txtDeleteName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDeleteName.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtDeleteName.Location = new System.Drawing.Point(445, 43);
             this.txtDeleteName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDeleteName.Name = "txtDeleteName";
@@ -686,7 +689,10 @@
             // 
             // txtDeleteDesc
             // 
+            this.txtDeleteDesc.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.txtDeleteDesc.Enabled = false;
             this.txtDeleteDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDeleteDesc.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtDeleteDesc.Location = new System.Drawing.Point(445, 177);
             this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDeleteDesc.Multiline = true;
