@@ -235,7 +235,7 @@
             this.cbxViewSearch.Name = "cbxViewSearch";
             this.cbxViewSearch.Size = new System.Drawing.Size(231, 36);
             this.cbxViewSearch.TabIndex = 3;
-            this.toolTip1.SetToolTip(this.cbxViewSearch, "Fill in evnt to search");
+            this.toolTip1.SetToolTip(this.cbxViewSearch, "Fill in event to search");
             this.cbxViewSearch.SelectedIndexChanged += new System.EventHandler(this.cbxViewSearch_SelectedIndexChanged);
             this.cbxViewSearch.TextChanged += new System.EventHandler(this.cbxViewSearch_TextChanged);
             // 

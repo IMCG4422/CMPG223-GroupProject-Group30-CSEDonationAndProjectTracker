@@ -1116,30 +1116,7 @@ namespace CSEDonationAndProjectTracker
             MessageBox.Show("Donation assigned / updated.");
             loadDonationTable();
 
-            /*if (cbxDonEvent.SelectedItem == null || cbxDonType.SelectedItem == null)
-            {
-                MessageBox.Show("Select event and donation type.");
-                return;
-            }
-
-            int eventId = (int)cbxDonEvent.SelectedValue;
-            int typeId = (int)cbxDonType.SelectedValue;
-
-            using (conn = new SqlConnection(conStr))
-            {
-                conn.Open();
-                string sql = "INSERT INTO EVENT_DONATION(Event_ID, Type_ID, Qty_Allocated) " +
-                             "VALUES (@EventID, @TypeID, 0)";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@EventID", eventId);
-                cmd.Parameters.AddWithValue("@TypeID", typeId);
-                cmd.ExecuteNonQuery();
-                
-            }
-            
-
-    MessageBox.Show("Donation assigned.");
-            loadDonationTable();*/
+           
         }
 
         private void cbxDonEvent_TextChanged(object sender, EventArgs e)
