@@ -644,6 +644,35 @@ namespace CSEDonationAndProjectTracker
             
         }
 
+        private void dgvAllocateDon_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+            if (e.RowIndex < 0) return;
+            DataGridViewRow row = dgvAllocateDon.Rows[e.RowIndex];
+
+            if (row.Cells["Event_ID"].Value == null) return;
+            int eventId = Convert.ToInt32(row.Cells["Event_ID"].Value);
+
+            // Auto-select the event in the top combo
+            cbxDonEvent.SelectedValue = eventId;
+
+
+
+
+        }
+        private void dgvAllocateVol_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            DataGridViewRow row = dgvAllocateVol.Rows[e.RowIndex];
+
+            if (row.Cells["Event_ID"].Value == null) return;
+            int eventId = Convert.ToInt32(row.Cells["Event_ID"].Value);
+
+            // Auto-select the event in the top combo
+            cbxVolEvent.SelectedValue = eventId;
+
+        }
+
         private void dgvShowCurrent_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
@@ -1088,5 +1117,7 @@ namespace CSEDonationAndProjectTracker
         {
 
         }
+
+        
     }
 }

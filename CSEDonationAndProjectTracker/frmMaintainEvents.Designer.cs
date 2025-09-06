@@ -785,6 +785,7 @@
             this.dgvAllocateVol.RowTemplate.Height = 24;
             this.dgvAllocateVol.Size = new System.Drawing.Size(1361, 298);
             this.dgvAllocateVol.TabIndex = 0;
+            this.dgvAllocateVol.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllocateVol_CellClick);
             // 
             // panelAllocateVolunteerToAnEvent
             // 
@@ -966,6 +967,7 @@
             this.dgvAllocateDon.RowTemplate.Height = 24;
             this.dgvAllocateDon.Size = new System.Drawing.Size(1361, 298);
             this.dgvAllocateDon.TabIndex = 8;
+            this.dgvAllocateDon.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllocateDon_CellClick);
             // 
             // panelAllocateDonationsToAnEvent
             // 
@@ -1370,7 +1372,6 @@
         private System.Windows.Forms.ComboBox cbxDonEvent;
         private System.Windows.Forms.ComboBox cbxDonType;
         private System.Windows.Forms.DataGridView dgvAllocateDon;
-        private System.Windows.Forms.TextBox txtVolLName;
         private System.Windows.Forms.TextBox txtHoursVol;
         private System.Windows.Forms.Splitter splitter1;
         private System.Windows.Forms.ComboBox cbxViewSearch;
@@ -1415,7 +1416,6 @@
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label20;
-        private System.Windows.Forms.Label label19;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label17;
@@ -1437,5 +1437,7 @@
         private System.Windows.Forms.PictureBox btnAllocateDonations;
         private System.Windows.Forms.PictureBox btnRecordAttendance;
         private System.Windows.Forms.ToolTip toolTip1;
+        private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.TextBox txtVolLName;
     }
 }
