@@ -23,6 +23,20 @@ namespace CSEDonationAndProjectTracker
         DataTable deleteSponsors = new DataTable();
         DataTable updateSponsors = new DataTable();
 
+        private bool IsValidEmail(string email)
+        {
+            try
+            {
+                var addr = new System.Net.Mail.MailAddress(email);
+                return addr.Address == email;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+
         public frmMaintainSponsors()
         {
             InitializeComponent();
@@ -126,6 +140,13 @@ namespace CSEDonationAndProjectTracker
                 string.IsNullOrWhiteSpace(txtEmailAdd.Text))
             {
                 MessageBox.Show("Please fill in all fields before adding a sponsor.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!IsValidEmail(txtEmailAdd.Text))
+            {
+                MessageBox.Show("Please enter a valid email address.",
+                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -379,6 +400,12 @@ namespace CSEDonationAndProjectTracker
                 return;
             }
 
+            if (!IsValidEmail(txtUpdateEmailS.Text))
+            {
+                MessageBox.Show("Please enter a valid email address.");
+                return;
+            }
+
             // Confirmation before updating
             DialogResult confirm = MessageBox.Show(
                 $"Are you sure you want to update sponsor '{txtUpdateNameS.Text} {txtUpdateSurnameS.Text}'?",
@@ -474,6 +501,7 @@ namespace CSEDonationAndProjectTracker
         {
             LoadDeleteTab();
             LoadSponsorsAddTab();
+            LoadUpdateTab();
         }
 
         private void LoadUpdateTab()
@@ -552,6 +580,14 @@ namespace CSEDonationAndProjectTracker
                     }
                 }
             }
+        }
+
+        private void tabControl1_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            LoadDeleteTab();
+            LoadSponsorsAddTab();
+            
+
         }
     }
 }
