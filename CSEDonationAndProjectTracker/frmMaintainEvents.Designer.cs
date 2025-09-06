@@ -218,6 +218,7 @@
             this.dgvShowCurrent.Location = new System.Drawing.Point(81, 378);
             this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvShowCurrent.Name = "dgvShowCurrent";
+            this.dgvShowCurrent.ReadOnly = true;
             this.dgvShowCurrent.RowHeadersWidth = 51;
             this.dgvShowCurrent.RowTemplate.Height = 24;
             this.dgvShowCurrent.Size = new System.Drawing.Size(1361, 298);
@@ -562,6 +563,7 @@
             this.dgvUpdate.Location = new System.Drawing.Point(81, 378);
             this.dgvUpdate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvUpdate.Name = "dgvUpdate";
+            this.dgvUpdate.ReadOnly = true;
             this.dgvUpdate.RowHeadersWidth = 51;
             this.dgvUpdate.RowTemplate.Height = 24;
             this.dgvUpdate.Size = new System.Drawing.Size(1361, 298);
@@ -734,6 +736,7 @@
             this.dgvDelete.Location = new System.Drawing.Point(81, 378);
             this.dgvDelete.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvDelete.Name = "dgvDelete";
+            this.dgvDelete.ReadOnly = true;
             this.dgvDelete.RowHeadersWidth = 51;
             this.dgvDelete.RowTemplate.Height = 24;
             this.dgvDelete.Size = new System.Drawing.Size(1361, 298);
@@ -771,6 +774,7 @@
             this.dgvAllocateVol.Location = new System.Drawing.Point(81, 378);
             this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAllocateVol.Name = "dgvAllocateVol";
+            this.dgvAllocateVol.ReadOnly = true;
             this.dgvAllocateVol.RowHeadersWidth = 51;
             this.dgvAllocateVol.RowTemplate.Height = 24;
             this.dgvAllocateVol.Size = new System.Drawing.Size(1361, 298);
@@ -951,6 +955,7 @@
             this.dgvAllocateDon.Location = new System.Drawing.Point(81, 378);
             this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvAllocateDon.Name = "dgvAllocateDon";
+            this.dgvAllocateDon.ReadOnly = true;
             this.dgvAllocateDon.RowHeadersWidth = 51;
             this.dgvAllocateDon.RowTemplate.Height = 24;
             this.dgvAllocateDon.Size = new System.Drawing.Size(1361, 298);
@@ -1074,6 +1079,7 @@
             this.dgvRecordAtt.Location = new System.Drawing.Point(81, 378);
             this.dgvRecordAtt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvRecordAtt.Name = "dgvRecordAtt";
+            this.dgvRecordAtt.ReadOnly = true;
             this.dgvRecordAtt.RowHeadersWidth = 51;
             this.dgvRecordAtt.RowTemplate.Height = 24;
             this.dgvRecordAtt.Size = new System.Drawing.Size(1361, 298);
