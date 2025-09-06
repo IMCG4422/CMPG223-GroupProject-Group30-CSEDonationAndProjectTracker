@@ -354,7 +354,7 @@ namespace CSEDonationAndProjectTracker
                 SELECT 
                     e.Event_ID,
                     e.Event_Name,
-                    ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS VolunteerName,
+                    ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS 'Volunteer Full Name',
                     ISNULL(ev.Hrs_Volunteered, 0) AS Hrs_Volunteered
                 FROM dbo.EVENT e
                 LEFT JOIN EVENT_VOLUNTEER ev ON e.Event_ID = ev.Event_ID
@@ -367,7 +367,7 @@ namespace CSEDonationAndProjectTracker
                 SELECT 
                     e.Event_ID,
                     e.Event_Name,
-                    ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS VolunteerName,
+                    ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS 'Volunteer Full Name',
                     ISNULL(ev.Hrs_Volunteered, 0) AS Hrs_Volunteered
                 FROM dbo.EVENT e
                 LEFT JOIN EVENT_VOLUNTEER ev ON e.Event_ID = ev.Event_ID
@@ -448,7 +448,7 @@ namespace CSEDonationAndProjectTracker
             SELECT 
                 e.Event_ID,
                 e.Event_Name,
-                ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS VolunteerName,
+                ISNULL(v.Volunteer_FirstName + ' ' + v.Volunteer_LastName, 'No Volunteer') AS 'Volunteer Full Name',
                 ISNULL(ev.Hrs_Volunteered, 0) AS Hrs_Volunteered
             FROM dbo.EVENT e
             LEFT JOIN EVENT_VOLUNTEER ev ON e.Event_ID = ev.Event_ID
