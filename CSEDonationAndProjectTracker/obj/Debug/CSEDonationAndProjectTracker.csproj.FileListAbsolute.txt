@@ -55,3 +55,4 @@ C:\Users\User\Documents\GitHub\CSEDonationAndProjectTracker\CSEDonationAndProjec
 C:\Users\User\Documents\GitHub\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.exe
 C:\Users\User\Documents\GitHub\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.pdb
 C:\Users\User\Documents\GitHub\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmRequestReports.resources
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmRequestReports.resources
