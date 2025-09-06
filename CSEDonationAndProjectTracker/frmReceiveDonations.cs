@@ -22,11 +22,13 @@ namespace CSEDonationAndProjectTracker
             InitializeComponent();
             LoadData();
             LoadDonationTypes();
-            cbxType.SelectedIndex = -1;
+            LoadSponsors();
+            
         }
 
         private void LoadData()
         {
+            //Loadads the datagridview
             using (SqlConnection con = new SqlConnection(conStr))
             {
                 try
@@ -36,7 +38,7 @@ namespace CSEDonationAndProjectTracker
                                     s.Sponsor_ID,
                                     s.Sponsor_FirstName,
                                     s.Sponsor_LastName,
-                                    dt.Type_ID,
+                                    
                                     dt.Type_Name,
                                     sd.Qty_Received,
                                     sd.Date_Received
@@ -57,74 +59,50 @@ namespace CSEDonationAndProjectTracker
 
         private void btnReceivedD_Click(object sender, EventArgs e)
         {
-            string donationType = cbxType.Text.Trim();
-            string sponsor = cbxSponsor.Text.Trim();
-            DateTime date = dtpDateRecieved.Value;
-            int quantity = (int)nudQtyDon.Value;
+            
 
-            if (string.IsNullOrEmpty(donationType) || string.IsNullOrEmpty(sponsor) || quantity <= 0)
+            if (string.IsNullOrEmpty(cbxType.Text.Trim()) || string.IsNullOrEmpty(cbxSponsor.Text.Trim()) || (int)nudQtyDon.Value <= 0)//Checks is fields are empty or if quantity is less than or equal to 0
             {
                 MessageBox.Show("Please enter all fields and a quantity greater than 0.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
+            //For inserting donations to the database
             using (SqlConnection con = new SqlConnection(conStr))
-            {
+{
                 try
                 {
                     con.Open();
-                    string query =
-                        @"IF NOT EXISTS (SELECT 1
-                         FROM SPONSOR
-                         WHERE Sponsor_FirstName = @sponsorF
-                         AND Sponsor_LastName  = @sponsorL)
-                         INSERT INTO SPONSOR (Sponsor_FirstName, Sponsor_LastName)
-                         VALUES (@sponsorF, @sponsorL);
 
-                          DECLARE @sponsorId INT = (SELECT Sponsor_ID
-                          FROM SPONSOR
-                          WHERE Sponsor_FirstName = @sponsorF
-                          AND Sponsor_LastName  = @sponsorL);
+                    const string query =
+                        @"INSERT INTO SPONSOR_DONATION (Sponsor_ID, Type_ID, Qty_Received, Date_Received)
+                        VALUES (@sponsorId, @typeId, @qtyReceived, @dateReceived);
 
-                         IF NOT EXISTS (SELECT 1
-                         FROM DONATION_TYPE
-                         WHERE Type_Name = @donationType)
-                         INSERT INTO DONATION_TYPE (Type_Name, qty_stored)
-                         VALUES (@donationType, 0);          
+                        UPDATE DONATION_TYPE
+                        SET qty_stored = qty_stored + @qtyReceived
+                        WHERE Type_ID = @typeId;";
 
-                         DECLARE @typeId INT = (SELECT Type_ID
-                         FROM DONATION_TYPE
-                         WHERE Type_Name = @donationType);
-
-                         INSERT INTO SPONSOR_DONATION (Sponsor_ID, Type_ID, Qty_Received, Date_Received)
-                         VALUES (@sponsorId, @typeId, @qtyReceived, @dateReceived)
-
-                         UPDATE DONATION_TYPE
-                         SET    qty_stored = qty_stored + @qtyReceived
-                        WHERE  Type_ID    = @typeId;";
-
-
-                        //"INSERT INTO DONATION_TYPE AND SPONSOR_DONATION AND SPONSOR(Type_Name, Qty_Recieved, Date_Recieved, Sponsor_FirstName, Sponsor_LastName) VALUES (@donationType, @qtyReceived,@dateRecieved, @sponsorF,@sponsorL)";
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        cmd.Parameters.AddWithValue("@donationType", donationType);
-                        cmd.Parameters.AddWithValue("@sponsorL", sponsorL);
-                        cmd.Parameters.AddWithValue("@sponsorF", sponsorF);
-                        cmd.Parameters.AddWithValue("@dateReceived", date);
-                        cmd.Parameters.AddWithValue("@qtyReceived", quantity);
+                        // values come from the combo boxes you populated earlier
+                        cmd.Parameters.AddWithValue("@sponsorId", (int)cbxSponsor.SelectedValue);
+                        cmd.Parameters.AddWithValue("@typeId", (int)cbxType.SelectedValue);
+                        cmd.Parameters.AddWithValue("@qtyReceived", int.Parse(nudQtyDon.Text)); 
+                        cmd.Parameters.AddWithValue("@dateReceived", dtpDateRecieved.Value.Date);  
+
                         cmd.ExecuteNonQuery();
                     }
+
+                    MessageBox.Show("Donation saved.", "Done", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error adding donation: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
+                    MessageBox.Show("Error adding donation: " + ex.Message,
+                                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-
-            // Optionally clear fields after adding
-            //cbxType.Clear();
-            txtFSponsor.Clear();
+            // Clear fields after adding
+            cbxType.Text = "";
+            cbxSponsor.Text = "";
             nudQtyDon.Value = 0;
 
             LoadData(); // Refresh the DataGridView
@@ -150,7 +128,29 @@ namespace CSEDonationAndProjectTracker
                 cbxType.DataSource = dt;
 
                 // optional – blank row at top
-                // cbxType.SelectedIndex = -1;
+                cbxType.SelectedIndex = -1;
+            }
+        }
+        private void LoadSponsors()
+        {
+            const string sql =
+                "SELECT Sponsor_ID, " +
+                       "Sponsor_FirstName + ' ' + Sponsor_LastName AS FullName " +
+                "FROM   SPONSOR " +
+                "ORDER  BY Sponsor_LastName, Sponsor_FirstName;";
+
+            using (SqlConnection con = new SqlConnection(conStr))
+            using (SqlDataAdapter da = new SqlDataAdapter(sql, con))
+            {
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+
+                cbxSponsor.DisplayMember = "FullName";   // what the user sees
+                cbxSponsor.ValueMember = "Sponsor_ID"; // what you use in code
+                cbxSponsor.DataSource = dt;
+
+                // keep box empty until user picks
+                cbxSponsor.SelectedIndex = -1;
             }
         }
     }
