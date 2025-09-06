@@ -32,91 +32,91 @@ namespace CSEDonationAndProjectTracker
         {
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tpgView = new System.Windows.Forms.TabPage();
-            this.label1 = new System.Windows.Forms.Label();
             this.dgvView = new System.Windows.Forms.DataGridView();
             this.panelCurrentDonationTypes = new System.Windows.Forms.Panel();
+            this.btnReturnCDT = new System.Windows.Forms.Button();
+            this.label13 = new System.Windows.Forms.Label();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.cbxSearchCurrent = new System.Windows.Forms.ComboBox();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tpgAdd = new System.Windows.Forms.TabPage();
-            this.label12 = new System.Windows.Forms.Label();
             this.dgvAdd = new System.Windows.Forms.DataGridView();
-            this.label10 = new System.Windows.Forms.Label();
             this.panelAddNewDonationTypes = new System.Windows.Forms.Panel();
+            this.btnReturnANDT = new System.Windows.Forms.Button();
+            this.label11 = new System.Windows.Forms.Label();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.label12 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
+            this.btnAdd = new System.Windows.Forms.Button();
             this.txtAddType = new System.Windows.Forms.TextBox();
-            this.lblConfirmation = new System.Windows.Forms.Label();
             this.txtAddDescription = new System.Windows.Forms.TextBox();
+            this.lblConfirmation = new System.Windows.Forms.Label();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.tpgUpdate = new System.Windows.Forms.TabPage();
             this.dgvUpdate = new System.Windows.Forms.DataGridView();
             this.panelUpdateDonationType = new System.Windows.Forms.Panel();
+            this.btnReturnU = new System.Windows.Forms.Button();
+            this.label14 = new System.Windows.Forms.Label();
             this.gbxDonationU = new System.Windows.Forms.GroupBox();
             this.txtUpType = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.btnUpdate = new System.Windows.Forms.Button();
             this.cbxUpSearch = new System.Windows.Forms.ComboBox();
             this.label9 = new System.Windows.Forms.Label();
             this.txtUpDescription = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.nudUpQuantity = new System.Windows.Forms.NumericUpDown();
+            this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.tpgDelete = new System.Windows.Forms.TabPage();
             this.panelDeleteDonationType = new System.Windows.Forms.Panel();
+            this.btnReturnD = new System.Windows.Forms.Button();
+            this.label15 = new System.Windows.Forms.Label();
             this.gbxDonationD = new System.Windows.Forms.GroupBox();
             this.label7 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.txtDelSearch = new System.Windows.Forms.TextBox();
             this.cbxDelType = new System.Windows.Forms.ComboBox();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.txtDelDescription = new System.Windows.Forms.TextBox();
             this.nudDelQuantity = new System.Windows.Forms.NumericUpDown();
             this.dgvDelete = new System.Windows.Forms.DataGridView();
+            this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panelTop = new System.Windows.Forms.Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.lblHeading = new System.Windows.Forms.Label();
             this.panelContainsMinimiseControls = new System.Windows.Forms.Panel();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnMinimise = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.btnUpdate = new System.Windows.Forms.Button();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.pictureBox5 = new System.Windows.Forms.PictureBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label15 = new System.Windows.Forms.Label();
-            this.btnReturnCDT = new System.Windows.Forms.Button();
-            this.btnReturnANDT = new System.Windows.Forms.Button();
-            this.btnReturnU = new System.Windows.Forms.Button();
-            this.btnReturnD = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tpgView.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvView)).BeginInit();
             this.panelCurrentDonationTypes.SuspendLayout();
+            this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tpgAdd.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdd)).BeginInit();
             this.panelAddNewDonationTypes.SuspendLayout();
+            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.tpgUpdate.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdate)).BeginInit();
             this.panelUpdateDonationType.SuspendLayout();
             this.gbxDonationU.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudUpQuantity)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.tpgDelete.SuspendLayout();
             this.panelDeleteDonationType.SuspendLayout();
             this.gbxDonationD.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDelQuantity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).BeginInit();
-            this.panelTop.SuspendLayout();
-            this.panelContainsMinimiseControls.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
+            this.panelTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.panelContainsMinimiseControls.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -147,20 +147,9 @@ namespace CSEDonationAndProjectTracker
             this.tpgView.Text = "Current Donation Types";
             this.tpgView.UseVisualStyleBackColor = true;
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(14, 47);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(341, 37);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Search for specific record";
-            // 
             // dgvView
             // 
+            this.dgvView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvView.Location = new System.Drawing.Point(50, 360);
             this.dgvView.Margin = new System.Windows.Forms.Padding(2);
@@ -183,6 +172,54 @@ namespace CSEDonationAndProjectTracker
             this.panelCurrentDonationTypes.Size = new System.Drawing.Size(1156, 637);
             this.panelCurrentDonationTypes.TabIndex = 3;
             // 
+            // btnReturnCDT
+            // 
+            this.btnReturnCDT.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
+            this.btnReturnCDT.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReturnCDT.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnReturnCDT.Location = new System.Drawing.Point(1120, 3);
+            this.btnReturnCDT.Name = "btnReturnCDT";
+            this.btnReturnCDT.Size = new System.Drawing.Size(30, 30);
+            this.btnReturnCDT.TabIndex = 21;
+            this.btnReturnCDT.UseVisualStyleBackColor = true;
+            this.btnReturnCDT.Click += new System.EventHandler(this.btnReturnCDT_Click);
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.BackColor = System.Drawing.Color.Transparent;
+            this.label13.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.ForeColor = System.Drawing.Color.White;
+            this.label13.Location = new System.Drawing.Point(1053, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(61, 21);
+            this.label13.TabIndex = 20;
+            this.label13.Text = "Return";
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.label1);
+            this.groupBox2.Controls.Add(this.cbxSearchCurrent);
+            this.groupBox2.ForeColor = System.Drawing.Color.White;
+            this.groupBox2.Location = new System.Drawing.Point(0, 0);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(635, 352);
+            this.groupBox2.TabIndex = 10;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Search Donation Types";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(14, 47);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(341, 37);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Search for specific record";
+            // 
             // cbxSearchCurrent
             // 
             this.cbxSearchCurrent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -192,6 +229,17 @@ namespace CSEDonationAndProjectTracker
             this.cbxSearchCurrent.Size = new System.Drawing.Size(213, 29);
             this.cbxSearchCurrent.TabIndex = 9;
             this.cbxSearchCurrent.SelectedIndexChanged += new System.EventHandler(this.cbxSearchCurrent_SelectedIndexChanged);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox1.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
+            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox1.Location = new System.Drawing.Point(564, -68);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(600, 521);
+            this.pictureBox1.TabIndex = 8;
+            this.pictureBox1.TabStop = false;
             // 
             // tpgAdd
             // 
@@ -207,20 +255,9 @@ namespace CSEDonationAndProjectTracker
             this.tpgAdd.UseVisualStyleBackColor = true;
             this.tpgAdd.Click += new System.EventHandler(this.tpgAdd_Click);
             // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(54, 79);
-            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(165, 37);
-            this.label12.TabIndex = 7;
-            this.label12.Text = "Description";
-            // 
             // dgvAdd
             // 
+            this.dgvAdd.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAdd.Location = new System.Drawing.Point(50, 360);
             this.dgvAdd.Margin = new System.Windows.Forms.Padding(2);
@@ -229,18 +266,6 @@ namespace CSEDonationAndProjectTracker
             this.dgvAdd.RowTemplate.Height = 24;
             this.dgvAdd.Size = new System.Drawing.Size(1021, 265);
             this.dgvAdd.TabIndex = 1;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.Color.White;
-            this.label10.Location = new System.Drawing.Point(54, 25);
-            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(259, 37);
-            this.label10.TabIndex = 5;
-            this.label10.Text = "Add donation type";
             // 
             // panelAddNewDonationTypes
             // 
@@ -255,6 +280,82 @@ namespace CSEDonationAndProjectTracker
             this.panelAddNewDonationTypes.Size = new System.Drawing.Size(1156, 637);
             this.panelAddNewDonationTypes.TabIndex = 12;
             // 
+            // btnReturnANDT
+            // 
+            this.btnReturnANDT.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
+            this.btnReturnANDT.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReturnANDT.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnReturnANDT.Location = new System.Drawing.Point(1120, 3);
+            this.btnReturnANDT.Name = "btnReturnANDT";
+            this.btnReturnANDT.Size = new System.Drawing.Size(30, 30);
+            this.btnReturnANDT.TabIndex = 20;
+            this.btnReturnANDT.UseVisualStyleBackColor = true;
+            this.btnReturnANDT.Click += new System.EventHandler(this.btnReturnANDT_Click);
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.BackColor = System.Drawing.Color.Transparent;
+            this.label11.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.ForeColor = System.Drawing.Color.White;
+            this.label11.Location = new System.Drawing.Point(1050, 0);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(61, 21);
+            this.label11.TabIndex = 19;
+            this.label11.Text = "Return";
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.label12);
+            this.groupBox1.Controls.Add(this.label10);
+            this.groupBox1.Controls.Add(this.btnAdd);
+            this.groupBox1.Controls.Add(this.txtAddType);
+            this.groupBox1.Controls.Add(this.txtAddDescription);
+            this.groupBox1.ForeColor = System.Drawing.Color.White;
+            this.groupBox1.Location = new System.Drawing.Point(0, 0);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(635, 352);
+            this.groupBox1.TabIndex = 14;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "groupBox1";
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label12.ForeColor = System.Drawing.Color.White;
+            this.label12.Location = new System.Drawing.Point(54, 79);
+            this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(165, 37);
+            this.label12.TabIndex = 7;
+            this.label12.Text = "Description";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.ForeColor = System.Drawing.Color.White;
+            this.label10.Location = new System.Drawing.Point(54, 25);
+            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(259, 37);
+            this.label10.TabIndex = 5;
+            this.label10.Text = "Add donation type";
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
+            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnAdd.Location = new System.Drawing.Point(32, 238);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(100, 80);
+            this.btnAdd.TabIndex = 7;
+            this.btnAdd.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            // 
             // txtAddType
             // 
             this.txtAddType.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -263,6 +364,15 @@ namespace CSEDonationAndProjectTracker
             this.txtAddType.Size = new System.Drawing.Size(169, 29);
             this.txtAddType.TabIndex = 13;
             this.txtAddType.TextChanged += new System.EventHandler(this.txtAddType_TextChanged);
+            // 
+            // txtAddDescription
+            // 
+            this.txtAddDescription.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtAddDescription.Location = new System.Drawing.Point(352, 89);
+            this.txtAddDescription.Margin = new System.Windows.Forms.Padding(2);
+            this.txtAddDescription.Name = "txtAddDescription";
+            this.txtAddDescription.Size = new System.Drawing.Size(169, 29);
+            this.txtAddDescription.TabIndex = 10;
             // 
             // lblConfirmation
             // 
@@ -275,14 +385,16 @@ namespace CSEDonationAndProjectTracker
             this.lblConfirmation.Text = "New Donation type added";
             this.lblConfirmation.Visible = false;
             // 
-            // txtAddDescription
+            // pictureBox3
             // 
-            this.txtAddDescription.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAddDescription.Location = new System.Drawing.Point(352, 89);
-            this.txtAddDescription.Margin = new System.Windows.Forms.Padding(2);
-            this.txtAddDescription.Name = "txtAddDescription";
-            this.txtAddDescription.Size = new System.Drawing.Size(169, 29);
-            this.txtAddDescription.TabIndex = 10;
+            this.pictureBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox3.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
+            this.pictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox3.Location = new System.Drawing.Point(564, -68);
+            this.pictureBox3.Name = "pictureBox3";
+            this.pictureBox3.Size = new System.Drawing.Size(600, 521);
+            this.pictureBox3.TabIndex = 12;
+            this.pictureBox3.TabStop = false;
             // 
             // tpgUpdate
             // 
@@ -321,6 +433,30 @@ namespace CSEDonationAndProjectTracker
             this.panelUpdateDonationType.Name = "panelUpdateDonationType";
             this.panelUpdateDonationType.Size = new System.Drawing.Size(1160, 641);
             this.panelUpdateDonationType.TabIndex = 16;
+            // 
+            // btnReturnU
+            // 
+            this.btnReturnU.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
+            this.btnReturnU.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReturnU.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnReturnU.Location = new System.Drawing.Point(1127, 3);
+            this.btnReturnU.Name = "btnReturnU";
+            this.btnReturnU.Size = new System.Drawing.Size(30, 30);
+            this.btnReturnU.TabIndex = 21;
+            this.btnReturnU.UseVisualStyleBackColor = true;
+            this.btnReturnU.Click += new System.EventHandler(this.btnReturnU_Click);
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.BackColor = System.Drawing.Color.Transparent;
+            this.label14.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.ForeColor = System.Drawing.Color.White;
+            this.label14.Location = new System.Drawing.Point(1060, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(61, 21);
+            this.label14.TabIndex = 21;
+            this.label14.Text = "Return";
             // 
             // gbxDonationU
             // 
@@ -372,6 +508,18 @@ namespace CSEDonationAndProjectTracker
             this.label6.Size = new System.Drawing.Size(213, 37);
             this.label6.TabIndex = 5;
             this.label6.Text = "Donation Type:";
+            // 
+            // btnUpdate
+            // 
+            this.btnUpdate.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.UpdateGreyScale;
+            this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnUpdate.Location = new System.Drawing.Point(54, 251);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2);
+            this.btnUpdate.Name = "btnUpdate";
+            this.btnUpdate.Size = new System.Drawing.Size(100, 80);
+            this.btnUpdate.TabIndex = 7;
+            this.btnUpdate.UseVisualStyleBackColor = true;
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // cbxUpSearch
             // 
@@ -432,6 +580,17 @@ namespace CSEDonationAndProjectTracker
             this.nudUpQuantity.TabIndex = 15;
             this.nudUpQuantity.ValueChanged += new System.EventHandler(this.nudUpQuantity_ValueChanged);
             // 
+            // pictureBox4
+            // 
+            this.pictureBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox4.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
+            this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox4.Location = new System.Drawing.Point(564, -68);
+            this.pictureBox4.Name = "pictureBox4";
+            this.pictureBox4.Size = new System.Drawing.Size(600, 521);
+            this.pictureBox4.TabIndex = 16;
+            this.pictureBox4.TabStop = false;
+            // 
             // tpgDelete
             // 
             this.tpgDelete.Controls.Add(this.panelDeleteDonationType);
@@ -456,6 +615,30 @@ namespace CSEDonationAndProjectTracker
             this.panelDeleteDonationType.Name = "panelDeleteDonationType";
             this.panelDeleteDonationType.Size = new System.Drawing.Size(1160, 641);
             this.panelDeleteDonationType.TabIndex = 17;
+            // 
+            // btnReturnD
+            // 
+            this.btnReturnD.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
+            this.btnReturnD.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnReturnD.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnReturnD.Location = new System.Drawing.Point(1119, 3);
+            this.btnReturnD.Name = "btnReturnD";
+            this.btnReturnD.Size = new System.Drawing.Size(30, 30);
+            this.btnReturnD.TabIndex = 20;
+            this.btnReturnD.UseVisualStyleBackColor = true;
+            this.btnReturnD.Click += new System.EventHandler(this.btnReturnD_Click);
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.BackColor = System.Drawing.Color.Transparent;
+            this.label15.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.ForeColor = System.Drawing.Color.White;
+            this.label15.Location = new System.Drawing.Point(1052, 3);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(61, 21);
+            this.label15.TabIndex = 20;
+            this.label15.Text = "Return";
             // 
             // gbxDonationD
             // 
@@ -520,6 +703,18 @@ namespace CSEDonationAndProjectTracker
             this.cbxDelType.TabIndex = 13;
             this.cbxDelType.SelectedIndexChanged += new System.EventHandler(this.cbxDelType_SelectedIndexChanged);
             // 
+            // btnDelete
+            // 
+            this.btnDelete.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale1;
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnDelete.Location = new System.Drawing.Point(12, 258);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(100, 80);
+            this.btnDelete.TabIndex = 6;
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -580,6 +775,17 @@ namespace CSEDonationAndProjectTracker
             this.dgvDelete.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellClick);
             this.dgvDelete.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellContentClick);
             // 
+            // pictureBox5
+            // 
+            this.pictureBox5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
+            this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox5.Location = new System.Drawing.Point(564, -68);
+            this.pictureBox5.Name = "pictureBox5";
+            this.pictureBox5.Size = new System.Drawing.Size(600, 521);
+            this.pictureBox5.TabIndex = 17;
+            this.pictureBox5.TabStop = false;
+            // 
             // panelTop
             // 
             this.panelTop.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
@@ -593,6 +799,16 @@ namespace CSEDonationAndProjectTracker
             this.panelTop.Size = new System.Drawing.Size(1168, 51);
             this.panelTop.TabIndex = 1;
             this.panelTop.Paint += new System.Windows.Forms.PaintEventHandler(this.panelTop_Paint);
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
+            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.pictureBox2.Location = new System.Drawing.Point(12, 3);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Size = new System.Drawing.Size(42, 42);
+            this.pictureBox2.TabIndex = 2;
+            this.pictureBox2.TabStop = false;
             // 
             // lblHeading
             // 
@@ -614,43 +830,6 @@ namespace CSEDonationAndProjectTracker
             this.panelContainsMinimiseControls.Name = "panelContainsMinimiseControls";
             this.panelContainsMinimiseControls.Size = new System.Drawing.Size(127, 49);
             this.panelContainsMinimiseControls.TabIndex = 0;
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.label12);
-            this.groupBox1.Controls.Add(this.label10);
-            this.groupBox1.Controls.Add(this.btnAdd);
-            this.groupBox1.Controls.Add(this.txtAddType);
-            this.groupBox1.Controls.Add(this.txtAddDescription);
-            this.groupBox1.ForeColor = System.Drawing.Color.White;
-            this.groupBox1.Location = new System.Drawing.Point(0, 0);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(635, 352);
-            this.groupBox1.TabIndex = 14;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.label1);
-            this.groupBox2.Controls.Add(this.cbxSearchCurrent);
-            this.groupBox2.ForeColor = System.Drawing.Color.White;
-            this.groupBox2.Location = new System.Drawing.Point(0, 0);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(635, 352);
-            this.groupBox2.TabIndex = 10;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Search Donation Types";
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CMPG223_CroppedLogoTransparrent;
-            this.pictureBox2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox2.Location = new System.Drawing.Point(12, 3);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(42, 42);
-            this.pictureBox2.TabIndex = 2;
-            this.pictureBox2.TabStop = false;
             // 
             // btnClose
             // 
@@ -675,183 +854,6 @@ namespace CSEDonationAndProjectTracker
             this.btnMinimise.TabIndex = 0;
             this.btnMinimise.UseVisualStyleBackColor = true;
             // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox1.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox1.Location = new System.Drawing.Point(564, -68);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(600, 521);
-            this.pictureBox1.TabIndex = 8;
-            this.pictureBox1.TabStop = false;
-            // 
-            // btnAdd
-            // 
-            this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
-            this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnAdd.Location = new System.Drawing.Point(32, 238);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(100, 80);
-            this.btnAdd.TabIndex = 7;
-            this.btnAdd.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            // 
-            // pictureBox3
-            // 
-            this.pictureBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox3.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
-            this.pictureBox3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox3.Location = new System.Drawing.Point(564, -68);
-            this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(600, 521);
-            this.pictureBox3.TabIndex = 12;
-            this.pictureBox3.TabStop = false;
-            // 
-            // btnUpdate
-            // 
-            this.btnUpdate.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.UpdateGreyScale;
-            this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnUpdate.Location = new System.Drawing.Point(54, 251);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2);
-            this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(100, 80);
-            this.btnUpdate.TabIndex = 7;
-            this.btnUpdate.UseVisualStyleBackColor = true;
-            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
-            // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox4.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
-            this.pictureBox4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox4.Location = new System.Drawing.Point(564, -68);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(600, 521);
-            this.pictureBox4.TabIndex = 16;
-            this.pictureBox4.TabStop = false;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale1;
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnDelete.Location = new System.Drawing.Point(12, 258);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(100, 80);
-            this.btnDelete.TabIndex = 6;
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // pictureBox5
-            // 
-            this.pictureBox5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox5.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DonationTypesGreyScale;
-            this.pictureBox5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.pictureBox5.Location = new System.Drawing.Point(564, -68);
-            this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(600, 521);
-            this.pictureBox5.TabIndex = 17;
-            this.pictureBox5.TabStop = false;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.BackColor = System.Drawing.Color.Transparent;
-            this.label11.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.ForeColor = System.Drawing.Color.White;
-            this.label11.Location = new System.Drawing.Point(1050, 0);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(61, 21);
-            this.label11.TabIndex = 19;
-            this.label11.Text = "Return";
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.BackColor = System.Drawing.Color.Transparent;
-            this.label13.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.ForeColor = System.Drawing.Color.White;
-            this.label13.Location = new System.Drawing.Point(1053, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(61, 21);
-            this.label13.TabIndex = 20;
-            this.label13.Text = "Return";
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.BackColor = System.Drawing.Color.Transparent;
-            this.label14.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.ForeColor = System.Drawing.Color.White;
-            this.label14.Location = new System.Drawing.Point(1060, 0);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(61, 21);
-            this.label14.TabIndex = 21;
-            this.label14.Text = "Return";
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label15.ForeColor = System.Drawing.Color.White;
-            this.label15.Location = new System.Drawing.Point(1052, 3);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(61, 21);
-            this.label15.TabIndex = 20;
-            this.label15.Text = "Return";
-            // 
-            // btnReturnCDT
-            // 
-            this.btnReturnCDT.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
-            this.btnReturnCDT.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnReturnCDT.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnReturnCDT.Location = new System.Drawing.Point(1120, 3);
-            this.btnReturnCDT.Name = "btnReturnCDT";
-            this.btnReturnCDT.Size = new System.Drawing.Size(30, 30);
-            this.btnReturnCDT.TabIndex = 21;
-            this.btnReturnCDT.UseVisualStyleBackColor = true;
-            this.btnReturnCDT.Click += new System.EventHandler(this.btnReturnCDT_Click);
-            // 
-            // btnReturnANDT
-            // 
-            this.btnReturnANDT.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
-            this.btnReturnANDT.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnReturnANDT.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnReturnANDT.Location = new System.Drawing.Point(1120, 3);
-            this.btnReturnANDT.Name = "btnReturnANDT";
-            this.btnReturnANDT.Size = new System.Drawing.Size(30, 30);
-            this.btnReturnANDT.TabIndex = 20;
-            this.btnReturnANDT.UseVisualStyleBackColor = true;
-            this.btnReturnANDT.Click += new System.EventHandler(this.btnReturnANDT_Click);
-            // 
-            // btnReturnU
-            // 
-            this.btnReturnU.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
-            this.btnReturnU.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnReturnU.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnReturnU.Location = new System.Drawing.Point(1127, 3);
-            this.btnReturnU.Name = "btnReturnU";
-            this.btnReturnU.Size = new System.Drawing.Size(30, 30);
-            this.btnReturnU.TabIndex = 21;
-            this.btnReturnU.UseVisualStyleBackColor = true;
-            this.btnReturnU.Click += new System.EventHandler(this.btnReturnU_Click);
-            // 
-            // btnReturnD
-            // 
-            this.btnReturnD.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.CloseSidePanel_TransParrent;
-            this.btnReturnD.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnReturnD.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.btnReturnD.Location = new System.Drawing.Point(1119, 3);
-            this.btnReturnD.Name = "btnReturnD";
-            this.btnReturnD.Size = new System.Drawing.Size(30, 30);
-            this.btnReturnD.TabIndex = 20;
-            this.btnReturnD.UseVisualStyleBackColor = true;
-            this.btnReturnD.Click += new System.EventHandler(this.btnReturnD_Click);
-            // 
             // frmMaintainDonationTypes
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -870,10 +872,16 @@ namespace CSEDonationAndProjectTracker
             ((System.ComponentModel.ISupportInitialize)(this.dgvView)).EndInit();
             this.panelCurrentDonationTypes.ResumeLayout(false);
             this.panelCurrentDonationTypes.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tpgAdd.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdd)).EndInit();
             this.panelAddNewDonationTypes.ResumeLayout(false);
             this.panelAddNewDonationTypes.PerformLayout();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.tpgUpdate.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdate)).EndInit();
             this.panelUpdateDonationType.ResumeLayout(false);
@@ -881,6 +889,7 @@ namespace CSEDonationAndProjectTracker
             this.gbxDonationU.ResumeLayout(false);
             this.gbxDonationU.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudUpQuantity)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.tpgDelete.ResumeLayout(false);
             this.panelDeleteDonationType.ResumeLayout(false);
             this.panelDeleteDonationType.PerformLayout();
@@ -888,18 +897,11 @@ namespace CSEDonationAndProjectTracker
             this.gbxDonationD.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDelQuantity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDelete)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();
-            this.panelContainsMinimiseControls.ResumeLayout(false);
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
+            this.panelContainsMinimiseControls.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
