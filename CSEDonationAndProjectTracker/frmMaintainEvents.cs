@@ -901,48 +901,65 @@ namespace CSEDonationAndProjectTracker
 
         private void pictureBox3_Click(object sender, EventArgs e)
         {
-
+            
             if (cbxDeleteSearch.SelectedItem == null)
             {
-                MessageBox.Show("Please select a volunteer to delete.");
+                MessageBox.Show("Please select an event to delete.");
                 return;
             }
 
-            string firstName = cbxDeleteSearch.SelectedItem.ToString();
+            string eventName = txtDeleteName.Text.Trim();
             int eventId = Convert.ToInt32(cbxDeleteSearch.SelectedValue);
 
+            // Confirmation dialog
+            var result = MessageBox.Show(
+                $"Are you sure you want to delete the event '{eventName}'?\n\n" +
+                "This will also remove all related donations, volunteers, and attendance records.",
+                "Confirm Delete",
+                MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Warning);
 
-            using (SqlConnection conn = new SqlConnection(conStr))
+            if (result == DialogResult.OK)
             {
                 try
                 {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand("DeleteEvent", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@EventID", eventId);
+                    using (SqlConnection conn = new SqlConnection(conStr))
+                    using (SqlCommand cmd = new SqlCommand("DeleteEvent", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@EventID", eventId);
 
-                    int rowsAffected = cmd.ExecuteNonQuery();
-                    if (rowsAffected > 0)
-                    {
-                        MessageBox.Show("Event deleted successfully.");
-                        PopulateDeleteComboBox("");
-                        PopulateComboBox("");
-                        populateRecordCombo();
-                        PopulateDeleteComboBox("");
-                        PopulateUpdateComboBox("");
-                        txtDeleteName.Clear();
-                        txtDeleteDesc.Clear();
-                        dtpDeleteDate.Value = DateTime.Today;
-                        loadTable();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Failed to delete Event.");
+                        conn.Open();
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Event deleted successfully (including related records).");
+
+                            // Refresh UI
+                            PopulateDeleteComboBox("");
+                            PopulateComboBox("");
+                            populateRecordCombo();
+                            PopulateUpdateComboBox("");
+                            txtDeleteName.Clear();
+                            txtDeleteDesc.Clear();
+                            dtpDeleteDate.Value = DateTime.Today;
+                            loadTable();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Failed to delete event.");
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Error: " + ex.Message);
+                    MessageBox.Show(
+                        "An error occurred while deleting the event:\n" + ex.Message,
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
                 }
             }
 
