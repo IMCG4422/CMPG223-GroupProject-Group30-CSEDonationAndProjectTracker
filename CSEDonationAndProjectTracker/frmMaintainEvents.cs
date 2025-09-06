@@ -848,7 +848,7 @@ namespace CSEDonationAndProjectTracker
                 cmd.ExecuteNonQuery();
             }
 
-    MessageBox.Show("Volunteer assigned.");
+            MessageBox.Show("Volunteer assigned.");
             loadVolunteerTable();
         }
 
@@ -876,7 +876,7 @@ namespace CSEDonationAndProjectTracker
             }
             
 
-    MessageBox.Show("Donation assigned.");
+            MessageBox.Show("Donation assigned.");
             loadDonationTable();
         }
 

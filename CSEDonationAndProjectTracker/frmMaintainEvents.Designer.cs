@@ -51,7 +51,7 @@
             this.panelUpdateEvent = new System.Windows.Forms.Panel();
             this.cbxUpdateSearch = new System.Windows.Forms.ComboBox();
             this.label23 = new System.Windows.Forms.Label();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.gbxUpdateE = new System.Windows.Forms.GroupBox();
             this.btnUpdate = new System.Windows.Forms.PictureBox();
             this.label10 = new System.Windows.Forms.Label();
             this.txtUpdateName = new System.Windows.Forms.TextBox();
@@ -132,7 +132,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.tbcUpdate.SuspendLayout();
             this.panelUpdateEvent.SuspendLayout();
-            this.groupBox2.SuspendLayout();
+            this.gbxUpdateE.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdate)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
@@ -175,7 +175,7 @@
             this.tabControl1.Controls.Add(this.tbcRecordAtt);
             this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabControl1.Location = new System.Drawing.Point(0, 55);
-            this.tabControl1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(1168, 667);
@@ -185,9 +185,9 @@
             // 
             this.tbcPage1.Controls.Add(this.panelCurrentEvents);
             this.tbcPage1.Location = new System.Drawing.Point(4, 26);
-            this.tbcPage1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tbcPage1.Name = "tbcPage1";
-            this.tbcPage1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcPage1.Padding = new System.Windows.Forms.Padding(2);
             this.tbcPage1.Size = new System.Drawing.Size(1160, 637);
             this.tbcPage1.TabIndex = 0;
             this.tbcPage1.Text = "Current Events";
@@ -211,7 +211,7 @@
             this.dgvShowCurrent.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrent.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvShowCurrent.Location = new System.Drawing.Point(61, 307);
-            this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(2);
             this.dgvShowCurrent.Name = "dgvShowCurrent";
             this.dgvShowCurrent.RowHeadersWidth = 51;
             this.dgvShowCurrent.RowTemplate.Height = 24;
@@ -258,9 +258,9 @@
             this.tbcPage2.Controls.Add(this.dgvAdd);
             this.tbcPage2.Controls.Add(this.panelAddNewEvent);
             this.tbcPage2.Location = new System.Drawing.Point(4, 26);
-            this.tbcPage2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcPage2.Margin = new System.Windows.Forms.Padding(2);
             this.tbcPage2.Name = "tbcPage2";
-            this.tbcPage2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcPage2.Padding = new System.Windows.Forms.Padding(2);
             this.tbcPage2.Size = new System.Drawing.Size(1160, 637);
             this.tbcPage2.TabIndex = 1;
             this.tbcPage2.Text = "Add New Event";
@@ -271,7 +271,7 @@
             this.dgvAdd.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAdd.Location = new System.Drawing.Point(61, 307);
-            this.dgvAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvAdd.Margin = new System.Windows.Forms.Padding(2);
             this.dgvAdd.Name = "dgvAdd";
             this.dgvAdd.RowHeadersWidth = 51;
             this.dgvAdd.RowTemplate.Height = 24;
@@ -310,7 +310,7 @@
             // 
             this.txtAddDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAddDesc.Location = new System.Drawing.Point(297, 158);
-            this.txtAddDesc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAddDesc.Margin = new System.Windows.Forms.Padding(2);
             this.txtAddDesc.Multiline = true;
             this.txtAddDesc.Name = "txtAddDesc";
             this.txtAddDesc.Size = new System.Drawing.Size(253, 69);
@@ -371,7 +371,7 @@
             // 
             this.txtAddName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAddName.Location = new System.Drawing.Point(297, 38);
-            this.txtAddName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtAddName.Margin = new System.Windows.Forms.Padding(2);
             this.txtAddName.Name = "txtAddName";
             this.txtAddName.Size = new System.Drawing.Size(151, 29);
             this.txtAddName.TabIndex = 1;
@@ -381,7 +381,7 @@
             this.dtpAddDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpAddDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpAddDate.Location = new System.Drawing.Point(297, 102);
-            this.dtpAddDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpAddDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpAddDate.Name = "dtpAddDate";
             this.dtpAddDate.Size = new System.Drawing.Size(151, 29);
             this.dtpAddDate.TabIndex = 0;
@@ -400,7 +400,7 @@
             // 
             this.tbcUpdate.Controls.Add(this.panelUpdateEvent);
             this.tbcUpdate.Location = new System.Drawing.Point(4, 26);
-            this.tbcUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.tbcUpdate.Name = "tbcUpdate";
             this.tbcUpdate.Size = new System.Drawing.Size(1160, 637);
             this.tbcUpdate.TabIndex = 2;
@@ -411,7 +411,7 @@
             // 
             this.panelUpdateEvent.Controls.Add(this.cbxUpdateSearch);
             this.panelUpdateEvent.Controls.Add(this.label23);
-            this.panelUpdateEvent.Controls.Add(this.groupBox2);
+            this.panelUpdateEvent.Controls.Add(this.gbxUpdateE);
             this.panelUpdateEvent.Controls.Add(this.dgvUpdate);
             this.panelUpdateEvent.Controls.Add(this.pictureBox4);
             this.panelUpdateEvent.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -425,7 +425,7 @@
             // 
             this.cbxUpdateSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxUpdateSearch.Location = new System.Drawing.Point(721, 32);
-            this.cbxUpdateSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxUpdateSearch.Margin = new System.Windows.Forms.Padding(2);
             this.cbxUpdateSearch.Name = "cbxUpdateSearch";
             this.cbxUpdateSearch.Size = new System.Drawing.Size(207, 29);
             this.cbxUpdateSearch.TabIndex = 0;
@@ -443,24 +443,24 @@
             this.label23.TabIndex = 12;
             this.label23.Text = "Search Name of Event:";
             // 
-            // groupBox2
+            // gbxUpdateE
             // 
-            this.groupBox2.Controls.Add(this.btnUpdate);
-            this.groupBox2.Controls.Add(this.label10);
-            this.groupBox2.Controls.Add(this.txtUpdateName);
-            this.groupBox2.Controls.Add(this.label8);
-            this.groupBox2.Controls.Add(this.dtpUpdateDate);
-            this.groupBox2.Controls.Add(this.txtUpdateDesc);
-            this.groupBox2.Controls.Add(this.label7);
-            this.groupBox2.ForeColor = System.Drawing.Color.White;
-            this.groupBox2.Location = new System.Drawing.Point(0, 0);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox2.Size = new System.Drawing.Size(588, 303);
-            this.groupBox2.TabIndex = 14;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Event Details";
+            this.gbxUpdateE.Controls.Add(this.btnUpdate);
+            this.gbxUpdateE.Controls.Add(this.label10);
+            this.gbxUpdateE.Controls.Add(this.txtUpdateName);
+            this.gbxUpdateE.Controls.Add(this.label8);
+            this.gbxUpdateE.Controls.Add(this.dtpUpdateDate);
+            this.gbxUpdateE.Controls.Add(this.txtUpdateDesc);
+            this.gbxUpdateE.Controls.Add(this.label7);
+            this.gbxUpdateE.ForeColor = System.Drawing.Color.White;
+            this.gbxUpdateE.Location = new System.Drawing.Point(0, 0);
+            this.gbxUpdateE.Margin = new System.Windows.Forms.Padding(2);
+            this.gbxUpdateE.Name = "gbxUpdateE";
+            this.gbxUpdateE.Padding = new System.Windows.Forms.Padding(2);
+            this.gbxUpdateE.Size = new System.Drawing.Size(588, 303);
+            this.gbxUpdateE.TabIndex = 14;
+            this.gbxUpdateE.TabStop = false;
+            this.gbxUpdateE.Text = "Event Details";
             // 
             // btnUpdate
             // 
@@ -490,7 +490,7 @@
             // 
             this.txtUpdateName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtUpdateName.Location = new System.Drawing.Point(325, 35);
-            this.txtUpdateName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtUpdateName.Margin = new System.Windows.Forms.Padding(2);
             this.txtUpdateName.Name = "txtUpdateName";
             this.txtUpdateName.Size = new System.Drawing.Size(144, 29);
             this.txtUpdateName.TabIndex = 13;
@@ -512,7 +512,7 @@
             this.dtpUpdateDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpUpdateDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpUpdateDate.Location = new System.Drawing.Point(325, 86);
-            this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpUpdateDate.Name = "dtpUpdateDate";
             this.dtpUpdateDate.Size = new System.Drawing.Size(151, 29);
             this.dtpUpdateDate.TabIndex = 4;
@@ -521,7 +521,7 @@
             // 
             this.txtUpdateDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtUpdateDesc.Location = new System.Drawing.Point(325, 144);
-            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(2);
             this.txtUpdateDesc.Multiline = true;
             this.txtUpdateDesc.Name = "txtUpdateDesc";
             this.txtUpdateDesc.Size = new System.Drawing.Size(209, 58);
@@ -545,7 +545,7 @@
             this.dgvUpdate.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUpdate.Location = new System.Drawing.Point(61, 307);
-            this.dgvUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.dgvUpdate.Name = "dgvUpdate";
             this.dgvUpdate.RowHeadersWidth = 51;
             this.dgvUpdate.RowTemplate.Height = 24;
@@ -568,7 +568,7 @@
             // 
             this.tbcDelete.Controls.Add(this.panelDeleteEvent);
             this.tbcDelete.Location = new System.Drawing.Point(4, 26);
-            this.tbcDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcDelete.Margin = new System.Windows.Forms.Padding(2);
             this.tbcDelete.Name = "tbcDelete";
             this.tbcDelete.Size = new System.Drawing.Size(1160, 637);
             this.tbcDelete.TabIndex = 3;
@@ -605,7 +605,7 @@
             // 
             this.cbxDeleteSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxDeleteSearch.Location = new System.Drawing.Point(868, 32);
-            this.cbxDeleteSearch.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxDeleteSearch.Margin = new System.Windows.Forms.Padding(2);
             this.cbxDeleteSearch.Name = "cbxDeleteSearch";
             this.cbxDeleteSearch.Size = new System.Drawing.Size(187, 29);
             this.cbxDeleteSearch.TabIndex = 8;
@@ -623,9 +623,9 @@
             this.groupBox1.Controls.Add(this.dtpDeleteDate);
             this.groupBox1.ForeColor = System.Drawing.Color.White;
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
             this.groupBox1.Size = new System.Drawing.Size(588, 303);
             this.groupBox1.TabIndex = 14;
             this.groupBox1.TabStop = false;
@@ -648,7 +648,7 @@
             // 
             this.txtDeleteName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDeleteName.Location = new System.Drawing.Point(334, 35);
-            this.txtDeleteName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDeleteName.Margin = new System.Windows.Forms.Padding(2);
             this.txtDeleteName.Name = "txtDeleteName";
             this.txtDeleteName.ReadOnly = true;
             this.txtDeleteName.Size = new System.Drawing.Size(103, 29);
@@ -669,7 +669,7 @@
             // 
             this.txtDeleteDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDeleteDesc.Location = new System.Drawing.Point(334, 144);
-            this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtDeleteDesc.Margin = new System.Windows.Forms.Padding(2);
             this.txtDeleteDesc.Multiline = true;
             this.txtDeleteDesc.Name = "txtDeleteDesc";
             this.txtDeleteDesc.ReadOnly = true;
@@ -706,7 +706,7 @@
             this.dtpDeleteDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpDeleteDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpDeleteDate.Location = new System.Drawing.Point(334, 87);
-            this.dtpDeleteDate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpDeleteDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpDeleteDate.Name = "dtpDeleteDate";
             this.dtpDeleteDate.Size = new System.Drawing.Size(132, 29);
             this.dtpDeleteDate.TabIndex = 11;
@@ -717,7 +717,7 @@
             this.dgvDelete.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvDelete.Location = new System.Drawing.Point(61, 307);
-            this.dgvDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvDelete.Margin = new System.Windows.Forms.Padding(2);
             this.dgvDelete.Name = "dgvDelete";
             this.dgvDelete.RowHeadersWidth = 51;
             this.dgvDelete.RowTemplate.Height = 24;
@@ -740,7 +740,7 @@
             this.tbcAllocateVol.Controls.Add(this.dgvAllocateVol);
             this.tbcAllocateVol.Controls.Add(this.panelAllocateVolunteerToAnEvent);
             this.tbcAllocateVol.Location = new System.Drawing.Point(4, 26);
-            this.tbcAllocateVol.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcAllocateVol.Margin = new System.Windows.Forms.Padding(2);
             this.tbcAllocateVol.Name = "tbcAllocateVol";
             this.tbcAllocateVol.Size = new System.Drawing.Size(1160, 637);
             this.tbcAllocateVol.TabIndex = 4;
@@ -753,7 +753,7 @@
             this.dgvAllocateVol.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllocateVol.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAllocateVol.Location = new System.Drawing.Point(61, 307);
-            this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(2);
             this.dgvAllocateVol.Name = "dgvAllocateVol";
             this.dgvAllocateVol.RowHeadersWidth = 51;
             this.dgvAllocateVol.RowTemplate.Height = 24;
@@ -857,7 +857,7 @@
             // 
             this.txtHoursVol.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtHoursVol.Location = new System.Drawing.Point(364, 197);
-            this.txtHoursVol.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtHoursVol.Margin = new System.Windows.Forms.Padding(2);
             this.txtHoursVol.Name = "txtHoursVol";
             this.txtHoursVol.Size = new System.Drawing.Size(142, 29);
             this.txtHoursVol.TabIndex = 11;
@@ -867,7 +867,7 @@
             this.cbxVolEvent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVolEvent.FormattingEnabled = true;
             this.cbxVolEvent.Location = new System.Drawing.Point(364, 33);
-            this.cbxVolEvent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxVolEvent.Margin = new System.Windows.Forms.Padding(2);
             this.cbxVolEvent.Name = "cbxVolEvent";
             this.cbxVolEvent.Size = new System.Drawing.Size(142, 29);
             this.cbxVolEvent.TabIndex = 6;
@@ -877,7 +877,7 @@
             this.cbxVolFName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxVolFName.FormattingEnabled = true;
             this.cbxVolFName.Location = new System.Drawing.Point(364, 89);
-            this.cbxVolFName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxVolFName.Margin = new System.Windows.Forms.Padding(2);
             this.cbxVolFName.Name = "cbxVolFName";
             this.cbxVolFName.Size = new System.Drawing.Size(142, 29);
             this.cbxVolFName.TabIndex = 4;
@@ -886,7 +886,7 @@
             // 
             this.txtVolLName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtVolLName.Location = new System.Drawing.Point(364, 142);
-            this.txtVolLName.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtVolLName.Margin = new System.Windows.Forms.Padding(2);
             this.txtVolLName.Name = "txtVolLName";
             this.txtVolLName.Size = new System.Drawing.Size(142, 29);
             this.txtVolLName.TabIndex = 8;
@@ -907,7 +907,7 @@
             this.tbcAllocateDon.Controls.Add(this.dgvAllocateDon);
             this.tbcAllocateDon.Controls.Add(this.panelAllocateDonationsToAnEvent);
             this.tbcAllocateDon.Location = new System.Drawing.Point(4, 26);
-            this.tbcAllocateDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcAllocateDon.Margin = new System.Windows.Forms.Padding(2);
             this.tbcAllocateDon.Name = "tbcAllocateDon";
             this.tbcAllocateDon.Size = new System.Drawing.Size(1160, 637);
             this.tbcAllocateDon.TabIndex = 5;
@@ -917,7 +917,7 @@
             // splitter1
             // 
             this.splitter1.Location = new System.Drawing.Point(0, 0);
-            this.splitter1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.splitter1.Margin = new System.Windows.Forms.Padding(2);
             this.splitter1.Name = "splitter1";
             this.splitter1.Size = new System.Drawing.Size(2, 637);
             this.splitter1.TabIndex = 0;
@@ -929,7 +929,7 @@
             this.dgvAllocateDon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllocateDon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAllocateDon.Location = new System.Drawing.Point(61, 307);
-            this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(2);
             this.dgvAllocateDon.Name = "dgvAllocateDon";
             this.dgvAllocateDon.RowHeadersWidth = 51;
             this.dgvAllocateDon.RowTemplate.Height = 24;
@@ -1004,7 +1004,7 @@
             this.cbxDonEvent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxDonEvent.FormattingEnabled = true;
             this.cbxDonEvent.Location = new System.Drawing.Point(305, 33);
-            this.cbxDonEvent.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxDonEvent.Margin = new System.Windows.Forms.Padding(2);
             this.cbxDonEvent.Name = "cbxDonEvent";
             this.cbxDonEvent.Size = new System.Drawing.Size(181, 29);
             this.cbxDonEvent.TabIndex = 14;
@@ -1014,7 +1014,7 @@
             this.cbxDonType.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxDonType.FormattingEnabled = true;
             this.cbxDonType.Location = new System.Drawing.Point(305, 89);
-            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxDonType.Margin = new System.Windows.Forms.Padding(2);
             this.cbxDonType.Name = "cbxDonType";
             this.cbxDonType.Size = new System.Drawing.Size(181, 29);
             this.cbxDonType.TabIndex = 12;
@@ -1034,7 +1034,7 @@
             this.tbcRecordAtt.Controls.Add(this.dgvRecordAtt);
             this.tbcRecordAtt.Controls.Add(this.panelRecordNumberOfAttendees);
             this.tbcRecordAtt.Location = new System.Drawing.Point(4, 26);
-            this.tbcRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.tbcRecordAtt.Margin = new System.Windows.Forms.Padding(2);
             this.tbcRecordAtt.Name = "tbcRecordAtt";
             this.tbcRecordAtt.Size = new System.Drawing.Size(1160, 637);
             this.tbcRecordAtt.TabIndex = 6;
@@ -1046,7 +1046,7 @@
             this.dgvRecordAtt.AllowUserToAddRows = false;
             this.dgvRecordAtt.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvRecordAtt.Location = new System.Drawing.Point(61, 307);
-            this.dgvRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvRecordAtt.Margin = new System.Windows.Forms.Padding(2);
             this.dgvRecordAtt.Name = "dgvRecordAtt";
             this.dgvRecordAtt.RowHeadersWidth = 51;
             this.dgvRecordAtt.RowTemplate.Height = 24;
@@ -1109,7 +1109,7 @@
             this.cbxRecordAtt.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxRecordAtt.FormattingEnabled = true;
             this.cbxRecordAtt.Location = new System.Drawing.Point(369, 33);
-            this.cbxRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cbxRecordAtt.Margin = new System.Windows.Forms.Padding(2);
             this.cbxRecordAtt.Name = "cbxRecordAtt";
             this.cbxRecordAtt.Size = new System.Drawing.Size(128, 29);
             this.cbxRecordAtt.TabIndex = 1;
@@ -1132,7 +1132,7 @@
             // 
             this.nudRecordAtt.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.nudRecordAtt.Location = new System.Drawing.Point(369, 87);
-            this.nudRecordAtt.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.nudRecordAtt.Margin = new System.Windows.Forms.Padding(2);
             this.nudRecordAtt.Maximum = new decimal(new int[] {
             10000,
             0,
@@ -1237,7 +1237,7 @@
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.tabControl1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmMaintainEvents";
             this.Text = "Maintain Events";
             this.tabControl1.ResumeLayout(false);
@@ -1255,8 +1255,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.tbcUpdate.ResumeLayout(false);
             this.panelUpdateEvent.ResumeLayout(false);
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
+            this.gbxUpdateE.ResumeLayout(false);
+            this.gbxUpdateE.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.btnUpdate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUpdate)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
@@ -1348,7 +1348,7 @@
         private System.Windows.Forms.TextBox txtAddDesc;
         private System.Windows.Forms.TextBox txtAddName;
         private System.Windows.Forms.DataGridView dgvAdd;
-        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.GroupBox gbxUpdateE;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.PictureBox pictureBox2;

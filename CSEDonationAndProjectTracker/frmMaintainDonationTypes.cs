@@ -8,7 +8,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.SqlClient;
 
 namespace CSEDonationAndProjectTracker
 {
@@ -16,6 +15,7 @@ namespace CSEDonationAndProjectTracker
     {
         //string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
         private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+
         private ToolTip toolTip = new ToolTip();
 
         public frmMaintainDonationTypes()
@@ -119,7 +119,7 @@ namespace CSEDonationAndProjectTracker
             using (SqlCommand cmd = new SqlCommand("usp_UpdateDonationType", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@typeName", cbxUpType.Text.Trim());
+                cmd.Parameters.AddWithValue("@typeName", cbxUpSearch.Text.Trim());
                 cmd.Parameters.AddWithValue("@quantity", (int)nudUpQuantity.Value);
                 cmd.Parameters.AddWithValue("@typeDescription", txtUpDescription.Text.Trim());
 
@@ -216,9 +216,9 @@ namespace CSEDonationAndProjectTracker
                 }
             }
             //Update and Delete ComboBoxes
-            cbxUpType.DisplayMember = "Type_Name";  // Text shown in ComboBox
-            cbxUpType.ValueMember = "Type_ID";      // Actual value behind each item
-            cbxUpType.DataSource = dt;
+            cbxUpSearch.DisplayMember = "Type_Name";  // Text shown in ComboBox
+            cbxUpSearch.ValueMember = "Type_ID";      // Actual value behind each item
+            cbxUpSearch.DataSource = dt;
 
             cbxDelType.DisplayMember = "Type_Name";  // Text shown in ComboBox
             cbxDelType.ValueMember = "Type_ID";      // Actual value behind each item
@@ -253,17 +253,24 @@ namespace CSEDonationAndProjectTracker
 
         private void cbxUpType_SelectedIndexChanged(object sender, EventArgs e)//Code for when selecting type and populating other controls for update 
         {
-            if (cbxUpType.SelectedValue == null)
+            if (cbxUpSearch.SelectedValue == null)
             {
                 MessageBox.Show("No specific donation type selected for update. Please select donation type");
                 return;
             }
-            string typeName = cbxUpType.Text;
+            string typeName = cbxUpSearch.Text;
             LoadDonationDetails(typeName);
         }
 
         private void cbxDelType_SelectedIndexChanged(object sender, EventArgs e)//Code for when selecting type and populating other controls for Delete
         {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtDelSearch.Text + "%' OR Type_Description LIKE '%" + txtDelSearch.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvDelete.DataSource = ds.Tables["DONATION_TYPE"];
+
             if (cbxDelType.SelectedValue == null)
             {
                 MessageBox.Show("No specific donation type selected for delete. Please select donation type");
@@ -298,12 +305,7 @@ namespace CSEDonationAndProjectTracker
 
         private void txtRecord_TextChanged(object sender, EventArgs e)
         {
-            //Filter as you type functionality
-            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtRecord.Text + "%' OR Type_Description LIKE '%" + txtRecord.Text + "%'";
-            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
-            DataSet ds = new DataSet();
-            da.Fill(ds, "DONATION_TYPE");
-            dgvView.DataSource = ds.Tables["DONATION_TYPE"];
+            
 
         }
 
@@ -319,7 +321,7 @@ namespace CSEDonationAndProjectTracker
             int qty = qtyValue == DBNull.Value || qtyValue == null ? 0 : Convert.ToInt32(qtyValue);
             string desc = row.Cells["Type_Description"].Value.ToString();
 
-            cbxUpType.Text = type;
+            cbxUpSearch.Text = type;
             nudUpQuantity.Value = qty;
             txtUpDescription.Text = desc;
         }
@@ -353,25 +355,6 @@ namespace CSEDonationAndProjectTracker
             }
         }
 
-        private void txtDelSearch_TextChanged(object sender, EventArgs e)
-        {
-            //Filter as you type functionality
-            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtDelSearch.Text + "%' OR Type_Description LIKE '%" + txtDelSearch.Text + "%'";
-            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
-            DataSet ds = new DataSet();
-            da.Fill(ds, "DONATION_TYPE");
-            dgvDelete.DataSource = ds.Tables["DONATION_TYPE"];
-        }
-
-        private void txtUpSearch_TextChanged(object sender, EventArgs e)
-        {
-            //Filter as you type functionality
-            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + txtUpSearch.Text + "%' OR Type_Description LIKE '%" + txtUpSearch.Text + "%'";
-            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
-            DataSet ds = new DataSet();
-            da.Fill(ds, "DONATION_TYPE");
-            dgvUpdate.DataSource = ds.Tables["DONATION_TYPE"];
-        }
 
         private void implementToolTips()
         {
@@ -386,7 +369,7 @@ namespace CSEDonationAndProjectTracker
             toolTip.SetToolTip(txtAddDescription, "Enter a description for the new donation type.");
             toolTip.SetToolTip(btnAdd, "Add a new donation type to the database.");
 
-            toolTip.SetToolTip(cbxUpType, "Select a donation type to update.");
+            toolTip.SetToolTip(txtUpType, "Select a donation type to update.");
             toolTip.SetToolTip(nudUpQuantity, "Set the quantity for the selected donation type.");
             toolTip.SetToolTip(txtUpDescription, "Edit the description for the selected donation type.");
             toolTip.SetToolTip(btnUpdate, "Update the selected donation type.");
@@ -396,9 +379,9 @@ namespace CSEDonationAndProjectTracker
             toolTip.SetToolTip(txtDelDescription, "View the description of the selected donation type.");
             toolTip.SetToolTip(btnDelete, "Delete the selected donation type.");
 
-            toolTip.SetToolTip(txtRecord, "Type to filter donation types by name or description.");
+            toolTip.SetToolTip(cbxSearchCurrent, "Type to filter donation types by name or description.");
             toolTip.SetToolTip(txtDelSearch, "Type to search donation types for deletion.");
-            toolTip.SetToolTip(txtUpSearch, "Type to search donation types for updating.");
+            toolTip.SetToolTip(cbxUpSearch, "Type to search donation types for updating.");
             toolTip.SetToolTip(dgvUpdate, "Click a row to select a donation type for update.");
             toolTip.SetToolTip(dgvDelete, "Click a row to select a donation type for deletion.");
             toolTip.SetToolTip(dgvView, "View all donation types.");
@@ -425,14 +408,36 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-        private void txtUpSearch_TextChanged_1(object sender, EventArgs e)
-        {
-
-        }
-
         private void txtDelSearch_TextChanged_1(object sender, EventArgs e)
         {
 
         }
+
+        private void cbxUpSearch_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + cbxUpSearch.Text + "%' OR Type_Description LIKE '%" + cbxUpSearch.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvUpdate.DataSource = ds.Tables["DONATION_TYPE"];
+        }
+
+        private void cbxSearchCurrent_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            //Filter as you type functionality
+            string sql = "SELECT * FROM DONATION_TYPE WHERE Type_Name LIKE '%" + cbxSearchCurrent.Text + "%' OR Type_Description LIKE '%" + cbxSearchCurrent.Text + "%'";
+            SqlDataAdapter da = new SqlDataAdapter(sql, conStr);
+            DataSet ds = new DataSet();
+            da.Fill(ds, "DONATION_TYPE");
+            dgvView.DataSource = ds.Tables["DONATION_TYPE"];
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+
     }
 }
