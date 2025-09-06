@@ -10,7 +10,8 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmRequestReports : Form
     {
-        public string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;Connect Timeout=30";
+        //private static readonly string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;Connect Timeout=30";
+        private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
         SqlConnection conn;
         SqlDataAdapter adapt;
         SqlCommand cmd;
