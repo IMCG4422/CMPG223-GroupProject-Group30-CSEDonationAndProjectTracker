@@ -263,6 +263,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap CSEDonationsTrackerLogoPlain {
+            get {
+                object obj = ResourceManager.GetObject("CSEDonationsTrackerLogoPlain", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap DeleteGreyScale {
             get {
                 object obj = ResourceManager.GetObject("DeleteGreyScale", resourceCulture);
@@ -316,6 +326,16 @@ namespace CSEDonationAndProjectTracker.Properties {
         internal static System.Drawing.Bitmap OpenSidePanelTransparrent {
             get {
                 object obj = ResourceManager.GetObject("OpenSidePanelTransparrent", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PotchBuildingTransparrent {
+            get {
+                object obj = ResourceManager.GetObject("PotchBuildingTransparrent", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

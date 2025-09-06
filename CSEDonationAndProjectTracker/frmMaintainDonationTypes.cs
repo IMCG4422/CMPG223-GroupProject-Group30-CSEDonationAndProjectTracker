@@ -23,6 +23,12 @@ namespace CSEDonationAndProjectTracker
             InitializeComponent();
             implementToolTips();
 
+            //Code for the loading of the designs
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
+
             // Enable tooltips for DataGridViews
             dgvView.CellToolTipTextNeeded += dgv_CellToolTipTextNeeded;
             dgvUpdate.CellToolTipTextNeeded += dgv_CellToolTipTextNeeded;
@@ -435,9 +441,32 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
+            Application.Exit();
+        }
+
+        private void panelTop_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnReturnCDT_Click(object sender, EventArgs e)
+        {
             this.Close();
         }
 
+        private void btnReturnANDT_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
 
+        private void btnReturnU_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnD_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

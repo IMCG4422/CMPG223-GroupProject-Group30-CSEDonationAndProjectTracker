@@ -39,7 +39,13 @@ namespace CSEDonationAndProjectTracker
             cbxVName.TextChanged += cbxVName_TextChanged;
             cbxVDelete.SelectedIndexChanged += cbxVDelete_SelectedIndexChanged;
             cbxVDelete.TextChanged += cbxVDelete_TextChanged;
-            
+
+            //Code for the loading of the design
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
+
         }
 
         private void frmMaintainVolunteers_Load(object sender, EventArgs e)
@@ -343,7 +349,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
             
         }
 
@@ -638,6 +644,26 @@ namespace CSEDonationAndProjectTracker
             string name = row.Cells["Volunteer_FirstName"].Value.ToString();
 
             cbxVDelete.Text = name;
+        }
+
+        private void btnReturnCS_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnANS_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnU_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnD_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

@@ -50,7 +50,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
 
@@ -228,6 +228,21 @@ namespace CSEDonationAndProjectTracker
         }
 
         private void btnMaximise_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelTop_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblHeading_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
         {
 
         }

@@ -165,7 +165,6 @@
             // 
             // tabControl1
             // 
-            this.tabControl1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.tabControl1.Controls.Add(this.tbcPage1);
             this.tabControl1.Controls.Add(this.tbcPage2);
             this.tabControl1.Controls.Add(this.tbcUpdate);
@@ -173,12 +172,13 @@
             this.tabControl1.Controls.Add(this.tbcAllocateVol);
             this.tabControl1.Controls.Add(this.tbcAllocateDon);
             this.tabControl1.Controls.Add(this.tbcRecordAtt);
+            this.tabControl1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tabControl1.Location = new System.Drawing.Point(0, 55);
+            this.tabControl1.Location = new System.Drawing.Point(0, 54);
             this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1168, 667);
+            this.tabControl1.Size = new System.Drawing.Size(1168, 668);
             this.tabControl1.TabIndex = 0;
             // 
             // tbcPage1
@@ -188,7 +188,7 @@
             this.tbcPage1.Margin = new System.Windows.Forms.Padding(2);
             this.tbcPage1.Name = "tbcPage1";
             this.tbcPage1.Padding = new System.Windows.Forms.Padding(2);
-            this.tbcPage1.Size = new System.Drawing.Size(1160, 637);
+            this.tbcPage1.Size = new System.Drawing.Size(1160, 638);
             this.tbcPage1.TabIndex = 0;
             this.tbcPage1.Text = "Current Events";
             this.tbcPage1.UseVisualStyleBackColor = true;
@@ -202,7 +202,7 @@
             this.panelCurrentEvents.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCurrentEvents.Location = new System.Drawing.Point(2, 2);
             this.panelCurrentEvents.Name = "panelCurrentEvents";
-            this.panelCurrentEvents.Size = new System.Drawing.Size(1156, 633);
+            this.panelCurrentEvents.Size = new System.Drawing.Size(1156, 634);
             this.panelCurrentEvents.TabIndex = 4;
             this.panelCurrentEvents.Paint += new System.Windows.Forms.PaintEventHandler(this.panelCurrentEvents_Paint);
             // 
@@ -210,12 +210,12 @@
             // 
             this.dgvShowCurrent.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvShowCurrent.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvShowCurrent.Location = new System.Drawing.Point(61, 307);
+            this.dgvShowCurrent.Location = new System.Drawing.Point(50, 360);
             this.dgvShowCurrent.Margin = new System.Windows.Forms.Padding(2);
             this.dgvShowCurrent.Name = "dgvShowCurrent";
             this.dgvShowCurrent.RowHeadersWidth = 51;
             this.dgvShowCurrent.RowTemplate.Height = 24;
-            this.dgvShowCurrent.Size = new System.Drawing.Size(1021, 242);
+            this.dgvShowCurrent.Size = new System.Drawing.Size(1021, 265);
             this.dgvShowCurrent.TabIndex = 2;
             this.dgvShowCurrent.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvShowCurrent_CellContentClick);
             // 
@@ -261,7 +261,7 @@
             this.tbcPage2.Margin = new System.Windows.Forms.Padding(2);
             this.tbcPage2.Name = "tbcPage2";
             this.tbcPage2.Padding = new System.Windows.Forms.Padding(2);
-            this.tbcPage2.Size = new System.Drawing.Size(1160, 637);
+            this.tbcPage2.Size = new System.Drawing.Size(1160, 638);
             this.tbcPage2.TabIndex = 1;
             this.tbcPage2.Text = "Add New Event";
             this.tbcPage2.UseVisualStyleBackColor = true;
@@ -270,12 +270,12 @@
             // 
             this.dgvAdd.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAdd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAdd.Location = new System.Drawing.Point(61, 307);
+            this.dgvAdd.Location = new System.Drawing.Point(50, 360);
             this.dgvAdd.Margin = new System.Windows.Forms.Padding(2);
             this.dgvAdd.Name = "dgvAdd";
             this.dgvAdd.RowHeadersWidth = 51;
             this.dgvAdd.RowTemplate.Height = 24;
-            this.dgvAdd.Size = new System.Drawing.Size(1021, 242);
+            this.dgvAdd.Size = new System.Drawing.Size(1021, 265);
             this.dgvAdd.TabIndex = 0;
             // 
             // panelAddNewEvent
@@ -285,7 +285,7 @@
             this.panelAddNewEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAddNewEvent.Location = new System.Drawing.Point(2, 2);
             this.panelAddNewEvent.Name = "panelAddNewEvent";
-            this.panelAddNewEvent.Size = new System.Drawing.Size(1156, 633);
+            this.panelAddNewEvent.Size = new System.Drawing.Size(1156, 634);
             this.panelAddNewEvent.TabIndex = 9;
             this.panelAddNewEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAddNewEvent_Paint);
             // 
@@ -402,7 +402,7 @@
             this.tbcUpdate.Location = new System.Drawing.Point(4, 26);
             this.tbcUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.tbcUpdate.Name = "tbcUpdate";
-            this.tbcUpdate.Size = new System.Drawing.Size(1160, 637);
+            this.tbcUpdate.Size = new System.Drawing.Size(1160, 638);
             this.tbcUpdate.TabIndex = 2;
             this.tbcUpdate.Text = "Update Events";
             this.tbcUpdate.UseVisualStyleBackColor = true;
@@ -417,7 +417,7 @@
             this.panelUpdateEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelUpdateEvent.Location = new System.Drawing.Point(0, 0);
             this.panelUpdateEvent.Name = "panelUpdateEvent";
-            this.panelUpdateEvent.Size = new System.Drawing.Size(1160, 637);
+            this.panelUpdateEvent.Size = new System.Drawing.Size(1160, 638);
             this.panelUpdateEvent.TabIndex = 15;
             this.panelUpdateEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelUpdateEvent_Paint);
             // 
@@ -544,12 +544,12 @@
             this.dgvUpdate.AllowUserToAddRows = false;
             this.dgvUpdate.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdate.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvUpdate.Location = new System.Drawing.Point(61, 307);
+            this.dgvUpdate.Location = new System.Drawing.Point(50, 360);
             this.dgvUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.dgvUpdate.Name = "dgvUpdate";
             this.dgvUpdate.RowHeadersWidth = 51;
             this.dgvUpdate.RowTemplate.Height = 24;
-            this.dgvUpdate.Size = new System.Drawing.Size(1021, 242);
+            this.dgvUpdate.Size = new System.Drawing.Size(1021, 265);
             this.dgvUpdate.TabIndex = 0;
             this.dgvUpdate.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUpdate_CellClick_1);
             // 
@@ -570,7 +570,7 @@
             this.tbcDelete.Location = new System.Drawing.Point(4, 26);
             this.tbcDelete.Margin = new System.Windows.Forms.Padding(2);
             this.tbcDelete.Name = "tbcDelete";
-            this.tbcDelete.Size = new System.Drawing.Size(1160, 637);
+            this.tbcDelete.Size = new System.Drawing.Size(1160, 638);
             this.tbcDelete.TabIndex = 3;
             this.tbcDelete.Text = "Delete Events";
             this.tbcDelete.UseVisualStyleBackColor = true;
@@ -585,7 +585,7 @@
             this.panelDeleteEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelDeleteEvent.Location = new System.Drawing.Point(0, 0);
             this.panelDeleteEvent.Name = "panelDeleteEvent";
-            this.panelDeleteEvent.Size = new System.Drawing.Size(1160, 637);
+            this.panelDeleteEvent.Size = new System.Drawing.Size(1160, 638);
             this.panelDeleteEvent.TabIndex = 15;
             this.panelDeleteEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDeleteEvent_Paint);
             // 
@@ -716,12 +716,12 @@
             this.dgvDelete.AllowUserToAddRows = false;
             this.dgvDelete.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDelete.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDelete.Location = new System.Drawing.Point(61, 307);
+            this.dgvDelete.Location = new System.Drawing.Point(50, 360);
             this.dgvDelete.Margin = new System.Windows.Forms.Padding(2);
             this.dgvDelete.Name = "dgvDelete";
             this.dgvDelete.RowHeadersWidth = 51;
             this.dgvDelete.RowTemplate.Height = 24;
-            this.dgvDelete.Size = new System.Drawing.Size(1021, 242);
+            this.dgvDelete.Size = new System.Drawing.Size(1021, 265);
             this.dgvDelete.TabIndex = 0;
             this.dgvDelete.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvDelete_CellClick_1);
             // 
@@ -742,7 +742,7 @@
             this.tbcAllocateVol.Location = new System.Drawing.Point(4, 26);
             this.tbcAllocateVol.Margin = new System.Windows.Forms.Padding(2);
             this.tbcAllocateVol.Name = "tbcAllocateVol";
-            this.tbcAllocateVol.Size = new System.Drawing.Size(1160, 637);
+            this.tbcAllocateVol.Size = new System.Drawing.Size(1160, 638);
             this.tbcAllocateVol.TabIndex = 4;
             this.tbcAllocateVol.Text = "Allocate Volunteers to an Event";
             this.tbcAllocateVol.UseVisualStyleBackColor = true;
@@ -752,12 +752,12 @@
             this.dgvAllocateVol.AllowUserToAddRows = false;
             this.dgvAllocateVol.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllocateVol.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAllocateVol.Location = new System.Drawing.Point(61, 307);
+            this.dgvAllocateVol.Location = new System.Drawing.Point(50, 360);
             this.dgvAllocateVol.Margin = new System.Windows.Forms.Padding(2);
             this.dgvAllocateVol.Name = "dgvAllocateVol";
             this.dgvAllocateVol.RowHeadersWidth = 51;
             this.dgvAllocateVol.RowTemplate.Height = 24;
-            this.dgvAllocateVol.Size = new System.Drawing.Size(1021, 242);
+            this.dgvAllocateVol.Size = new System.Drawing.Size(1021, 265);
             this.dgvAllocateVol.TabIndex = 0;
             // 
             // panelAllocateVolunteerToAnEvent
@@ -776,7 +776,7 @@
             this.panelAllocateVolunteerToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAllocateVolunteerToAnEvent.Location = new System.Drawing.Point(0, 0);
             this.panelAllocateVolunteerToAnEvent.Name = "panelAllocateVolunteerToAnEvent";
-            this.panelAllocateVolunteerToAnEvent.Size = new System.Drawing.Size(1160, 637);
+            this.panelAllocateVolunteerToAnEvent.Size = new System.Drawing.Size(1160, 638);
             this.panelAllocateVolunteerToAnEvent.TabIndex = 13;
             this.panelAllocateVolunteerToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateVolunteerToAnEvent_Paint);
             // 
@@ -909,7 +909,7 @@
             this.tbcAllocateDon.Location = new System.Drawing.Point(4, 26);
             this.tbcAllocateDon.Margin = new System.Windows.Forms.Padding(2);
             this.tbcAllocateDon.Name = "tbcAllocateDon";
-            this.tbcAllocateDon.Size = new System.Drawing.Size(1160, 637);
+            this.tbcAllocateDon.Size = new System.Drawing.Size(1160, 638);
             this.tbcAllocateDon.TabIndex = 5;
             this.tbcAllocateDon.Text = "Allocate Donations to an Event";
             this.tbcAllocateDon.UseVisualStyleBackColor = true;
@@ -919,7 +919,7 @@
             this.splitter1.Location = new System.Drawing.Point(0, 0);
             this.splitter1.Margin = new System.Windows.Forms.Padding(2);
             this.splitter1.Name = "splitter1";
-            this.splitter1.Size = new System.Drawing.Size(2, 637);
+            this.splitter1.Size = new System.Drawing.Size(2, 638);
             this.splitter1.TabIndex = 0;
             this.splitter1.TabStop = false;
             // 
@@ -928,12 +928,12 @@
             this.dgvAllocateDon.AllowUserToAddRows = false;
             this.dgvAllocateDon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllocateDon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvAllocateDon.Location = new System.Drawing.Point(61, 307);
+            this.dgvAllocateDon.Location = new System.Drawing.Point(50, 360);
             this.dgvAllocateDon.Margin = new System.Windows.Forms.Padding(2);
             this.dgvAllocateDon.Name = "dgvAllocateDon";
             this.dgvAllocateDon.RowHeadersWidth = 51;
             this.dgvAllocateDon.RowTemplate.Height = 24;
-            this.dgvAllocateDon.Size = new System.Drawing.Size(1021, 242);
+            this.dgvAllocateDon.Size = new System.Drawing.Size(1021, 265);
             this.dgvAllocateDon.TabIndex = 8;
             // 
             // panelAllocateDonationsToAnEvent
@@ -948,7 +948,7 @@
             this.panelAllocateDonationsToAnEvent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelAllocateDonationsToAnEvent.Location = new System.Drawing.Point(0, 0);
             this.panelAllocateDonationsToAnEvent.Name = "panelAllocateDonationsToAnEvent";
-            this.panelAllocateDonationsToAnEvent.Size = new System.Drawing.Size(1160, 637);
+            this.panelAllocateDonationsToAnEvent.Size = new System.Drawing.Size(1160, 638);
             this.panelAllocateDonationsToAnEvent.TabIndex = 17;
             this.panelAllocateDonationsToAnEvent.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAllocateDonationsToAnEvent_Paint);
             // 
@@ -1036,7 +1036,7 @@
             this.tbcRecordAtt.Location = new System.Drawing.Point(4, 26);
             this.tbcRecordAtt.Margin = new System.Windows.Forms.Padding(2);
             this.tbcRecordAtt.Name = "tbcRecordAtt";
-            this.tbcRecordAtt.Size = new System.Drawing.Size(1160, 637);
+            this.tbcRecordAtt.Size = new System.Drawing.Size(1160, 638);
             this.tbcRecordAtt.TabIndex = 6;
             this.tbcRecordAtt.Text = "Record Number of Atendees";
             this.tbcRecordAtt.UseVisualStyleBackColor = true;
@@ -1045,12 +1045,12 @@
             // 
             this.dgvRecordAtt.AllowUserToAddRows = false;
             this.dgvRecordAtt.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvRecordAtt.Location = new System.Drawing.Point(61, 307);
+            this.dgvRecordAtt.Location = new System.Drawing.Point(50, 360);
             this.dgvRecordAtt.Margin = new System.Windows.Forms.Padding(2);
             this.dgvRecordAtt.Name = "dgvRecordAtt";
             this.dgvRecordAtt.RowHeadersWidth = 51;
             this.dgvRecordAtt.RowTemplate.Height = 24;
-            this.dgvRecordAtt.Size = new System.Drawing.Size(1021, 242);
+            this.dgvRecordAtt.Size = new System.Drawing.Size(1021, 265);
             this.dgvRecordAtt.TabIndex = 4;
             this.dgvRecordAtt.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRecordAtt_CellClick);
             // 
@@ -1065,7 +1065,7 @@
             this.panelRecordNumberOfAttendees.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelRecordNumberOfAttendees.Location = new System.Drawing.Point(0, 0);
             this.panelRecordNumberOfAttendees.Name = "panelRecordNumberOfAttendees";
-            this.panelRecordNumberOfAttendees.Size = new System.Drawing.Size(1160, 637);
+            this.panelRecordNumberOfAttendees.Size = new System.Drawing.Size(1160, 638);
             this.panelRecordNumberOfAttendees.TabIndex = 6;
             this.panelRecordNumberOfAttendees.Paint += new System.Windows.Forms.PaintEventHandler(this.panelRecordNumberOfAttendees_Paint);
             // 
@@ -1158,8 +1158,9 @@
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1040, 51);
+            this.panelTop.Size = new System.Drawing.Size(1168, 50);
             this.panelTop.TabIndex = 1;
+            this.panelTop.Paint += new System.Windows.Forms.PaintEventHandler(this.panelTop_Paint);
             // 
             // pictureBox2
             // 
@@ -1188,9 +1189,9 @@
             this.panelContainsMinimiseControls.Controls.Add(this.btnMaximise);
             this.panelContainsMinimiseControls.Controls.Add(this.btnMinimise);
             this.panelContainsMinimiseControls.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panelContainsMinimiseControls.Location = new System.Drawing.Point(911, 0);
+            this.panelContainsMinimiseControls.Location = new System.Drawing.Point(1039, 0);
             this.panelContainsMinimiseControls.Name = "panelContainsMinimiseControls";
-            this.panelContainsMinimiseControls.Size = new System.Drawing.Size(127, 49);
+            this.panelContainsMinimiseControls.Size = new System.Drawing.Size(127, 48);
             this.panelContainsMinimiseControls.TabIndex = 0;
             // 
             // btnClose
@@ -1233,13 +1234,14 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(9)))), ((int)(((byte)(21)))), ((int)(((byte)(38)))));
-            this.ClientSize = new System.Drawing.Size(1040, 640);
+            this.ClientSize = new System.Drawing.Size(1168, 722);
             this.Controls.Add(this.panelTop);
             this.Controls.Add(this.tabControl1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmMaintainEvents";
             this.Text = "Maintain Events";
+            this.Load += new System.EventHandler(this.frmMaintainEvents_Load);
             this.tabControl1.ResumeLayout(false);
             this.tbcPage1.ResumeLayout(false);
             this.panelCurrentEvents.ResumeLayout(false);

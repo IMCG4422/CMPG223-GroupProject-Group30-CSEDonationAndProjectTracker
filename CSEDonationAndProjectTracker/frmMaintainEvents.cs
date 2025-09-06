@@ -38,6 +38,12 @@ namespace CSEDonationAndProjectTracker
             loadDonationTable();
             loadVolunteerTable();
 
+            //Design for the loading of the form
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
+
 
             //cbxViewSearch.DropDownStyle = ComboBoxStyle.DropDown; // allow typing
             cbxViewSearch.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
@@ -880,6 +886,14 @@ namespace CSEDonationAndProjectTracker
             loadDonationTable();
         }
 
-        
+        private void panelTop_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void frmMaintainEvents_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

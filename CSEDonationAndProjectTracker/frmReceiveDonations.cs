@@ -16,6 +16,12 @@ namespace CSEDonationAndProjectTracker
         public frmReceiveDonations()
         {
             InitializeComponent();
+
+            //Design for the loading of the form
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
         }
 
         private void panelRecieveDonations_Paint(object sender, PaintEventArgs e)
@@ -44,6 +50,16 @@ namespace CSEDonationAndProjectTracker
         }
 
         private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void frmReceiveDonations_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnReturn_Click(object sender, EventArgs e)
         {
             this.Close();
         }

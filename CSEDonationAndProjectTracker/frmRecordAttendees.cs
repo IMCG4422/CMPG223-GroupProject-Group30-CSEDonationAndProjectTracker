@@ -16,6 +16,12 @@ namespace CSEDonationAndProjectTracker
         public frmRecordAttendees()
         {
             InitializeComponent();
+
+            //Design for the loading of the form
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
         }
 
         private void btnMinimise_Click(object sender, EventArgs e)
@@ -25,7 +31,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
         private void frmRecordAttendees_Load(object sender, EventArgs e)
@@ -52,6 +58,11 @@ namespace CSEDonationAndProjectTracker
                 e.Graphics.FillRectangle(brush, rect);
             }
 
+        }
+
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

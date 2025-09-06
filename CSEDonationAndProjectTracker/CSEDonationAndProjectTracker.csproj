@@ -160,6 +160,8 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\CSEDonationsTrackerLogoPlain.png" />
+    <None Include="Resources\PotchBuildingTransparrent.png" />
     <None Include="Resources\RecAttendanceGreyScale.png" />
     <None Include="Resources\RecordAttendanceGreyScale1.png" />
     <None Include="Resources\AddGreyScale1.png" />
