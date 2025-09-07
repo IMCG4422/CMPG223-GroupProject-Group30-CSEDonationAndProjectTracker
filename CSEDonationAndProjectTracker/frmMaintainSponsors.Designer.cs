@@ -77,6 +77,13 @@
             this.btnMinimise = new System.Windows.Forms.Button();
             this.btnMaximise = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.lblDeleteName = new System.Windows.Forms.Label();
+            this.lblDetailLastName = new System.Windows.Forms.Label();
+            this.lblDeleteEmail = new System.Windows.Forms.Label();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.txtDeleteFirstName = new System.Windows.Forms.TextBox();
+            this.txtDeleteLastName = new System.Windows.Forms.TextBox();
+            this.txtDeleteEmail = new System.Windows.Forms.TextBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panelCurrentSponsors.SuspendLayout();
@@ -102,6 +109,7 @@
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel2.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -152,10 +160,14 @@
             // 
             // dgvSponsors1
             // 
+            this.dgvSponsors1.AllowUserToAddRows = false;
+            this.dgvSponsors1.AllowUserToDeleteRows = false;
             this.dgvSponsors1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSponsors1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSponsors1.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvSponsors1.Location = new System.Drawing.Point(61, 353);
             this.dgvSponsors1.Name = "dgvSponsors1";
+            this.dgvSponsors1.ReadOnly = true;
             this.dgvSponsors1.RowHeadersWidth = 51;
             this.dgvSponsors1.Size = new System.Drawing.Size(1021, 242);
             this.dgvSponsors1.TabIndex = 0;
@@ -306,7 +318,7 @@
             this.btnAdd.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.AddGreyScale;
             this.btnAdd.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnAdd.Location = new System.Drawing.Point(60, 259);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(2);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(75, 65);
             this.btnAdd.TabIndex = 26;
@@ -315,10 +327,14 @@
             // 
             // dgvAddSponsors
             // 
+            this.dgvAddSponsors.AllowUserToAddRows = false;
+            this.dgvAddSponsors.AllowUserToDeleteRows = false;
             this.dgvAddSponsors.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAddSponsors.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAddSponsors.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvAddSponsors.Location = new System.Drawing.Point(61, 353);
             this.dgvAddSponsors.Name = "dgvAddSponsors";
+            this.dgvAddSponsors.ReadOnly = true;
             this.dgvAddSponsors.RowHeadersWidth = 51;
             this.dgvAddSponsors.Size = new System.Drawing.Size(1021, 242);
             this.dgvAddSponsors.TabIndex = 0;
@@ -339,7 +355,7 @@
             this.tabPage2.Controls.Add(this.panelUpdateSponsors);
             this.tabPage2.Location = new System.Drawing.Point(4, 26);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3, 3, 3, 3);
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(1160, 644);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "Update Sponsors";
@@ -466,7 +482,7 @@
             this.btnUpdate.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
             this.btnUpdate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnUpdate.Location = new System.Drawing.Point(60, 259);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(2);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(75, 65);
             this.btnUpdate.TabIndex = 25;
@@ -475,11 +491,15 @@
             // 
             // dgvUpdateV
             // 
+            this.dgvUpdateV.AllowUserToAddRows = false;
+            this.dgvUpdateV.AllowUserToDeleteRows = false;
             this.dgvUpdateV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvUpdateV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvUpdateV.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvUpdateV.Location = new System.Drawing.Point(61, 353);
-            this.dgvUpdateV.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvUpdateV.Margin = new System.Windows.Forms.Padding(2);
             this.dgvUpdateV.Name = "dgvUpdateV";
+            this.dgvUpdateV.ReadOnly = true;
             this.dgvUpdateV.RowHeadersWidth = 51;
             this.dgvUpdateV.RowTemplate.Height = 24;
             this.dgvUpdateV.Size = new System.Drawing.Size(1021, 242);
@@ -512,6 +532,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panelDeleteSponsors.BackColor = System.Drawing.Color.Transparent;
+            this.panelDeleteSponsors.Controls.Add(this.groupBox2);
             this.panelDeleteSponsors.Controls.Add(this.btnDelete);
             this.panelDeleteSponsors.Controls.Add(this.dgvDeleteV);
             this.panelDeleteSponsors.Controls.Add(this.lblNameD);
@@ -528,7 +549,7 @@
             this.btnDelete.BackgroundImage = global::CSEDonationAndProjectTracker.Properties.Resources.DeleteGreyScale;
             this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.btnDelete.Location = new System.Drawing.Point(60, 259);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(2);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(75, 65);
             this.btnDelete.TabIndex = 11;
@@ -537,11 +558,15 @@
             // 
             // dgvDeleteV
             // 
+            this.dgvDeleteV.AllowUserToAddRows = false;
+            this.dgvDeleteV.AllowUserToDeleteRows = false;
             this.dgvDeleteV.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvDeleteV.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDeleteV.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dgvDeleteV.Location = new System.Drawing.Point(61, 353);
-            this.dgvDeleteV.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvDeleteV.Margin = new System.Windows.Forms.Padding(2);
             this.dgvDeleteV.Name = "dgvDeleteV";
+            this.dgvDeleteV.ReadOnly = true;
             this.dgvDeleteV.RowHeadersWidth = 51;
             this.dgvDeleteV.RowTemplate.Height = 24;
             this.dgvDeleteV.Size = new System.Drawing.Size(1021, 242);
@@ -569,6 +594,7 @@
             this.cbxDeleteSponsor.Size = new System.Drawing.Size(222, 29);
             this.cbxDeleteSponsor.TabIndex = 7;
             this.toolTip1.SetToolTip(this.cbxDeleteSponsor, "Select sponsor to delete");
+            this.cbxDeleteSponsor.SelectedIndexChanged += new System.EventHandler(this.cbxDeleteSponsor_SelectedIndexChanged);
             this.cbxDeleteSponsor.TextChanged += new System.EventHandler(this.cbxDeleteSponsor_TextChanged);
             // 
             // pictureBox5
@@ -663,6 +689,70 @@
             this.btnMaximise.UseVisualStyleBackColor = true;
             this.btnMaximise.Click += new System.EventHandler(this.btnMaximise_Click);
             // 
+            // lblDeleteName
+            // 
+            this.lblDeleteName.AutoSize = true;
+            this.lblDeleteName.Location = new System.Drawing.Point(6, 34);
+            this.lblDeleteName.Name = "lblDeleteName";
+            this.lblDeleteName.Size = new System.Drawing.Size(83, 17);
+            this.lblDeleteName.TabIndex = 12;
+            this.lblDeleteName.Text = "First Name: ";
+            // 
+            // lblDetailLastName
+            // 
+            this.lblDetailLastName.AutoSize = true;
+            this.lblDetailLastName.Location = new System.Drawing.Point(6, 61);
+            this.lblDetailLastName.Name = "lblDetailLastName";
+            this.lblDetailLastName.Size = new System.Drawing.Size(77, 17);
+            this.lblDetailLastName.TabIndex = 13;
+            this.lblDetailLastName.Text = "Last Name:";
+            // 
+            // lblDeleteEmail
+            // 
+            this.lblDeleteEmail.AutoSize = true;
+            this.lblDeleteEmail.Location = new System.Drawing.Point(6, 87);
+            this.lblDeleteEmail.Name = "lblDeleteEmail";
+            this.lblDeleteEmail.Size = new System.Drawing.Size(50, 17);
+            this.lblDeleteEmail.TabIndex = 14;
+            this.lblDeleteEmail.Text = "Email: ";
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.txtDeleteEmail);
+            this.groupBox2.Controls.Add(this.txtDeleteLastName);
+            this.groupBox2.Controls.Add(this.txtDeleteFirstName);
+            this.groupBox2.Controls.Add(this.lblDeleteName);
+            this.groupBox2.Controls.Add(this.lblDeleteEmail);
+            this.groupBox2.Controls.Add(this.lblDetailLastName);
+            this.groupBox2.ForeColor = System.Drawing.SystemColors.ControlLightLight;
+            this.groupBox2.Location = new System.Drawing.Point(64, 136);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(334, 118);
+            this.groupBox2.TabIndex = 15;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Sponsor Details";
+            // 
+            // txtDeleteFirstName
+            // 
+            this.txtDeleteFirstName.Location = new System.Drawing.Point(116, 27);
+            this.txtDeleteFirstName.Name = "txtDeleteFirstName";
+            this.txtDeleteFirstName.Size = new System.Drawing.Size(168, 25);
+            this.txtDeleteFirstName.TabIndex = 15;
+            // 
+            // txtDeleteLastName
+            // 
+            this.txtDeleteLastName.Location = new System.Drawing.Point(116, 58);
+            this.txtDeleteLastName.Name = "txtDeleteLastName";
+            this.txtDeleteLastName.Size = new System.Drawing.Size(168, 25);
+            this.txtDeleteLastName.TabIndex = 16;
+            // 
+            // txtDeleteEmail
+            // 
+            this.txtDeleteEmail.Location = new System.Drawing.Point(116, 89);
+            this.txtDeleteEmail.Name = "txtDeleteEmail";
+            this.txtDeleteEmail.Size = new System.Drawing.Size(168, 25);
+            this.txtDeleteEmail.TabIndex = 17;
+            // 
             // frmMaintainSponsors
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -703,6 +793,8 @@
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.panel2.ResumeLayout(false);
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -758,5 +850,12 @@
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.GroupBox gbxAdd;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Label lblDeleteName;
+        private System.Windows.Forms.Label lblDeleteEmail;
+        private System.Windows.Forms.Label lblDetailLastName;
+        private System.Windows.Forms.TextBox txtDeleteEmail;
+        private System.Windows.Forms.TextBox txtDeleteLastName;
+        private System.Windows.Forms.TextBox txtDeleteFirstName;
     }
 }
