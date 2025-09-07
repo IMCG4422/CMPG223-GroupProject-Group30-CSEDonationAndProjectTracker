@@ -41,12 +41,19 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.lblOutput = new System.Windows.Forms.Label();
             this.btnCSV = new System.Windows.Forms.Button();
-            this.btnGenerate = new System.Windows.Forms.Button();
+            this.btnPdf = new System.Windows.Forms.Button();
             this.lblOrder = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.lblTotalEvents = new System.Windows.Forms.Label();
+            this.lblTotalAttendance = new System.Windows.Forms.Label();
+            this.lblTopEvent = new System.Windows.Forms.Label();
+            this.lblBusiestMonth = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).BeginInit();
             this.groupBox3.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
@@ -149,7 +156,7 @@
             this.groupBox3.Controls.Add(this.btnClose);
             this.groupBox3.Controls.Add(this.lblOutput);
             this.groupBox3.Controls.Add(this.btnCSV);
-            this.groupBox3.Controls.Add(this.btnGenerate);
+            this.groupBox3.Controls.Add(this.btnPdf);
             this.groupBox3.Controls.Add(this.dgvReport);
             this.groupBox3.Location = new System.Drawing.Point(12, 261);
             this.groupBox3.Name = "groupBox3";
@@ -183,18 +190,19 @@
             this.btnCSV.Name = "btnCSV";
             this.btnCSV.Size = new System.Drawing.Size(127, 23);
             this.btnCSV.TabIndex = 5;
-            this.btnCSV.Text = "Export to CSV";
+            this.btnCSV.Text = "Export as Textfile";
             this.btnCSV.UseVisualStyleBackColor = true;
             this.btnCSV.Click += new System.EventHandler(this.btnCSV_Click);
             // 
-            // btnGenerate
+            // btnPdf
             // 
-            this.btnGenerate.Location = new System.Drawing.Point(185, 229);
-            this.btnGenerate.Name = "btnGenerate";
-            this.btnGenerate.Size = new System.Drawing.Size(127, 23);
-            this.btnGenerate.TabIndex = 6;
-            this.btnGenerate.Text = "Generate Graph";
-            this.btnGenerate.UseVisualStyleBackColor = true;
+            this.btnPdf.Location = new System.Drawing.Point(185, 229);
+            this.btnPdf.Name = "btnPdf";
+            this.btnPdf.Size = new System.Drawing.Size(127, 23);
+            this.btnPdf.TabIndex = 6;
+            this.btnPdf.Text = "Export as pdf";
+            this.btnPdf.UseVisualStyleBackColor = true;
+            this.btnPdf.Click += new System.EventHandler(this.btnPdf_Click);
             // 
             // lblOrder
             // 
@@ -205,11 +213,71 @@
             this.lblOrder.TabIndex = 10;
             this.lblOrder.Text = "[]";
             // 
+            // panel1
+            // 
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.panel1.Controls.Add(this.lblBusiestMonth);
+            this.panel1.Controls.Add(this.lblTopEvent);
+            this.panel1.Controls.Add(this.lblTotalAttendance);
+            this.panel1.Controls.Add(this.lblTotalEvents);
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Location = new System.Drawing.Point(519, 12);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(269, 194);
+            this.panel1.TabIndex = 11;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(90, 10);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(93, 13);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Summary Panel";
+            // 
+            // lblTotalEvents
+            // 
+            this.lblTotalEvents.AutoSize = true;
+            this.lblTotalEvents.Location = new System.Drawing.Point(36, 46);
+            this.lblTotalEvents.Name = "lblTotalEvents";
+            this.lblTotalEvents.Size = new System.Drawing.Size(73, 13);
+            this.lblTotalEvents.TabIndex = 1;
+            this.lblTotalEvents.Text = "Total Events: ";
+            // 
+            // lblTotalAttendance
+            // 
+            this.lblTotalAttendance.AutoSize = true;
+            this.lblTotalAttendance.Location = new System.Drawing.Point(36, 83);
+            this.lblTotalAttendance.Name = "lblTotalAttendance";
+            this.lblTotalAttendance.Size = new System.Drawing.Size(92, 13);
+            this.lblTotalAttendance.TabIndex = 2;
+            this.lblTotalAttendance.Text = "Total Attendance:";
+            // 
+            // lblTopEvent
+            // 
+            this.lblTopEvent.AutoSize = true;
+            this.lblTopEvent.Location = new System.Drawing.Point(36, 118);
+            this.lblTopEvent.Name = "lblTopEvent";
+            this.lblTopEvent.Size = new System.Drawing.Size(63, 13);
+            this.lblTopEvent.TabIndex = 3;
+            this.lblTopEvent.Text = "Top Event: ";
+            // 
+            // lblBusiestMonth
+            // 
+            this.lblBusiestMonth.AutoSize = true;
+            this.lblBusiestMonth.Location = new System.Drawing.Point(36, 153);
+            this.lblBusiestMonth.Name = "lblBusiestMonth";
+            this.lblBusiestMonth.Size = new System.Drawing.Size(77, 13);
+            this.lblBusiestMonth.TabIndex = 4;
+            this.lblBusiestMonth.Text = "Busiest Month:";
+            // 
             // frmRequestReports
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 525);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.lblOrder);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
@@ -223,6 +291,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).EndInit();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -239,11 +309,17 @@
         private System.Windows.Forms.DataGridView dgvReport;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Button btnCSV;
-        private System.Windows.Forms.Button btnGenerate;
+        private System.Windows.Forms.Button btnPdf;
         private System.Windows.Forms.DateTimePicker dtpEndDate;
         private System.Windows.Forms.DateTimePicker dtpStartDate;
         private System.Windows.Forms.Label lblOutput;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label lblOrder;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label lblBusiestMonth;
+        private System.Windows.Forms.Label lblTopEvent;
+        private System.Windows.Forms.Label lblTotalAttendance;
+        private System.Windows.Forms.Label lblTotalEvents;
+        private System.Windows.Forms.Label label1;
     }
 }
