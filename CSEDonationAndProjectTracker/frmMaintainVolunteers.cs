@@ -29,17 +29,7 @@ namespace CSEDonationAndProjectTracker
             
             InitializeComponent();
 
-            // Clear textboxes on load
-            txtVName.Clear();
-            txtVSurname.Clear();
-            txtVEmail.Clear();
-            txtNameAdd.Clear();
-            txtSurnameAdd.Clear();
-            txtEmailAdd.Clear();
-
-            cbxSearchVolunteers.SelectedIndex = -1;
-            cbxSearchUpdate.SelectedIndex = -1;
-            cbxVDelete.SelectedIndex = -1;
+            
 
             /* LoadTable(); // Load the initial data into the DataGridView.
              PopulateComboBox("");// Populate the ComboBox with volunteer names.
@@ -114,34 +104,6 @@ namespace CSEDonationAndProjectTracker
         private void PopulateComboBox(string filterText)
         {
 
-
-            /* using (SqlConnection conn = new SqlConnection(constr))
-             {
-                 conn.Open();
-                 string query = "SELECT Volunteer_FirstName FROM dbo.VOLUNTEER WHERE Volunteer_FirstName LIKE @Search";
-                 SqlCommand cmd = new SqlCommand(query, conn);
-                 cmd.Parameters.AddWithValue("@Search", "%" + filterText + "%");
-
-                 SqlDataReader reader = cmd.ExecuteReader();
-                 cbxSearchVolunteers.Items.Clear(); // Clear existing items
-                 cbxSearchUpdate.Items.Clear(); // Clear existing items
-                  cbxVDelete.Items.Clear(); // Clear existing items
-
-
-                 while (reader.Read())
-                 {
-                     cbxSearchVolunteers.Items.Add(reader["Volunteer_FirstName"].ToString()); // Add new item
-                     cbxSearchUpdate.Items.Add(reader["Volunteer_FirstName"].ToString()); // Add new item                  
-                     cbxVDelete.Items.Add(reader["Volunteer_FirstName"].ToString()); // Add new item
-
-
-                 }
-
-
-
-                 reader.Close();
-
-             }*/
 
             using (SqlConnection conn = new SqlConnection(constr))
             {
@@ -312,53 +274,6 @@ namespace CSEDonationAndProjectTracker
            
         }
 
-        
-
-      
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-           
-            if (cbxVDelete.SelectedItem == null)
-            {
-                MessageBox.Show("Please select a volunteer to delete.");
-                return;
-            }
-
-            string firstName = cbxVDelete.SelectedItem.ToString();
-
-            using (SqlConnection conn = new SqlConnection(constr))
-            {
-                try
-                {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand("DeleteVolunteer", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@FirstName", firstName);
-
-                    int rowsAffected = cmd.ExecuteNonQuery();
-                    if (rowsAffected > 0)
-                    {
-                        MessageBox.Show( "Volunteer deleted successfully.");
-                        cbxVDelete.Items.Clear();
-               
-                        LoadTable(); // Refresh the DataGridView
-                        PopulateComboBox("");
-                    }
-                    else
-                    {
-                       MessageBox.Show( "Failed to delete volunteer.");
-                    }
-                   
-
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message);
-                }
-            } 
-            
-        }
 
         private void cbxVDelete_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -386,7 +301,7 @@ namespace CSEDonationAndProjectTracker
 
         private void tpgDeleteVol_Click(object sender, EventArgs e)
         {
-            
+            ClearControls();
             PopulateComboBox("");
            
 
@@ -502,71 +417,41 @@ namespace CSEDonationAndProjectTracker
                 return;
             }
 
-            /* string firstName = cbxVDelete.SelectedItem.ToString();
+            DialogResult result = MessageBox.Show(
+                $"Are you sure you want to delete volunteer '{cbxVDelete.Text}'?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
 
-             using (SqlConnection conn = new SqlConnection(constr))
-             {
-                 try
-                 {
-                     conn.Open();
-                     SqlCommand cmd = new SqlCommand("DeleteVolunteer", conn);
-                     cmd.CommandType = CommandType.StoredProcedure;
-                     cmd.Parameters.AddWithValue("@FirstName", firstName);
-
-                     int rowsAffected = cmd.ExecuteNonQuery();
-                     if (rowsAffected > 0)
-                     {
-                         MessageBox.Show( "Volunteer deleted successfully.");
-                         cbxVDelete.Items.Clear();
-
-                         LoadTable(); // Refresh the DataGridView
-                         PopulateComboBox("");
-
-                     }
-                     else
-                     {
-                         MessageBox.Show( "Failed to delete volunteer.");
-                     }
-                     if (cbxVDelete.Text == firstName)
-                     {
-                         string sql = "DELETE FROM dbo WHERE Volunteer_FistName =" + cbxVDelete.Text;
-                     }
-
-                 }
-                 catch (Exception ex)
-                 {
-                     MessageBox.Show("Error: " + ex.Message);
-                 }
-             }*/
-
-            int id = Convert.ToInt32(cbxVDelete.SelectedValue);
-
-            using (SqlConnection conn = new SqlConnection(constr))
+            if (result == DialogResult.Yes)
             {
-                try
+                string firstName = cbxVDelete.Text;
+
+                using (SqlConnection conn = new SqlConnection(constr))
                 {
                     conn.Open();
                     SqlCommand cmd = new SqlCommand("DeleteVolunteer", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@ID", id);
+                    cmd.Parameters.AddWithValue("@FirstName", firstName); // FIX ✅
 
                     int rowsAffected = cmd.ExecuteNonQuery();
                     if (rowsAffected > 0)
                     {
-                        MessageBox.Show("Volunteer deleted successfully.");
+                        MessageBox.Show("Volunteer deleted successfully.", "Deleted",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information);
                         LoadTable();
                         PopulateComboBox("");
+                        ClearControls();
                     }
                     else
                     {
-                        MessageBox.Show("Failed to delete volunteer.");
+                        MessageBox.Show("Failed to delete volunteer.", "Error",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error: " + ex.Message);
-                }
             }
+
 
         }
 
@@ -579,17 +464,22 @@ namespace CSEDonationAndProjectTracker
         {
             if (cbxSearchUpdate.SelectedValue == null)
             {
-                MessageBox.Show("Please select a volunteer to update.");
+                MessageBox.Show("Please select a volunteer to update.",
+                                "Update Volunteer",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
                 return;
             }
+
             string firstName = txtVName.Text.Trim();
             string lastName = txtVSurname.Text.Trim();
             string email = txtVEmail.Text.Trim();
             int id = Convert.ToInt32(cbxSearchUpdate.SelectedValue);
-            // Check if all fields are filled.
-            if (txtVName.Text ==" "||
-               txtVSurname.Text ==" " ||
-                txtVEmail.Text== " ")
+
+            // ✅ Field validation
+            if (string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName) ||
+                string.IsNullOrWhiteSpace(email))
             {
                 MessageBox.Show("Please fill in all fields before updating.",
                                 "Update Volunteer",
@@ -597,61 +487,30 @@ namespace CSEDonationAndProjectTracker
                                 MessageBoxIcon.Warning);
                 return;
             }
-            // Regular expressions for validation
-            string nameRegex = @"^[a-zA-Z]+(([' ']+[a-zA-Z]+)?)*$";
+
+            // ✅ Regex validation
+            string nameRegex = @"^[a-zA-Z]+(([' ]+[a-zA-Z]+)?)*$";
             string emailRegex = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$";
 
-            // Check if the inputs match the expected formats
             bool isValidName = Regex.IsMatch(firstName, nameRegex) && Regex.IsMatch(lastName, nameRegex);
             bool isValidEmail = Regex.IsMatch(email, emailRegex);
 
-            // Error Handling
             if (!isValidName || !isValidEmail)
             {
-                MessageBox.Show("Please enter valid information.");
+                MessageBox.Show("Please enter valid information (check name and email).",
+                                "Invalid Input",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
                 return;
             }
 
-
-
-            /*  using (SqlConnection conn = new SqlConnection(constr))
-              {
-                  try
-                  {
-                      conn.Open();
-                      SqlCommand cmd = new SqlCommand("UpdateVolunteer", conn);
-                      cmd.CommandType = CommandType.StoredProcedure;
-                      cmd.Parameters.AddWithValue("@ID",id);
-                      cmd.Parameters.AddWithValue("@FirstName", firstName);
-                      cmd.Parameters.AddWithValue("@LastName", lastName);
-                      cmd.Parameters.AddWithValue("@Email", email);
-
-                      int rowsAffected = cmd.ExecuteNonQuery();
-                      if (rowsAffected > 0)
-                      {
-                          MessageBox.Show( "Volunteer updated successfully.");
-                          txtVName.Clear();
-                          txtVSurname.Clear();
-                          txtVEmail.Clear();
-                          LoadTable(); // Refresh the DataGridView
-                          PopulateComboBox("");
-                      }
-                      else
-                      {
-                          MessageBox.Show( "Failed to update volunteer.");
-                      }
-                  }
-                  catch (Exception ex)
-                  {
-                      MessageBox.Show("Error: " + ex.Message);
-                  }
-              }*/
+            // ✅ Confirmation
             DialogResult result = MessageBox.Show(
-        $"Are you sure you want to update volunteer '{txtVName.Text} {txtVSurname.Text}'?",
-        "Confirm Update",
-        MessageBoxButtons.YesNo,
-        MessageBoxIcon.Question
-    );
+                $"Are you sure you want to update volunteer '{firstName} {lastName}'?",
+                "Confirm Update",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
 
             if (result == DialogResult.Yes)
             {
@@ -660,129 +519,121 @@ namespace CSEDonationAndProjectTracker
                     conn.Open();
                     SqlCommand cmd = new SqlCommand("UpdateVolunteer", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@ID", id);
+                    cmd.Parameters.AddWithValue("@FirstName", firstName);
+                    cmd.Parameters.AddWithValue("@LastName", lastName);
+                    cmd.Parameters.AddWithValue("@Email", email);
 
-                    cmd.Parameters.AddWithValue("@VolunteerID", cbxSearchUpdate.SelectedValue);
-                    cmd.Parameters.AddWithValue("@FirstName", txtVName.Text);
-                    cmd.Parameters.AddWithValue("@LastName", txtVSurname.Text);
-                    cmd.Parameters.AddWithValue("@Email", txtVEmail.Text);
-
-                    int rows = cmd.ExecuteNonQuery();
-
-                    if (rows > 0)
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    if (rowsAffected > 0)
+                    {
                         MessageBox.Show("Volunteer updated successfully.",
                                         "Updated",
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Information);
 
+                        LoadTable();
+                        PopulateComboBox("");
+
+                        // ✅ Reset inputs
+                        txtVName.Clear();
+                        txtVSurname.Clear();
+                        txtVEmail.Clear();
+                        cbxSearchUpdate.SelectedIndex = -1;
+                    }
                     else
-                        MessageBox.Show("Update failed.",
+                    {
+                        MessageBox.Show("Failed to update volunteer.",
                                         "Error",
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
+                    }
                 }
-                
             }
+
+
         }
         // Event handler for the "Add New Volunteer" button.
         private void pictureBox6_Click_2(object sender, EventArgs e)
         {
-            
+            string firstName = txtNameAdd.Text.Trim();
+            string lastName = txtSurnameAdd.Text.Trim();
+            string email = txtEmailAdd.Text.Trim();
+
+            // ✅ Field validation
+            if (string.IsNullOrWhiteSpace(firstName) ||
+                string.IsNullOrWhiteSpace(lastName) ||
+                string.IsNullOrWhiteSpace(email))
             {
-                string firstName = txtNameAdd.Text.Trim();
-                string lastName = txtSurnameAdd.Text.Trim();
-                string email = txtEmailAdd.Text.Trim();
-                if (firstName == "" || lastName == "" || email == "")
+                MessageBox.Show("Please fill in all fields.",
+                                "Add Volunteer",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning);
+                return;
+            }
+
+            // ✅ Regex validation
+            string nameRegex = @"^[a-zA-Z]+(([' ]+[a-zA-Z]+)?)*$";
+            string emailRegex = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$";
+
+            bool isValidName = Regex.IsMatch(firstName, nameRegex) && Regex.IsMatch(lastName, nameRegex);
+            bool isValidEmail = Regex.IsMatch(email, emailRegex);
+
+            if (!isValidName || !isValidEmail)
+            {
+                MessageBox.Show("Please enter valid information (check name and email).",
+                                "Invalid Input",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                return;
+            }
+
+            // ✅ Confirmation
+            DialogResult result = MessageBox.Show(
+                $"Do you want to add volunteer '{firstName} {lastName}' with email '{email}'?",
+                "Confirm Add",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                using (SqlConnection conn = new SqlConnection(constr))
                 {
-                    MessageBox.Show("Please fill in all fields.", "Add Volunteer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                // Regular expressions for validation
-                string nameRegex = @"^[a-zA-Z]+(([' ']+[a-zA-Z]+)?)*$";
-                string emailRegex = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$";
+                    conn.Open();
+                    SqlCommand cmd = new SqlCommand("AddVolunteer", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@FirstName", firstName);
+                    cmd.Parameters.AddWithValue("@LastName", lastName);
+                    cmd.Parameters.AddWithValue("@Email", email);
 
-                // Check if the inputs match the expected formats
-                bool isValidName = Regex.IsMatch(firstName, nameRegex) && Regex.IsMatch(lastName, nameRegex);
-                bool isValidEmail = Regex.IsMatch(email, emailRegex);
-
-                // Error Handling
-                if (!isValidName || !isValidEmail)
-                {
-                    MessageBox.Show("Please enter valid information.");
-                    return;
-                }
-                // Error Handling
-
-
-                /*using (conn = new SqlConnection(constr))
-                {
-                    try
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    if (rowsAffected > 0)
                     {
-                        conn.Open();
-                        SqlCommand cmd = new SqlCommand("AddVolunteer", conn);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@FirstName", firstName);
-                        cmd.Parameters.AddWithValue("@LastName", lastName);
-                        cmd.Parameters.AddWithValue("@Email", email);
+                        MessageBox.Show("Volunteer added successfully.",
+                                        "Added",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Information);
 
-                        int rowsAffected = cmd.ExecuteNonQuery();
-                        if (rowsAffected > 0)
-                        {
-                           MessageBox.Show("Volunteer added successfully.");
-                            // Optionally clear the text boxes OR YOU CAN SAY refreshes the form
-                            txtNameAdd.Clear();
-                            txtSurnameAdd.Clear();
-                            txtEmailAdd.Clear();
-                            LoadTable();
-                            PopulateComboBox("");
-                        }
-                        else
-                        {
-                            MessageBox.Show( "Failed to add volunteer.");
-                        }
+                        // ✅ Reset inputs
+                        txtNameAdd.Clear();
+                        txtSurnameAdd.Clear();
+                        txtEmailAdd.Clear();
+
+                        LoadTable();
+                        PopulateComboBox("");
                     }
-                    catch (Exception ex)
+                    else
                     {
-                        MessageBox.Show("Error: " + ex.Message);
+                        MessageBox.Show("Failed to add volunteer.",
+                                        "Error",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Error);
                     }
-                }*/
-
-                DialogResult result = MessageBox.Show(
-                    $"Do you want to add volunteer '{firstName} {lastName}' with email '{email}'?",
-                    "Confirm Add",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question
-                );
-
-                if (result == DialogResult.Yes)
-                {
-                    using (SqlConnection conn = new SqlConnection(constr))
-                    {
-                        conn.Open();
-                        SqlCommand cmd = new SqlCommand("AddVolunteer", conn);
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@FirstName", firstName);
-                        cmd.Parameters.AddWithValue("@LastName", lastName);
-                        cmd.Parameters.AddWithValue("@Email", email);
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-                        if (rowsAffected > 0)
-                        {
-                            MessageBox.Show("Volunteer added successfully.", "Added", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            txtNameAdd.Clear();
-                            txtSurnameAdd.Clear();
-                            txtEmailAdd.Clear();
-                            LoadTable();
-                            PopulateComboBox("");
-                        }
-                        else
-                        {
-                            MessageBox.Show("Failed to add volunteer.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                    
                 }
             }
-            
+
+
         }
 
         private void dgvUpdateV_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -831,29 +682,6 @@ namespace CSEDonationAndProjectTracker
         private void cbxSearchUpdate_SelectedIndexChanged(object sender, EventArgs e)
         {
 
-            /*if (cbxSearchUpdate.SelectedItem != null)
-            {
-                string selectedName = cbxSearchUpdate.SelectedItem.ToString();
-                string query = "SELECT Volunteer_FirstName,  Volunteer_LastName, Volunteer_Email FROM dbo.VOLUNTEER WHERE Volunteer_ID = @ID";
-                DataRowView drv = cbxSearchUpdate.SelectedItem as DataRowView;
-                if (drv == null) return;
-                int volunteerId = Convert.ToInt32(drv["Volunteer_ID"]);
-                using (SqlConnection conn = new SqlConnection(constr))
-                {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@ID", volunteerId);
-                    SqlDataReader reader = cmd.ExecuteReader();
-                    if (reader.Read())
-                    {
-                       // volunteerId = Convert.ToInt32(reader["Volunteer_ID"]);
-                        txtVName.Text = reader["Volunteer_FirstName"].ToString();
-                        txtVSurname.Text = reader["Volunteer_LastName"].ToString();
-                        txtVEmail.Text = reader["Volunteer_Email"].ToString();
-                    }
-                    reader.Close();
-                }
-            }*/
 
             //FilterUpdate();
             if (cbxSearchUpdate.SelectedItem != null)

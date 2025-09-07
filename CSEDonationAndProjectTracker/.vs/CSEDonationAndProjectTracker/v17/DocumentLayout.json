@@ -72,7 +72,8 @@
               "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs [Design]",
               "RelativeToolTip": "Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:12:24.858Z"
+              "WhenOpened": "2025-08-27T13:12:24.858Z",
+              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
@@ -80,9 +81,9 @@
               "Title": "frmMaintainVolunteers.cs",
               "DocumentMoniker": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
               "RelativeDocumentMoniker": "frmMaintainVolunteers.cs",
-              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs*",
-              "RelativeToolTip": "frmMaintainVolunteers.cs*",
-              "ViewState": "AgIAAI0CAAAAAAAAAAAIwKMCAAAAAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
+              "RelativeToolTip": "frmMaintainVolunteers.cs",
+              "ViewState": "AgIAANACAAAAAAAAAAAAANECAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-31T08:48:50.843Z",
               "EditorCaption": ""
@@ -97,7 +98,8 @@
               "RelativeToolTip": "Form1.cs",
               "ViewState": "AgIAAAEAAAAAAAAAAAAIwBwAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-31T09:11:42.318Z"
+              "WhenOpened": "2025-08-31T09:11:42.318Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -105,11 +107,10 @@
               "Title": "frmMaintainVolunteers.cs [Design]",
               "DocumentMoniker": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
               "RelativeDocumentMoniker": "frmMaintainVolunteers.cs",
-              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs [Design]*",
-              "RelativeToolTip": "frmMaintainVolunteers.cs [Design]*",
+              "ToolTip": "C:\\Users\\sekob\\Documents\\Project GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs [Design]",
+              "RelativeToolTip": "frmMaintainVolunteers.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-31T08:48:46.825Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-08-31T08:48:46.825Z"
             }
           ]
         }
