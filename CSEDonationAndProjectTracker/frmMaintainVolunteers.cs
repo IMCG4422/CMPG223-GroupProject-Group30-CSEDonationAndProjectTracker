@@ -18,8 +18,9 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainVolunteers : Form
     { // Connection string to the database.
-        private static readonly string constr  = @"Data Source=KENPACHI;Initial Catalog=CSEDatabase;Integrated Security=True;";
-       //string constr = @"Data Source=KENPACHI;Initial Catalog = CSEDatabase; Integrated Security = True;Trust Server Certificate=False";
+       //private static readonly string constr  = @"Data Source=KENPACHI;Initial Catalog=CSEDatabase;Integrated Security=True;";
+       private static readonly string constr  = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+      
        SqlConnection conn;
        SqlDataAdapter Adapter;
        DataSet ds;
