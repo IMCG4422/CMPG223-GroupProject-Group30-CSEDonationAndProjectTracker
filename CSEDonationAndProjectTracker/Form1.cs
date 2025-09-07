@@ -195,10 +195,10 @@ namespace CSEDonationAndProjectTracker
 
         private void btnRequestReports_Click(object sender, EventArgs e)
         {
-            /*
+            
             this.Hide(); //Hide the the current form
 
-            using (var dlg = new ()
+            using (var dlg = new frmRequestReports()
             {
                 StartPosition = FormStartPosition.CenterScreen
             })
@@ -208,7 +208,7 @@ namespace CSEDonationAndProjectTracker
 
             this.Show();
             this.Activate();
-            */
+            
         }
 
         private void btnReceiveDonations_Click(object sender, EventArgs e)
