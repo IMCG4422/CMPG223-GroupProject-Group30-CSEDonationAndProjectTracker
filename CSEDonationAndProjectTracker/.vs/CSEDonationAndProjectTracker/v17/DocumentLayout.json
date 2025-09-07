@@ -57,19 +57,6 @@
           "SelectedChildIndex": 4,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Resources.resx",
-              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Properties\\Resources.resx",
-              "RelativeDocumentMoniker": "Properties\\Resources.resx",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Properties\\Resources.resx",
-              "RelativeToolTip": "Properties\\Resources.resx",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAALQAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2025-08-27T15:13:02.073Z",
-              "IsPinned": true
-            },
-            {
               "$type": "Bookmark",
               "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
             },
@@ -83,19 +70,27 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Resources.resx",
+              "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Properties\\Resources.resx",
+              "RelativeDocumentMoniker": "Properties\\Resources.resx",
+              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Properties\\Resources.resx",
+              "RelativeToolTip": "Properties\\Resources.resx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALQAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-09-07T19:53:18.149Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 0,
               "Title": "frmRequestReports.cs",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs",
               "RelativeDocumentMoniker": "frmRequestReports.cs",
               "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs",
               "RelativeToolTip": "frmRequestReports.cs",
-<<<<<<< Updated upstream
-              "ViewState": "AgIAAAsAAAAAAAAAAAAQwA0AAACAAAAAAAAAAA==",
-=======
-              "ViewState": "AgIAALEBAAAAmJmZmZkrwKcBAAAAAAAAAAAAAA==",
->>>>>>> Stashed changes
+              "ViewState": "AgIAACoAAAAAAAAAAAAowA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-03T18:51:38.779Z",
+              "WhenOpened": "2025-09-07T19:53:24.514Z",
               "EditorCaption": ""
             },
             {
@@ -104,10 +99,10 @@
               "Title": "frmRequestReports.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs",
               "RelativeDocumentMoniker": "frmRequestReports.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs [Design]",
-              "RelativeToolTip": "frmRequestReports.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-03T18:38:07.204Z"
+              "WhenOpened": "2025-09-07T19:53:30.103Z"
             },
             {
               "$type": "Document",
@@ -115,10 +110,10 @@
               "Title": "frmMaintainEvents.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs",
               "RelativeDocumentMoniker": "frmMaintainEvents.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs [Design]",
-              "RelativeToolTip": "frmMaintainEvents.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:16.355Z"
+              "WhenOpened": "2025-09-07T19:53:30.106Z"
             },
             {
               "$type": "Document",
@@ -126,10 +121,10 @@
               "Title": "frmMaintainDonationTypes.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs",
               "RelativeDocumentMoniker": "frmMaintainDonationTypes.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs [Design]",
-              "RelativeToolTip": "frmMaintainDonationTypes.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:18.313Z"
+              "WhenOpened": "2025-09-07T19:53:30.219Z"
             },
             {
               "$type": "Document",
@@ -137,10 +132,10 @@
               "Title": "frmMaintainSponsors.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
               "RelativeDocumentMoniker": "frmMaintainSponsors.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
-              "RelativeToolTip": "frmMaintainSponsors.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:14.746Z"
+              "WhenOpened": "2025-09-07T19:53:30.221Z"
             },
             {
               "$type": "Document",
@@ -148,10 +143,10 @@
               "Title": "frmReceiveDonations.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs",
               "RelativeDocumentMoniker": "frmReceiveDonations.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs [Design]",
-              "RelativeToolTip": "frmReceiveDonations.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:21.677Z"
+              "WhenOpened": "2025-09-07T19:53:30.223Z"
             },
             {
               "$type": "Document",
@@ -159,10 +154,10 @@
               "Title": "frmRecordAttendees.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRecordAttendees.cs",
               "RelativeDocumentMoniker": "frmRecordAttendees.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRecordAttendees.cs [Design]",
-              "RelativeToolTip": "frmRecordAttendees.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRecordAttendees.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRecordAttendees.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:22.528Z"
+              "WhenOpened": "2025-09-07T19:53:30.226Z"
             },
             {
               "$type": "Document",
@@ -174,7 +169,7 @@
               "RelativeToolTip": "frmMaintainSponsors.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAtAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-28T06:40:34.729Z"
+              "WhenOpened": "2025-09-07T19:53:30.227Z"
             },
             {
               "$type": "Document",
@@ -182,10 +177,10 @@
               "Title": "frmMaintainVolunteers.cs [Design]",
               "DocumentMoniker": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs",
               "RelativeDocumentMoniker": "frmMaintainVolunteers.cs",
-              "ToolTip": "C:\\Users\\User\\Documents\\GitHub\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs [Design]",
-              "RelativeToolTip": "frmMaintainVolunteers.cs [Design]",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs [Design]",
+              "RelativeToolTip": "..\\..\\..\\..\\..\\..\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainVolunteers.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T22:24:11.597Z"
+              "WhenOpened": "2025-09-07T19:53:30.229Z"
             },
             {
               "$type": "Document",
@@ -197,7 +192,7 @@
               "RelativeToolTip": "Form1.Designer.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAH0BAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-27T13:12:51.06Z"
+              "WhenOpened": "2025-09-07T19:53:30.231Z"
             }
           ]
         }
