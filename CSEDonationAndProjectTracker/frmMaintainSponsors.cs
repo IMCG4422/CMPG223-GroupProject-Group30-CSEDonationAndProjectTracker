@@ -43,12 +43,57 @@ namespace CSEDonationAndProjectTracker
 
         private void frmMaintainSponsors_Load(object sender, EventArgs e)
         {
+            dgvUpdateV.CellClick += dgvUpdateV_CellClick;
             cbxDeleteSponsor.TextChanged += cbxDeleteSponsor_TextChanged;
             cbxDeleteSponsor.SelectedIndexChanged += cbxDeleteSponsor_SelectedIndexChanged;
             LoadSponsors();
             LoadDeleteTab();
             LoadUpdateTab();
+            LoadSearchCombo();
         }
+
+        private void LoadSearchCombo()
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(conStr))
+                {
+                    string query = "SELECT Sponsor_ID, Sponsor_FirstName, Sponsor_LastName FROM SPONSOR";
+                    SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    // Add FullName column
+                    if (!dt.Columns.Contains("FullName"))
+                        dt.Columns.Add("FullName", typeof(string));
+
+                    foreach (DataRow row in dt.Rows)
+                        row["FullName"] = row["Sponsor_FirstName"].ToString() + " " + row["Sponsor_LastName"].ToString();
+
+                    // Bind to ComboBox
+                    cbxSearchS.DataSource = dt;
+                    cbxSearchS.DisplayMember = "FullName";
+                    cbxSearchS.ValueMember = "Sponsor_ID";
+                    cbxSearchS.SelectedIndex = -1;
+
+                    // Setup AutoComplete
+                    AutoCompleteStringCollection auto = new AutoCompleteStringCollection();
+                    foreach (DataRow row in dt.Rows)
+                        auto.Add(row["FullName"].ToString());
+
+                    cbxSearchS.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    cbxSearchS.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    cbxSearchS.AutoCompleteCustomSource = auto;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading sponsors:\n" + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+
         private void LoadSponsors()
         {
             try
@@ -546,23 +591,24 @@ namespace CSEDonationAndProjectTracker
 
         private void cbxDeleteSponsor_TextChanged(object sender, EventArgs e)
         {
-           /* string filterText = cbxDeleteSponsor.Text.Trim();
+            /*string filterText = cbxDeleteSponsor.Text.Trim();
 
             if (string.IsNullOrEmpty(filterText))
             {
-                // show all sponsors
+                // Show all sponsors if text is empty
                 dgvDeleteV.DataSource = deleteSponsors;
             }
             else
             {
-                // filter using DataView
                 DataView dv = new DataView(deleteSponsors);
-                dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' " +
-                               $"OR Sponsor_LastName LIKE '%{filterText}%' " +
-                               $"OR FullName LIKE '%{filterText}%'";
-
+                dv.RowFilter = $"Sponsor_FirstName LIKE '%{filterText}%' OR Sponsor_LastName LIKE '%{filterText}%' OR FullName LIKE '%{filterText}%'";
                 dgvDeleteV.DataSource = dv;
-            }*/
+            }
+
+            // Optional: clear textboxes if filter removes the previous selection
+            txtDeleteFirstName.Clear();
+            txtDeleteLastName.Clear();
+            txtDeleteEmail.Clear();*/
         }
 
         private void LoadUpdateTab()
@@ -669,47 +715,18 @@ namespace CSEDonationAndProjectTracker
 
         private void dgvDeleteV_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0) return;
+            if (e.RowIndex < 0) return; // Ignore header clicks
 
             DataGridViewRow row = dgvDeleteV.Rows[e.RowIndex];
 
-            int sponsorID = Convert.ToInt32(row.Cells["Sponsor_ID"].Value);
-            string sponsorName = row.Cells["Sponsor_FirstName"].Value + " " + row.Cells["Sponsor_LastName"].Value;
+            // Populate textboxes
+            txtDeleteFirstName.Text = row.Cells["Sponsor_FirstName"].Value.ToString();
+            txtDeleteLastName.Text = row.Cells["Sponsor_LastName"].Value.ToString();
+            txtDeleteEmail.Text = row.Cells["Sponsor_Email"].Value.ToString();
 
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to delete sponsor '{sponsorName}'?",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm == DialogResult.Yes)
-            {
-                using (SqlConnection conn = new SqlConnection(conStr))
-                {
-                    conn.Open();
-                    using (SqlCommand cmd = new SqlCommand("DeleteSponsor", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@SponsorID", sponsorID);
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
-                        {
-                            MessageBox.Show("Sponsor deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                            // Refresh all tabs
-                            LoadDeleteTab();
-                            LoadSponsorsAddTab();
-                            LoadSponsors();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Failed to delete sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                }
-            }
+            // Select the corresponding item in the ComboBox
+            int sponsorId = Convert.ToInt32(row.Cells["Sponsor_ID"].Value);
+            cbxDeleteSponsor.SelectedValue = sponsorId;
         }
 
         private void cbxDeleteSponsor_SelectedIndexChanged(object sender, EventArgs e)
@@ -730,6 +747,23 @@ namespace CSEDonationAndProjectTracker
             txtDeleteLastName.Text = drv["Sponsor_LastName"].ToString();
             txtDeleteEmail.Text = drv["Sponsor_Email"].ToString();
         }
+
+        private void dgvUpdateV_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return; // Ignore header clicks
+
+            DataGridViewRow row = dgvUpdateV.Rows[e.RowIndex];
+
+            // Populate update textboxes
+            txtUpdateNameS.Text = row.Cells["Sponsor_FirstName"].Value.ToString();
+            txtUpdateSurnameS.Text = row.Cells["Sponsor_LastName"].Value.ToString();
+            txtUpdateEmailS.Text = row.Cells["Sponsor_Email"].Value.ToString();
+
+            // Optionally, select the corresponding sponsor in the ComboBox
+            int sponsorId = Convert.ToInt32(row.Cells["Sponsor_ID"].Value);
+            cbxSelectUpdate.SelectedValue = sponsorId;
+        }
+
     }
 }
     
