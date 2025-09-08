@@ -15,10 +15,13 @@ namespace CSEDonationAndProjectTracker
 {
     public partial class frmReceiveDonations : Form
     {
+        //private static readonly string conStr = @"Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
+        private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+
         SqlConnection conn;
         SqlDataReader reader;
         SqlCommand cmd;
-        public string conStr = @"Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=CSEDatabase;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False";
+        
         public frmReceiveDonations()
         {
             InitializeComponent();
@@ -60,10 +63,12 @@ namespace CSEDonationAndProjectTracker
             this.Close();
         }
 
+        /*
         private void frmReceiveDonations_Load(object sender, EventArgs e)
         {
 
         }
+        */
 
         private void btnReturn_Click(object sender, EventArgs e)
         {

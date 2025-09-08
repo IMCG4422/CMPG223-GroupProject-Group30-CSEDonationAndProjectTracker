@@ -17,7 +17,7 @@ using System.Xml.Linq;
 namespace CSEDonationAndProjectTracker
 {
     public partial class frmMaintainVolunteers : Form
-    { // Connection string to the database.
+    { 
        //private static readonly string constr  = @"Data Source=KENPACHI;Initial Catalog=CSEDatabase;Integrated Security=True;";
        private static readonly string constr  = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
       
