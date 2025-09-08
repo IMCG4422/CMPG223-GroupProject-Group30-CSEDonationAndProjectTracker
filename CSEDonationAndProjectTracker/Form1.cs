@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Drawing.Drawing2D;
+using PdfSharp.Fonts;
 
 namespace CSEDonationAndProjectTracker
 {
@@ -26,6 +27,7 @@ namespace CSEDonationAndProjectTracker
         //Load event for the form
         private void frmDefault_Load(object sender, EventArgs e)
         {
+            GlobalFontSettings.UseWindowsFontsUnderWindows = true;
             panelSideBar.Visible = false;
         }
 

@@ -1,5 +1,6 @@
 ﻿using PdfSharp.Drawing;
-//For pdf export
+using PdfSharp.Fonts;
+using PdfSharp.WPFonts;
 using PdfSharp.Pdf;
 using System;
 using System.Data;
@@ -263,14 +264,13 @@ namespace CSEDonationAndProjectTracker
 
 
         private void btnCSV_Click(object sender, EventArgs e)
-        {
+        {            
             SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "Text files (*.txt)|*.txt";
-            sfd.FileName = "Report.txt";
-
+            sfd.Filter = "PDF files (*.pdf)|*.pdf";
+            sfd.FileName = "EventsReport.pdf";
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                ExportDataToReport(dgvReport, sfd.FileName);
+                ExportToPdf(sfd.FileName);
             }
         }
 
@@ -381,9 +381,9 @@ namespace CSEDonationAndProjectTracker
                 document.Info.Title = "Events Report";
 
                 // Fonts
-                XFont titleFont = new XFont("Verdana", 16, 0);
-                XFont headerFont = new XFont("Verdana", 12, 0);
-                XFont regularFont = new XFont("Verdana", 11, 0);
+                XFont titleFont = new XFont("Verdana", 16, XFontStyleEx.Regular);
+                XFont headerFont = new XFont("Verdana", 12, XFontStyleEx.Regular);
+                XFont regularFont = new XFont("Verdana", 11, XFontStyleEx.Regular);
 
                 double leftMargin = 40;
                 double topMargin = 40;
@@ -529,12 +529,14 @@ namespace CSEDonationAndProjectTracker
         private void btnPdf_Click(object sender, EventArgs e)
         {
             SaveFileDialog sfd = new SaveFileDialog();
-            sfd.Filter = "PDF files (*.pdf)|*.pdf";
-            sfd.FileName = "EventsReport.pdf";
+            sfd.Filter = "Text files (*.txt)|*.txt";
+            sfd.FileName = "EventsReport.txt";
+
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                ExportToPdf(sfd.FileName);
+                ExportDataToReport(dgvReport, sfd.FileName);
             }
+
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
