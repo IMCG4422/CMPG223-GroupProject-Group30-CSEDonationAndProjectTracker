@@ -529,14 +529,15 @@
             // 
             // label23
             // 
+            this.label23.AutoSize = true;
             this.label23.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label23.ForeColor = System.Drawing.Color.White;
             this.label23.Location = new System.Drawing.Point(54, 25);
             this.label23.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(104, 39);
+            this.label23.Size = new System.Drawing.Size(270, 37);
             this.label23.TabIndex = 12;
-            this.label23.Text = "Search Name of Event:";
+            this.label23.Text = "Search Event Name:";
             // 
             // groupBox2
             // 
@@ -585,7 +586,7 @@
             // cbxUpdateSearch
             // 
             this.cbxUpdateSearch.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxUpdateSearch.Location = new System.Drawing.Point(325, 35);
+            this.cbxUpdateSearch.Location = new System.Drawing.Point(346, 35);
             this.cbxUpdateSearch.Margin = new System.Windows.Forms.Padding(2);
             this.cbxUpdateSearch.Name = "cbxUpdateSearch";
             this.cbxUpdateSearch.Size = new System.Drawing.Size(207, 29);
@@ -597,7 +598,7 @@
             // txtUpdateName
             // 
             this.txtUpdateName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUpdateName.Location = new System.Drawing.Point(325, 79);
+            this.txtUpdateName.Location = new System.Drawing.Point(346, 79);
             this.txtUpdateName.Margin = new System.Windows.Forms.Padding(2);
             this.txtUpdateName.Name = "txtUpdateName";
             this.txtUpdateName.Size = new System.Drawing.Size(163, 29);
@@ -620,7 +621,7 @@
             // 
             this.dtpUpdateDate.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dtpUpdateDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpUpdateDate.Location = new System.Drawing.Point(325, 134);
+            this.dtpUpdateDate.Location = new System.Drawing.Point(346, 134);
             this.dtpUpdateDate.Margin = new System.Windows.Forms.Padding(2);
             this.dtpUpdateDate.Name = "dtpUpdateDate";
             this.dtpUpdateDate.Size = new System.Drawing.Size(163, 29);
@@ -630,7 +631,7 @@
             // txtUpdateDesc
             // 
             this.txtUpdateDesc.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUpdateDesc.Location = new System.Drawing.Point(325, 199);
+            this.txtUpdateDesc.Location = new System.Drawing.Point(344, 199);
             this.txtUpdateDesc.Margin = new System.Windows.Forms.Padding(2);
             this.txtUpdateDesc.Multiline = true;
             this.txtUpdateDesc.Name = "txtUpdateDesc";

@@ -3,7 +3,15 @@
   "WorkspaceRootPath": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\cmpg223 - project\\csedonationandprojecttracker\\csedonationandprojecttracker\\frmmaintaindonationtypes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintaindonationtypes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\cmpg223 - project\\csedonationandprojecttracker\\csedonationandprojecttracker\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -15,15 +23,11 @@
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmrequestreports.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmmaintainevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmmaintainevents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmreceivedonations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmreceivedonations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|c:\\cmpg223 - project\\csedonationandprojecttracker\\csedonationandprojecttracker\\frmreceivedonations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmreceivedonations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{3D92196B-35F6-4EBD-BE34-7CA2CBA6555E}|CSEDonationAndProjectTracker.csproj|solutionrelative:frmreceivedonations.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
@@ -54,11 +58,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
@@ -70,12 +74,24 @@
               "EditorCaption": " [Design]"
             },
             {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmMaintainDonationTypes.cs [Design]",
+              "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs",
+              "RelativeDocumentMoniker": "frmMaintainDonationTypes.cs",
+              "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainDonationTypes.cs [Design]",
+              "RelativeToolTip": "frmMaintainDonationTypes.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-08T19:16:24.145Z",
+              "EditorCaption": " [Design]"
+            },
+            {
               "$type": "Bookmark",
               "Name": "ST:0:0:{74946827-37a0-11d2-a273-00c04f8ef4ff}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "frmHelp.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmHelp.cs",
               "RelativeDocumentMoniker": "frmHelp.cs",
@@ -83,12 +99,11 @@
               "RelativeToolTip": "frmHelp.cs",
               "ViewState": "AgIAAAwAAAAAAAAAAAAnwBoAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T16:17:36.561Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-08T16:17:36.561Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "frmReceiveDonations.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs",
               "RelativeDocumentMoniker": "frmReceiveDonations.cs",
@@ -96,12 +111,11 @@
               "RelativeToolTip": "frmReceiveDonations.cs",
               "ViewState": "AgIAAFAAAAAAAAAAAAAmwFAAAAAyAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T16:24:50.289Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-08T16:24:50.289Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
@@ -114,7 +128,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "frmRequestReports.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs",
               "RelativeDocumentMoniker": "frmRequestReports.cs",
@@ -122,12 +136,11 @@
               "RelativeToolTip": "frmRequestReports.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAXAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T14:57:54.823Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-08T14:57:54.823Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "frmMaintainEvents.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainEvents.cs",
               "RelativeDocumentMoniker": "frmMaintainEvents.cs",
@@ -139,55 +152,51 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "frmRequestReports.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs",
               "RelativeDocumentMoniker": "frmRequestReports.cs",
               "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmRequestReports.cs [Design]",
               "RelativeToolTip": "frmRequestReports.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T14:53:16.117Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-09-08T14:53:16.117Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "frmMaintainSponsors.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
               "RelativeDocumentMoniker": "frmMaintainSponsors.cs",
               "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs [Design]",
               "RelativeToolTip": "frmMaintainSponsors.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T16:09:48.107Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-09-08T16:09:48.107Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "frmHelp.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmHelp.cs",
               "RelativeDocumentMoniker": "frmHelp.cs",
               "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmHelp.cs [Design]",
               "RelativeToolTip": "frmHelp.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T14:58:28.175Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-09-08T14:58:28.175Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "frmReceiveDonations.cs [Design]",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs",
               "RelativeDocumentMoniker": "frmReceiveDonations.cs",
               "ToolTip": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmReceiveDonations.cs [Design]",
               "RelativeToolTip": "frmReceiveDonations.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T16:12:18.991Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2025-09-08T16:12:18.991Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "frmMaintainSponsors.cs",
               "DocumentMoniker": "C:\\CMPG223 - Project\\CSEDonationAndProjectTracker\\CSEDonationAndProjectTracker\\frmMaintainSponsors.cs",
               "RelativeDocumentMoniker": "frmMaintainSponsors.cs",
@@ -195,8 +204,7 @@
               "RelativeToolTip": "frmMaintainSponsors.cs",
               "ViewState": "AgIAAOgAAAAAAAAAAAAtwPEAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-08T16:11:04.531Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-08T16:11:04.531Z"
             }
           ]
         }
