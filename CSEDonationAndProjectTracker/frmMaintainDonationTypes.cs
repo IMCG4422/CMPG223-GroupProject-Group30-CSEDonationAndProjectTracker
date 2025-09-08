@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -119,7 +120,7 @@ namespace CSEDonationAndProjectTracker
                     da.Fill(dt);
                     dgvAdd.DataSource = dt;
                 }
-                MessageBox.Show("New donation type: "+ txtAddType.Text+" added successfully.","SUCCESSFUL",MessageBoxButtons.OK,MessageBoxIcon.Asterisk);
+                MessageBox.Show("Donation Type has been added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 //MessageBoxIcon.Exclamation;
 
                 LoadGrid();//Ensures other grids have new type
@@ -146,7 +147,7 @@ namespace CSEDonationAndProjectTracker
                 cmd.ExecuteNonQuery();
             }
 
-           
+            MessageBox.Show("Donation Type has been updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             LoadGrid();//Ensures other grids have new type
             LoadDonationsIntoComboBox();//Ensures other comboboxes have new type
@@ -155,7 +156,12 @@ namespace CSEDonationAndProjectTracker
 
         private void btnDelete_Click(object sender, EventArgs e)//Deletes selected donation type
         {
-            var result = MessageBox.Show("Are you sure you want to delete " + cbxDelType.Text + " donation type?", "Confirm Delete", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+            var result = MessageBox.Show($"Are you sure you want to delete the donation type '{cbxDelType}'?\n\n" +
+                "This will also remove all related donations.",
+                "Confirm Delete",
+                MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Warning);
+      
             if (result == DialogResult.OK)//Message box that confirms delete action
             {
                 try
@@ -467,7 +473,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            //Application.Exit();
         }
 
         private void panelTop_Paint(object sender, PaintEventArgs e)
@@ -580,6 +586,86 @@ namespace CSEDonationAndProjectTracker
         private void pictureBox5_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void panelUpdateDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1168, 671);
+
+            // Top: dark blue (matches taskbar)
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: deep red
+            Color bottomColor = ColorTranslator.FromHtml("#B22222"); // firebrick red
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,       // top = blue
+                bottomColor,    // bottom = red
+                LinearGradientMode.Vertical)) // Top → Bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelAddNewDonationTypes_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1168, 671);
+
+            // Top: dark blue (matches taskbar)
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: deep red
+            Color bottomColor = ColorTranslator.FromHtml("#B22222"); // firebrick red
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,       // top = blue
+                bottomColor,    // bottom = red
+                LinearGradientMode.Vertical)) // Top → Bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelDeleteDonationType_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1168, 671);
+
+            // Top: dark blue (matches taskbar)
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: deep red
+            Color bottomColor = ColorTranslator.FromHtml("#B22222"); // firebrick red
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,       // top = blue
+                bottomColor,    // bottom = red
+                LinearGradientMode.Vertical)) // Top → Bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+        }
+
+        private void panelCurrentDonationTypes_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1168, 671);
+
+            // Top: dark blue (matches taskbar)
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            // Bottom: deep red
+            Color bottomColor = ColorTranslator.FromHtml("#B22222"); // firebrick red
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,       // top = blue
+                bottomColor,    // bottom = red
+                LinearGradientMode.Vertical)) // Top → Bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
         }
     }
 }

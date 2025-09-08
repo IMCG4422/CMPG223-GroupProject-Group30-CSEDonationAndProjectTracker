@@ -137,3 +137,4 @@ C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProje
 C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\bin\Debug\System.Threading.Tasks.Extensions.xml
 C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmRequestReports.resources
 C:\Users\madis\OneDrive\Desktop\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonat.7EB86FD9.Up2Date
+C:\CMPG223 - Project\CSEDonationAndProjectTracker\CSEDonationAndProjectTracker\obj\Debug\CSEDonationAndProjectTracker.frmHelp.resources

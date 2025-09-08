@@ -34,11 +34,10 @@ namespace CSEDonationAndProjectTracker
             this.tpgView = new System.Windows.Forms.TabPage();
             this.dgvView = new System.Windows.Forms.DataGridView();
             this.panelCurrentDonationTypes = new System.Windows.Forms.Panel();
-            this.btnReturnCDT = new System.Windows.Forms.Button();
-            this.label13 = new System.Windows.Forms.Label();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.btnReturnCDT = new System.Windows.Forms.Button();
             this.cbxSearchCurrent = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tpgAdd = new System.Windows.Forms.TabPage();
             this.dgvAdd = new System.Windows.Forms.DataGridView();
@@ -95,7 +94,6 @@ namespace CSEDonationAndProjectTracker
             this.tpgView.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvView)).BeginInit();
             this.panelCurrentDonationTypes.SuspendLayout();
-            this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tpgAdd.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdd)).BeginInit();
@@ -163,15 +161,29 @@ namespace CSEDonationAndProjectTracker
             // 
             // panelCurrentDonationTypes
             // 
+            this.panelCurrentDonationTypes.Controls.Add(this.label1);
             this.panelCurrentDonationTypes.Controls.Add(this.btnReturnCDT);
+            this.panelCurrentDonationTypes.Controls.Add(this.cbxSearchCurrent);
             this.panelCurrentDonationTypes.Controls.Add(this.label13);
-            this.panelCurrentDonationTypes.Controls.Add(this.groupBox2);
             this.panelCurrentDonationTypes.Controls.Add(this.pictureBox1);
             this.panelCurrentDonationTypes.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCurrentDonationTypes.Location = new System.Drawing.Point(2, 2);
             this.panelCurrentDonationTypes.Name = "panelCurrentDonationTypes";
             this.panelCurrentDonationTypes.Size = new System.Drawing.Size(1156, 637);
             this.panelCurrentDonationTypes.TabIndex = 3;
+            this.panelCurrentDonationTypes.Paint += new System.Windows.Forms.PaintEventHandler(this.panelCurrentDonationTypes_Paint);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.Location = new System.Drawing.Point(54, 79);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(317, 37);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Search Donation Types:";
             // 
             // btnReturnCDT
             // 
@@ -185,6 +197,17 @@ namespace CSEDonationAndProjectTracker
             this.btnReturnCDT.UseVisualStyleBackColor = true;
             this.btnReturnCDT.Click += new System.EventHandler(this.btnReturnCDT_Click);
             // 
+            // cbxSearchCurrent
+            // 
+            this.cbxSearchCurrent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbxSearchCurrent.FormattingEnabled = true;
+            this.cbxSearchCurrent.Location = new System.Drawing.Point(416, 89);
+            this.cbxSearchCurrent.Name = "cbxSearchCurrent";
+            this.cbxSearchCurrent.Size = new System.Drawing.Size(213, 29);
+            this.cbxSearchCurrent.TabIndex = 9;
+            this.cbxSearchCurrent.SelectedIndexChanged += new System.EventHandler(this.cbxSearchCurrent_SelectedIndexChanged);
+            this.cbxSearchCurrent.TextChanged += new System.EventHandler(this.cbxSearchCurrent_TextChanged);
+            // 
             // label13
             // 
             this.label13.AutoSize = true;
@@ -196,41 +219,6 @@ namespace CSEDonationAndProjectTracker
             this.label13.Size = new System.Drawing.Size(61, 21);
             this.label13.TabIndex = 20;
             this.label13.Text = "Return";
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.label1);
-            this.groupBox2.Controls.Add(this.cbxSearchCurrent);
-            this.groupBox2.ForeColor = System.Drawing.Color.White;
-            this.groupBox2.Location = new System.Drawing.Point(0, 0);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(635, 352);
-            this.groupBox2.TabIndex = 10;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Search Donation Types";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(54, 79);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(341, 37);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Search for specific record";
-            // 
-            // cbxSearchCurrent
-            // 
-            this.cbxSearchCurrent.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbxSearchCurrent.FormattingEnabled = true;
-            this.cbxSearchCurrent.Location = new System.Drawing.Point(416, 89);
-            this.cbxSearchCurrent.Name = "cbxSearchCurrent";
-            this.cbxSearchCurrent.Size = new System.Drawing.Size(213, 29);
-            this.cbxSearchCurrent.TabIndex = 9;
-            this.cbxSearchCurrent.SelectedIndexChanged += new System.EventHandler(this.cbxSearchCurrent_SelectedIndexChanged);
-            this.cbxSearchCurrent.TextChanged += new System.EventHandler(this.cbxSearchCurrent_TextChanged);
             // 
             // pictureBox1
             // 
@@ -281,6 +269,7 @@ namespace CSEDonationAndProjectTracker
             this.panelAddNewDonationTypes.Name = "panelAddNewDonationTypes";
             this.panelAddNewDonationTypes.Size = new System.Drawing.Size(1156, 637);
             this.panelAddNewDonationTypes.TabIndex = 12;
+            this.panelAddNewDonationTypes.Paint += new System.Windows.Forms.PaintEventHandler(this.panelAddNewDonationTypes_Paint);
             // 
             // btnReturnANDT
             // 
@@ -319,7 +308,7 @@ namespace CSEDonationAndProjectTracker
             this.groupBox1.Size = new System.Drawing.Size(588, 333);
             this.groupBox1.TabIndex = 14;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
+            this.groupBox1.Text = "Add New Donation Type";
             // 
             // label12
             // 
@@ -329,9 +318,9 @@ namespace CSEDonationAndProjectTracker
             this.label12.Location = new System.Drawing.Point(54, 134);
             this.label12.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(165, 37);
+            this.label12.Size = new System.Drawing.Size(241, 37);
             this.label12.TabIndex = 7;
-            this.label12.Text = "Description";
+            this.label12.Text = "Type Description:";
             // 
             // label10
             // 
@@ -341,9 +330,9 @@ namespace CSEDonationAndProjectTracker
             this.label10.Location = new System.Drawing.Point(54, 79);
             this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(259, 37);
+            this.label10.Size = new System.Drawing.Size(203, 37);
             this.label10.TabIndex = 5;
-            this.label10.Text = "Add donation type";
+            this.label10.Text = "Name of Type:";
             // 
             // btnAdd
             // 
@@ -436,6 +425,7 @@ namespace CSEDonationAndProjectTracker
             this.panelUpdateDonationType.Name = "panelUpdateDonationType";
             this.panelUpdateDonationType.Size = new System.Drawing.Size(1160, 641);
             this.panelUpdateDonationType.TabIndex = 16;
+            this.panelUpdateDonationType.Paint += new System.Windows.Forms.PaintEventHandler(this.panelUpdateDonationType_Paint);
             // 
             // btnReturnU
             // 
@@ -478,7 +468,7 @@ namespace CSEDonationAndProjectTracker
             this.gbxDonationU.Size = new System.Drawing.Size(588, 333);
             this.gbxDonationU.TabIndex = 19;
             this.gbxDonationU.TabStop = false;
-            this.gbxDonationU.Text = "Update Existing Donation Types";
+            this.gbxDonationU.Text = "Update Donation Type Details";
             // 
             // txtUpType
             // 
@@ -496,9 +486,9 @@ namespace CSEDonationAndProjectTracker
             this.label2.Location = new System.Drawing.Point(54, 25);
             this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(305, 37);
+            this.label2.Size = new System.Drawing.Size(295, 37);
             this.label2.TabIndex = 19;
-            this.label2.Text = "Search Donation Type:";
+            this.label2.Text = "Search Name of Type:";
             // 
             // label6
             // 
@@ -553,7 +543,7 @@ namespace CSEDonationAndProjectTracker
             this.txtUpDescription.Location = new System.Drawing.Point(405, 198);
             this.txtUpDescription.Margin = new System.Windows.Forms.Padding(2);
             this.txtUpDescription.Name = "txtUpDescription";
-            this.txtUpDescription.Size = new System.Drawing.Size(163, 29);
+            this.txtUpDescription.Size = new System.Drawing.Size(176, 29);
             this.txtUpDescription.TabIndex = 11;
             // 
             // label8
@@ -564,9 +554,9 @@ namespace CSEDonationAndProjectTracker
             this.label8.Location = new System.Drawing.Point(54, 189);
             this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(165, 37);
+            this.label8.Size = new System.Drawing.Size(241, 37);
             this.label8.TabIndex = 6;
-            this.label8.Text = "Description";
+            this.label8.Text = "Type Description:";
             this.label8.Click += new System.EventHandler(this.label8_Click);
             // 
             // nudUpQuantity
@@ -620,6 +610,7 @@ namespace CSEDonationAndProjectTracker
             this.panelDeleteDonationType.Name = "panelDeleteDonationType";
             this.panelDeleteDonationType.Size = new System.Drawing.Size(1160, 641);
             this.panelDeleteDonationType.TabIndex = 17;
+            this.panelDeleteDonationType.Paint += new System.Windows.Forms.PaintEventHandler(this.panelDeleteDonationType_Paint);
             // 
             // btnReturnD
             // 
@@ -856,6 +847,7 @@ namespace CSEDonationAndProjectTracker
             this.btnClose.Size = new System.Drawing.Size(32, 32);
             this.btnClose.TabIndex = 2;
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Visible = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // btnMinimise
@@ -887,8 +879,6 @@ namespace CSEDonationAndProjectTracker
             ((System.ComponentModel.ISupportInitialize)(this.dgvView)).EndInit();
             this.panelCurrentDonationTypes.ResumeLayout(false);
             this.panelCurrentDonationTypes.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tpgAdd.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAdd)).EndInit();
@@ -974,7 +964,6 @@ namespace CSEDonationAndProjectTracker
         private GroupBox gbxDonationD;
         private Label label7;
         private TextBox txtUpType;
-        private GroupBox groupBox2;
         private GroupBox groupBox1;
         private Label label13;
         private Label label11;

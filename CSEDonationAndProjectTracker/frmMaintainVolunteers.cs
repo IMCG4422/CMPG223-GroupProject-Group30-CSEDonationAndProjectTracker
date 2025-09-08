@@ -326,7 +326,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            //Application.Exit();
             
         }
 
@@ -419,11 +419,14 @@ namespace CSEDonationAndProjectTracker
             }
 
             DialogResult result = MessageBox.Show(
-                $"Are you sure you want to delete volunteer '{cbxVDelete.Text}'?",
+                $"Are you sure you want to delete the volunteer '{cbxVDelete.Text}'?\n\n" +
+                "This will also remove all related entries of where they volunteered on events, and the hours they volunteered.",
                 "Confirm Delete",
-                MessageBoxButtons.YesNo,
+                MessageBoxButtons.OKCancel,
                 MessageBoxIcon.Warning
             );
+
+            
 
             if (result == DialogResult.Yes)
             {
@@ -505,6 +508,7 @@ namespace CSEDonationAndProjectTracker
                 return;
             }
 
+            /*
             // ✅ Confirmation
             DialogResult result = MessageBox.Show(
                 $"Are you sure you want to update volunteer '{firstName} {lastName}'?",
@@ -512,48 +516,43 @@ namespace CSEDonationAndProjectTracker
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Question
             );
+            */
 
-            if (result == DialogResult.Yes)
+            using (SqlConnection conn = new SqlConnection(constr))
             {
-                using (SqlConnection conn = new SqlConnection(constr))
+                conn.Open();
+                SqlCommand cmd = new SqlCommand("UpdateVolunteer", conn);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@ID", id);
+                cmd.Parameters.AddWithValue("@FirstName", firstName);
+                cmd.Parameters.AddWithValue("@LastName", lastName);
+                cmd.Parameters.AddWithValue("@Email", email);
+
+                int rowsAffected = cmd.ExecuteNonQuery();
+                if (rowsAffected > 0)
                 {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand("UpdateVolunteer", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@ID", id);
-                    cmd.Parameters.AddWithValue("@FirstName", firstName);
-                    cmd.Parameters.AddWithValue("@LastName", lastName);
-                    cmd.Parameters.AddWithValue("@Email", email);
+                    MessageBox.Show("Volunteer has been updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    int rowsAffected = cmd.ExecuteNonQuery();
-                    if (rowsAffected > 0)
-                    {
-                        MessageBox.Show("Volunteer updated successfully.",
-                                        "Updated",
-                                        MessageBoxButtons.OK,
-                                        MessageBoxIcon.Information);
+                    LoadTable();
+                    PopulateComboBox("");
 
-                        LoadTable();
-                        PopulateComboBox("");
-
-                        // ✅ Reset inputs
-                        txtVName.Clear();
-                        txtVSurname.Clear();
-                        txtVEmail.Clear();
-                        cbxSearchUpdate.SelectedIndex = -1;
-                    }
-                    else
-                    {
-                        MessageBox.Show("Failed to update volunteer.",
-                                        "Error",
-                                        MessageBoxButtons.OK,
-                                        MessageBoxIcon.Error);
-                    }
+                    // ✅ Reset inputs
+                    txtVName.Clear();
+                    txtVSurname.Clear();
+                    txtVEmail.Clear();
+                    cbxSearchUpdate.SelectedIndex = -1;
+                }
+                else
+                {
+                    MessageBox.Show("Failed to update volunteer.",
+                                    "Error",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Error);
                 }
             }
-
-
         }
+
+        
         // Event handler for the "Add New Volunteer" button.
         private void pictureBox6_Click_2(object sender, EventArgs e)
         {
@@ -737,6 +736,11 @@ namespace CSEDonationAndProjectTracker
         private void btnReturnDV_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void lblEmailS_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

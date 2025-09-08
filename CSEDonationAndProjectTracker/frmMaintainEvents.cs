@@ -861,7 +861,7 @@ namespace CSEDonationAndProjectTracker
                 int rows = cmd.ExecuteNonQuery();
                 if (rows > 0)
                 {
-                    MessageBox.Show("Event added successfully.");
+                    MessageBox.Show("Event has been added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     txtAddName.Clear();
                     txtAddDesc.Clear();
                     dtpAddDate.Value = DateTime.Today;
@@ -918,7 +918,7 @@ namespace CSEDonationAndProjectTracker
                 int rows = cmd.ExecuteNonQuery();
                 if (rows > 0)
                 {
-                    MessageBox.Show("Event updated successfully.");
+                    MessageBox.Show("Event has been updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     loadTable();                 // refresh all grids
                                                  // refresh combo
                     PopulateComboBox("");
@@ -1066,7 +1066,7 @@ namespace CSEDonationAndProjectTracker
                 cmd.ExecuteNonQuery();
             }
 
-    MessageBox.Show("Volunteer assigned.");
+            MessageBox.Show("Volunteer assigned.");
             loadVolunteerTable();
         }
 
@@ -1135,7 +1135,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            //Application.Exit();
         }
 
         private void label4_Click(object sender, EventArgs e)
@@ -1169,6 +1169,11 @@ namespace CSEDonationAndProjectTracker
         }
 
         private void btnADE_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnUE_Click(object sender, EventArgs e)
         {
             this.Close();
         }

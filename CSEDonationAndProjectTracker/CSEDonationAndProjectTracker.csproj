@@ -97,6 +97,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmHelp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHelp.Designer.cs">
+      <DependentUpon>frmHelp.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmMaintainDonationTypes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -137,6 +143,9 @@
     </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmHelp.resx">
+      <DependentUpon>frmHelp.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmMaintainDonationTypes.resx">
       <DependentUpon>frmMaintainDonationTypes.cs</DependentUpon>
@@ -188,6 +197,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <Content Include="Resources\ftark-help-removebg-preview.png" />
+    <None Include="Resources\Group 3.png" />
+    <None Include="Resources\ftark-help-removebg-preview1.png" />
     <None Include="Resources\Reports GreyScale.png" />
     <None Include="Resources\TXT.png" />
     <None Include="Resources\PDF.png" />

@@ -234,7 +234,7 @@ namespace CSEDonationAndProjectTracker
         private void panel3_Paint(object sender, PaintEventArgs e)
         {
 
-            Rectangle rect = new Rectangle(0, 0, 1154, 644);
+            Rectangle rect = new Rectangle(0, 0, 1176, 680);
 
             // Top: dark blue
             Color topColor = ColorTranslator.FromHtml("#0B1624");  // deep navy/blue
@@ -729,10 +729,13 @@ namespace CSEDonationAndProjectTracker
 
             // Confirm deletion
             DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to delete sponsor '{sponsorName}'?",
+                $"Are you sure you want to delete the sponsor '{sponsorName}'?\n\n" +
+                "This will also remove all related entries of donations they have made.",
                 "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Warning);
+
+            
 
             if (confirm != DialogResult.Yes)
                 return;

@@ -60,7 +60,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            Application.Exit(); 
+            //Application.Exit(); 
         }
 
         /*
@@ -117,7 +117,7 @@ namespace CSEDonationAndProjectTracker
 
         public void PopulateSponsors()
         {
-            string query = "SELECT Sonsor_FirstName FROM SPONSOR";
+            string query = "SELECT Sponsor_FirstName FROM SPONSOR";
 
             using (conn = new SqlConnection(conStr))
             {
