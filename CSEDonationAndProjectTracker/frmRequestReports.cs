@@ -5,6 +5,7 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -30,12 +31,17 @@ namespace CSEDonationAndProjectTracker
         public frmRequestReports()
         {
             InitializeComponent();
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+            this.ResizeRedraw = true;
         }
 
 
 
         private void frmRequestReports_Load(object sender, EventArgs e)
         {
+            /*
             try
             {
                 // Set default dates for pickers
@@ -55,10 +61,12 @@ namespace CSEDonationAndProjectTracker
             {
                 MessageBox.Show("Connection error: " + ex.Message);
             }
+            */
         }
 
         private void UpdateStatus()
         {
+            /*
             if (eventsTable != null)
             {
                 int visibleRows = eventsTable.DefaultView.Count;  // filtered rows
@@ -78,12 +86,14 @@ namespace CSEDonationAndProjectTracker
                 lblOutput.Text = rowText;
                 lblOrder.Text = $"Data is sorted in {sortOrder} order";
             }
+            */
         }
 
 
 
         private void LoadAllEvents()
         {
+            /*
             using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -101,11 +111,13 @@ namespace CSEDonationAndProjectTracker
 
                 UpdateSummary();
             }
+            */
         }
 
 
         private void LoadTop10Events(string order)
         {
+            /*
             using (SqlConnection conn = new SqlConnection(conStr))
             {
                 conn.Open();
@@ -122,31 +134,37 @@ namespace CSEDonationAndProjectTracker
 
                 FilterByDateRange();
             }
+            */
         }
 
 
         private void rbnAsc_CheckedChanged(object sender, EventArgs e)
         {
+            /*
             if (rbnAsc.Checked)
             {
                 LoadTop10Events("ASC");
                 UpdateStatus();
                 UpdateSummary();
             }
+            */
         }
 
         private void rbnDesc_CheckedChanged(object sender, EventArgs e)
         {
+            /*
             if (rbnDesc.Checked)
             {
                 LoadTop10Events("DESC");
                 UpdateStatus();
                 UpdateSummary();
             }
+            */
         }
 
         public void ExportDataToReport(DataGridView dgv, string filePath)
         {
+            /*
             //Text file export
             try
             {
@@ -210,6 +228,7 @@ namespace CSEDonationAndProjectTracker
                             }
                         }
                     }
+                    
                 }
 
                 // Footer
@@ -251,11 +270,13 @@ namespace CSEDonationAndProjectTracker
             {
                 MessageBox.Show("Error exporting report: " + ex.Message);
             }
+            */
         }
 
 
         private void btnCSV_Click(object sender, EventArgs e)
         {
+            /*
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Filter = "Text files (*.txt)|*.txt";
             sfd.FileName = "Report.txt";
@@ -264,10 +285,12 @@ namespace CSEDonationAndProjectTracker
             {
                 ExportDataToReport(dgvReport, sfd.FileName);
             }
+            */
         }
 
         private void FilterByDateRange()
         {
+            /*
             if (eventsTable != null)
             {
                 DateTime startDate = dtpStartDate.Value.Date;
@@ -279,10 +302,12 @@ namespace CSEDonationAndProjectTracker
 
                 eventsTable.DefaultView.RowFilter = filter;
             }
+            */
         }
 
         private void UpdateSummary()
         {
+            /*
             if (eventsTable == null || eventsTable.DefaultView.Count == 0)
             {
                 lblTotalEvents.Text = "Total Events: 0";
@@ -333,6 +358,7 @@ namespace CSEDonationAndProjectTracker
             {
                 lblBusiestMonth.Text = "Busiest Month: None";
             }
+            */
         }
 
 
@@ -346,28 +372,34 @@ namespace CSEDonationAndProjectTracker
 
         private void dtpStartDate_ValueChanged(object sender, EventArgs e)
         {        
+            /*
             FilterByDateRange();
             UpdateStatus();
             UpdateSummary();
+            */
         }
+
 
         private void dtpEndDate_ValueChanged(object sender, EventArgs e)
         {
-            
+            /*
             FilterByDateRange();
             UpdateStatus();
             UpdateSummary();
 
-
+            */
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
+            
             this.Close();
+            
         }
 
         private void ExportToPdf(string filePath)
         {
+            /*
             try
             {
                 // Create new PDF document
@@ -516,12 +548,14 @@ namespace CSEDonationAndProjectTracker
             {
                 MessageBox.Show("Error exporting PDF: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            */
         }
 
 
 
         private void btnPdf_Click(object sender, EventArgs e)
         {
+            /*
             SaveFileDialog sfd = new SaveFileDialog();
             sfd.Filter = "PDF files (*.pdf)|*.pdf";
             sfd.FileName = "EventsReport.pdf";
@@ -529,6 +563,51 @@ namespace CSEDonationAndProjectTracker
             {
                 ExportToPdf(sfd.FileName);
             }
+            */
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+            Rectangle rect = new Rectangle(0, 0, 1284, 861);
+
+            // Bottom: dark color from your image
+            Color bottomColor = ColorTranslator.FromHtml("#4682B4");
+
+            // Top: lighter, prettier version of the same tone
+            Color topColor = ColorTranslator.FromHtml("#0B1624");
+
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                topColor,      // light at top
+                bottomColor,   // dark at bottom
+                LinearGradientMode.Vertical)) // Top → Bottom
+            {
+                e.Graphics.FillRectangle(brush, rect);
+            }
+
+
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+            
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnMinimise_Click(object sender, EventArgs e)
+        {
+            this.WindowState = FormWindowState.Minimized;
+
         }
     }
 }

@@ -93,6 +93,26 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap ChatGPT_Image_Sep_8__2025__12_22_58_PM {
+            get {
+                object obj = ResourceManager.GetObject("ChatGPT Image Sep 8, 2025, 12_22_58 PM", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap ChatGPT_Image_Sep_8__2025__12_24_58_PM {
+            get {
+                object obj = ResourceManager.GetObject("ChatGPT Image Sep 8, 2025, 12_24_58 PM", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap CloseSidePanel_TransParrent {
             get {
                 object obj = ResourceManager.GetObject("CloseSidePanel_TransParrent", resourceCulture);
@@ -333,6 +353,26 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap PDF {
+            get {
+                object obj = ResourceManager.GetObject("PDF", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PDFExport {
+            get {
+                object obj = ResourceManager.GetObject("PDFExport", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap PotchBuildingTransparrent {
             get {
                 object obj = ResourceManager.GetObject("PotchBuildingTransparrent", resourceCulture);
@@ -383,9 +423,49 @@ namespace CSEDonationAndProjectTracker.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Reports_GreyScale {
+            get {
+                object obj = ResourceManager.GetObject("Reports GreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SavePDFGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("SavePDFGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap SaveTXTGreyScale {
+            get {
+                object obj = ResourceManager.GetObject("SaveTXTGreyScale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap SponsorsGreyscale {
             get {
                 object obj = ResourceManager.GetObject("SponsorsGreyscale", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TXT {
+            get {
+                object obj = ResourceManager.GetObject("TXT", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

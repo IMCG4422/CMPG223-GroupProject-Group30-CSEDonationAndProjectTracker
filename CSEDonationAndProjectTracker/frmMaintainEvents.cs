@@ -1135,7 +1135,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
         private void label4_Click(object sender, EventArgs e)
@@ -1143,6 +1143,34 @@ namespace CSEDonationAndProjectTracker
 
         }
 
-      
+        private void btnReturnCE_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnANE_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnRNA_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnAVE_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnADE_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

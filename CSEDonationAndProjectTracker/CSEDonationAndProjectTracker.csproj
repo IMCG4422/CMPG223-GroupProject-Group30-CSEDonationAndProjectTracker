@@ -188,6 +188,14 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <None Include="Resources\Reports GreyScale.png" />
+    <None Include="Resources\TXT.png" />
+    <None Include="Resources\PDF.png" />
+    <None Include="Resources\PDFExport.png" />
+    <None Include="Resources\SavePDFGreyScale.png" />
+    <None Include="Resources\SaveTXTGreyScale.png" />
+    <None Include="Resources\ChatGPT Image Sep 8, 2025, 12_24_58 PM.png" />
+    <None Include="Resources\ChatGPT Image Sep 8, 2025, 12_22_58 PM.png" />
     <None Include="Resources\CSEDonationsTrackerLogoPlain.png" />
     <None Include="Resources\PotchBuildingTransparrent.png" />
     <None Include="Resources\RecAttendanceGreyScale.png" />

@@ -190,67 +190,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNameAdd.Text) ||
-                string.IsNullOrWhiteSpace(txtLastNameAdd.Text) ||
-                string.IsNullOrWhiteSpace(txtEmailAdd.Text))
-            {
-                MessageBox.Show("Please fill in all fields before adding a sponsor.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!IsValidEmail(txtEmailAdd.Text))
-            {
-                MessageBox.Show("Please enter a valid email address.",
-                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (SponsorExists(txtNameAdd.Text.Trim(), txtLastNameAdd.Text.Trim(), txtEmailAdd.Text.Trim()))
-            {
-                MessageBox.Show("This sponsor already exists!", "Duplicate Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(conStr))
-                {
-                    conn.Open();
-                    using (SqlCommand cmd = new SqlCommand("AddSponsor", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-
-                        cmd.Parameters.AddWithValue("@FirstName", txtNameAdd.Text.Trim());
-                        cmd.Parameters.AddWithValue("@LastName", txtLastNameAdd.Text.Trim());
-                        cmd.Parameters.AddWithValue("@Email", txtEmailAdd.Text.Trim());
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
-                        {
-                            MessageBox.Show("Sponsor has been added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                            // Refresh grids
-                            LoadSponsorsAddTab();
-                            LoadSponsors(); // Update first tab as well
-                            LoadUpdateTab();
-
-                            // Clear textboxes
-                            txtNameAdd.Clear();
-                            txtLastNameAdd.Clear();
-                            txtEmailAdd.Clear();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Failed to add sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            
         }
 
         private void LoadSponsorsAddTab()
@@ -455,136 +395,11 @@ namespace CSEDonationAndProjectTracker
             }
         }
 
-        private void btnUpdate_Click(object sender, EventArgs e)
-        {
-            if (cbxSelectUpdate.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please select a sponsor to update.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(txtUpdateNameS.Text) ||
-                string.IsNullOrWhiteSpace(txtUpdateSurnameS.Text) ||
-                string.IsNullOrWhiteSpace(txtUpdateEmailS.Text))
-            {
-                MessageBox.Show("Please fill in all fields before updating.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (!IsValidEmail(txtUpdateEmailS.Text))
-            {
-                MessageBox.Show("Please enter a valid email address.");
-                return;
-            }
-
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to update sponsor '{txtUpdateNameS.Text} {txtUpdateSurnameS.Text}'?",
-                "Confirm Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes) return;
-
-            try
-            {
-                int sponsorId = Convert.ToInt32(cbxSelectUpdate.SelectedValue);
-                using (SqlConnection conn = new SqlConnection(conStr))
-                {
-                    SqlCommand cmd = new SqlCommand("UpdateSponsor", conn);
-                    cmd.CommandType = CommandType.StoredProcedure;
-
-                    cmd.Parameters.AddWithValue("@SponsorID", sponsorId);
-                    cmd.Parameters.AddWithValue("@FirstName", txtUpdateNameS.Text.Trim());
-                    cmd.Parameters.AddWithValue("@LastName", txtUpdateSurnameS.Text.Trim());
-                    cmd.Parameters.AddWithValue("@Email", txtUpdateEmailS.Text.Trim());
-
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
-
-                MessageBox.Show("Sponsor updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                LoadUpdateTab();
-                txtUpdateNameS.Clear();
-                txtUpdateSurnameS.Clear();
-                txtUpdateEmailS.Clear();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while updating sponsor:\n" + ex.Message,
-                                "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
 
 
         private void pictureBox6_Click(object sender, EventArgs e)
         {
-            // Check if a valid sponsor is selected
-            if (!(cbxDeleteSponsor.SelectedItem is DataRowView drv))
-            {
-                MessageBox.Show("Please select a valid sponsor to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            // Get sponsor details
-            int sponsorID = Convert.ToInt32(drv["Sponsor_ID"]);
-            string sponsorName = drv["Sponsor_FirstName"] + " " + drv["Sponsor_LastName"];
-            string sponsorEmail = drv["Sponsor_Email"].ToString();
-
-            // Show details to the user in textboxes (optional)
-            txtDeleteFirstName.Text = drv["Sponsor_FirstName"].ToString();
-            txtDeleteLastName.Text = drv["Sponsor_LastName"].ToString();
-            txtDeleteEmail.Text = sponsorEmail;
-
-            // Confirm deletion
-            DialogResult confirm = MessageBox.Show(
-                $"Are you sure you want to delete sponsor '{sponsorName}'?",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (confirm != DialogResult.Yes)
-                return;
-
-            // Delete sponsor from database
-            try
-            {
-                using (SqlConnection conn = new SqlConnection(conStr))
-                {
-                    conn.Open();
-                    using (SqlCommand cmd = new SqlCommand("DeleteSponsor", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@SponsorID", sponsorID);
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-
-                        if (rowsAffected > 0)
-                        {
-                            MessageBox.Show("Sponsor deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                            // Refresh all relevant UI elements
-                            LoadDeleteTab();
-                            LoadSponsorsAddTab();
-                            LoadSponsors();
-                        }
-                        else
-                        {
-                            MessageBox.Show("Failed to delete sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("An error occurred while deleting sponsor:\n" + ex.Message,
-                                "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-
-            // Clear selection and textboxes
-            cbxDeleteSponsor.SelectedIndex = -1;
-            cbxDeleteSponsor.Text = string.Empty;
-            txtDeleteFirstName.Clear();
-            txtDeleteLastName.Clear();
-            txtDeleteEmail.Clear();
+            
         }
         
             
@@ -764,6 +579,226 @@ namespace CSEDonationAndProjectTracker
             cbxSelectUpdate.SelectedValue = sponsorId;
         }
 
+        private void btnAdd_Click_1(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtNameAdd.Text) ||
+                string.IsNullOrWhiteSpace(txtLastNameAdd.Text) ||
+                string.IsNullOrWhiteSpace(txtEmailAdd.Text))
+            {
+                MessageBox.Show("Please fill in all fields before adding a sponsor.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!IsValidEmail(txtEmailAdd.Text))
+            {
+                MessageBox.Show("Please enter a valid email address.",
+                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (SponsorExists(txtNameAdd.Text.Trim(), txtLastNameAdd.Text.Trim(), txtEmailAdd.Text.Trim()))
+            {
+                MessageBox.Show("This sponsor already exists!", "Duplicate Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(conStr))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("AddSponsor", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+
+                        cmd.Parameters.AddWithValue("@FirstName", txtNameAdd.Text.Trim());
+                        cmd.Parameters.AddWithValue("@LastName", txtLastNameAdd.Text.Trim());
+                        cmd.Parameters.AddWithValue("@Email", txtEmailAdd.Text.Trim());
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Sponsor has been added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                            // Refresh grids
+                            LoadSponsorsAddTab();
+                            LoadSponsors(); // Update first tab as well
+                            LoadUpdateTab();
+
+                            // Clear textboxes
+                            txtNameAdd.Clear();
+                            txtLastNameAdd.Clear();
+                            txtEmailAdd.Clear();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Failed to add sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnUpdate_Click_1(object sender, EventArgs e)
+        {
+            if (cbxSelectUpdate.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a sponsor to update.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtUpdateNameS.Text) ||
+                string.IsNullOrWhiteSpace(txtUpdateSurnameS.Text) ||
+                string.IsNullOrWhiteSpace(txtUpdateEmailS.Text))
+            {
+                MessageBox.Show("Please fill in all fields before updating.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!IsValidEmail(txtUpdateEmailS.Text))
+            {
+                MessageBox.Show("Please enter a valid email address.");
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to update sponsor '{txtUpdateNameS.Text} {txtUpdateSurnameS.Text}'?",
+                "Confirm Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes) return;
+
+            try
+            {
+                int sponsorId = Convert.ToInt32(cbxSelectUpdate.SelectedValue);
+                using (SqlConnection conn = new SqlConnection(conStr))
+                {
+                    SqlCommand cmd = new SqlCommand("UpdateSponsor", conn);
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@SponsorID", sponsorId);
+                    cmd.Parameters.AddWithValue("@FirstName", txtUpdateNameS.Text.Trim());
+                    cmd.Parameters.AddWithValue("@LastName", txtUpdateSurnameS.Text.Trim());
+                    cmd.Parameters.AddWithValue("@Email", txtUpdateEmailS.Text.Trim());
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                MessageBox.Show("Sponsor updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                LoadUpdateTab();
+                txtUpdateNameS.Clear();
+                txtUpdateSurnameS.Clear();
+                txtUpdateEmailS.Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while updating sponsor:\n" + ex.Message,
+                                "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void lblDeleteName_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            // Check if a valid sponsor is selected
+            if (!(cbxDeleteSponsor.SelectedItem is DataRowView drv))
+            {
+                MessageBox.Show("Please select a valid sponsor to delete.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Get sponsor details
+            int sponsorID = Convert.ToInt32(drv["Sponsor_ID"]);
+            string sponsorName = drv["Sponsor_FirstName"] + " " + drv["Sponsor_LastName"];
+            string sponsorEmail = drv["Sponsor_Email"].ToString();
+
+            // Show details to the user in textboxes (optional)
+            txtDeleteFirstName.Text = drv["Sponsor_FirstName"].ToString();
+            txtDeleteLastName.Text = drv["Sponsor_LastName"].ToString();
+            txtDeleteEmail.Text = sponsorEmail;
+
+            // Confirm deletion
+            DialogResult confirm = MessageBox.Show(
+                $"Are you sure you want to delete sponsor '{sponsorName}'?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            // Delete sponsor from database
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(conStr))
+                {
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand("DeleteSponsor", conn))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@SponsorID", sponsorID);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+
+                        if (rowsAffected > 0)
+                        {
+                            MessageBox.Show("Sponsor deleted successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                            // Refresh all relevant UI elements
+                            LoadDeleteTab();
+                            LoadSponsorsAddTab();
+                            LoadSponsors();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Failed to delete sponsor. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while deleting sponsor:\n" + ex.Message,
+                                "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            // Clear selection and textboxes
+            cbxDeleteSponsor.SelectedIndex = -1;
+            cbxDeleteSponsor.Text = string.Empty;
+            txtDeleteFirstName.Clear();
+            txtDeleteLastName.Clear();
+            txtDeleteEmail.Clear();
+        }
+
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnANS_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnUS_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnDS_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
     

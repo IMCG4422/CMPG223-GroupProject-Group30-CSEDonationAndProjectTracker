@@ -326,7 +326,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
             
         }
 
@@ -717,6 +717,26 @@ namespace CSEDonationAndProjectTracker
         private void txtSurnameDelete_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnReturnCV_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnANV_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnUV_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void btnReturnDV_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
