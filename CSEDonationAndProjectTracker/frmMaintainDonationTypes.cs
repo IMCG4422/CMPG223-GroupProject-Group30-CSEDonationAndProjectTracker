@@ -15,8 +15,9 @@ namespace CSEDonationAndProjectTracker
     public partial class frmMaintainDonationTypes : Form
     {
         //string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog = CSEDatabase1; Integrated Security = True";
-        private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+        //private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
         //private readonly string conStr = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CSEDatabase1;Integrated Security=True";
+        private static readonly string conStr = @"Data Source=MADISON;Initial Catalog=CSEDatabase;Integrated Security=True";
 
         private ToolTip toolTip = new ToolTip();
 

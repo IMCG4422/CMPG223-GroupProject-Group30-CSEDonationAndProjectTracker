@@ -16,7 +16,8 @@ namespace CSEDonationAndProjectTracker
     public partial class frmMaintainSponsors : Form
     {
         //private static readonly string conStr = @"Data Source=DESKTOP-T6A3DV8\SQLSERVER;Initial Catalog=CSEDatabase;Integrated Security=True;TrustServerCertificate=True";
-        private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+        //private static readonly string conStr = @"Data Source=DANIEL-LAPTOP;Initial Catalog=CSEDatabase;Integrated Security=True";
+        private static readonly string conStr = @"Data Source=MADISON;Initial Catalog=CSEDatabase;Integrated Security=True";
 
         DataTable allSponsors = new DataTable();
         DataTable deleteSponsors = new DataTable();
