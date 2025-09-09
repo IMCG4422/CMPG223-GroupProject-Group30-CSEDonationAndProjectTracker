@@ -48,6 +48,33 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="PdfSharp, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.BarCodes, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.BarCodes.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Charting, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.Charting.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Cryptography, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Quality, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.Quality.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Shared, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Snippets, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.Snippets.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.System, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.System.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.WPFonts, Version=6.2.1.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.1\lib\netstandard2.0\PdfSharp.WPFonts.dll</HintPath>
+    </Reference>
     <Reference Include="System">
       <HintPath>..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
     </Reference>
@@ -70,6 +97,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmHelp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHelp.Designer.cs">
+      <DependentUpon>frmHelp.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmMaintainDonationTypes.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -88,11 +121,11 @@
     <Compile Include="frmMaintainSponsors.Designer.cs">
       <DependentUpon>frmMaintainSponsors.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmRecordAttendees.cs">
+    <Compile Include="frmRequestReports.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmRecordAttendees.Designer.cs">
-      <DependentUpon>frmRecordAttendees.cs</DependentUpon>
+    <Compile Include="frmRequestReports.Designer.cs">
+      <DependentUpon>frmRequestReports.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -111,6 +144,9 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmHelp.resx">
+      <DependentUpon>frmHelp.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmMaintainDonationTypes.resx">
       <DependentUpon>frmMaintainDonationTypes.cs</DependentUpon>
     </EmbeddedResource>
@@ -120,8 +156,8 @@
     <EmbeddedResource Include="frmMaintainSponsors.resx">
       <DependentUpon>frmMaintainSponsors.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmRecordAttendees.resx">
-      <DependentUpon>frmRecordAttendees.cs</DependentUpon>
+    <EmbeddedResource Include="frmRequestReports.resx">
+      <DependentUpon>frmRequestReports.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -134,6 +170,7 @@
     <EmbeddedResource Include="frmMaintainVolunteers.resx">
       <DependentUpon>frmMaintainVolunteers.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -160,6 +197,33 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>CSEDatabase.mdf</DependentUpon>
     </Content>
+    <Content Include="Resources\ftark-help-removebg-preview.png" />
+    <None Include="Resources\Group 3.png" />
+    <None Include="Resources\ftark-help-removebg-preview1.png" />
+    <None Include="Resources\Reports GreyScale.png" />
+    <None Include="Resources\TXT.png" />
+    <None Include="Resources\PDF.png" />
+    <None Include="Resources\PDFExport.png" />
+    <None Include="Resources\SavePDFGreyScale.png" />
+    <None Include="Resources\SaveTXTGreyScale.png" />
+    <None Include="Resources\ChatGPT Image Sep 8, 2025, 12_24_58 PM.png" />
+    <None Include="Resources\ChatGPT Image Sep 8, 2025, 12_22_58 PM.png" />
+    <None Include="Resources\CSEDonationsTrackerLogoPlain.png" />
+    <None Include="Resources\PotchBuildingTransparrent.png" />
+    <None Include="Resources\RecAttendanceGreyScale.png" />
+    <None Include="Resources\RecordAttendanceGreyScale1.png" />
+    <None Include="Resources\AddGreyScale1.png" />
+    <None Include="Resources\recieveDonationsGreyScale.png" />
+    <None Include="Resources\DonationTypesGreyScale.png" />
+    <None Include="Resources\DeleteGreyScale1.png" />
+    <None Include="Resources\VolunteersGreyScale1.png" />
+    <None Include="Resources\SponsorsGreyscale1.png" />
+    <None Include="Resources\RecordAttendanceGreyScale.png" />
+    <None Include="Resources\AllocateGreyScale.png" />
+    <None Include="Resources\EventsGreyScale.png" />
+    <None Include="Resources\DeleteGreyScale.png" />
+    <None Include="Resources\UpdateGreyScale.png" />
+    <None Include="Resources\AddGreyScale.png" />
     <None Include="Resources\CMPG223_RecordDonations.png" />
     <None Include="Resources\OpenSidePanelTransparrent.png" />
     <None Include="Resources\CloseSidePanel_TransParrent.png" />

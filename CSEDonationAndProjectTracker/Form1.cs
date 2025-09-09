@@ -8,11 +8,22 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Drawing.Drawing2D;
+using PdfSharp.Fonts;
 
 namespace CSEDonationAndProjectTracker
 {
     public partial class frmDefault : Form
     {
+        //Group30
+        //Daniel Charles 30284228
+        //Bruce Chauke 49418513
+        //Uko Eru 47922249
+        //Darren Gibbs 51113236
+        //Ian McGear 53243730
+        //Buhle Sabisa 52029395
+        //Amantle Sekoboane 50801198
+        //Madison Versfeld 51884534
+
         public frmDefault()
         {
             InitializeComponent();
@@ -26,6 +37,7 @@ namespace CSEDonationAndProjectTracker
         //Load event for the form
         private void frmDefault_Load(object sender, EventArgs e)
         {
+            GlobalFontSettings.UseWindowsFontsUnderWindows = true;
             panelSideBar.Visible = false;
         }
 
@@ -50,7 +62,7 @@ namespace CSEDonationAndProjectTracker
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Application.Exit();
         }
 
 
@@ -195,10 +207,10 @@ namespace CSEDonationAndProjectTracker
 
         private void btnRequestReports_Click(object sender, EventArgs e)
         {
-            /*
+            
             this.Hide(); //Hide the the current form
 
-            using (var dlg = new ()
+            using (var dlg = new frmRequestReports()
             {
                 StartPosition = FormStartPosition.CenterScreen
             })
@@ -208,7 +220,7 @@ namespace CSEDonationAndProjectTracker
 
             this.Show();
             this.Activate();
-            */
+            
         }
 
         private void btnReceiveDonations_Click(object sender, EventArgs e)
@@ -225,6 +237,31 @@ namespace CSEDonationAndProjectTracker
 
             this.Show();
             this.Activate();
+        }
+
+        private void btnMaximise_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panelTop_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblHeading_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
